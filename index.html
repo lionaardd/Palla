@@ -1255,8 +1255,8 @@ function showResult(){
  if(loser>=0)sfx(G.mode==='local'||1-loser===meSide?'win':'lose');
  const lk=R0.lock>=0&&G.picks[R0.lock]&&TY[G.picks[R0.lock]]?`<p>${esc(TY[G.picks[R0.lock]].n)} di ${esc(G.P[R0.lock].name)} è ora bloccata${G.fmt==='2v2'?' (MVP del round)':''}.</p>`:'';
  const msg=loser<0?'Pareggio!':`<span class="tm s${1-loser}">${esc(teamName(1-loser))}</span> ${G.fmt==='2v2'?'vincono':'vince'} il round`;
- panel(`<h2 style="font-size:26px">${msg}</h2>${lk}${stolen}<p>Cuori: ${esc(teamName(0))} ${G.hearts[0]}, ${esc(teamName(1))} ${G.hearts[1]}</p><button class="btn" id="bN">Prossimo round</button><button class="btn alt" id="bM">Menu</button>`);
- $('bN').onclick=()=>{sfx('click');if(G.mode==='online')netNext();else nextRound()};$('bM').onclick=menu;
+ panel(`<h2 style="font-size:26px">${msg}</h2>${lk}${stolen}<p>Cuori: ${esc(teamName(0))} ${G.hearts[0]}, ${esc(teamName(1))} ${G.hearts[1]}</p><button class="btn" id="bN">Prossimo round</button>`);
+ $('bN').onclick=()=>{sfx('click');if(G.mode==='online')netNext();else nextRound()};
 }
 
 
