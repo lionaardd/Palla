@@ -1451,34 +1451,29 @@ let roomApi=null,R=null,unPeers=null,peersNow=[],started=false,roomChecked=false
 function getSess(){try{const v=JSON.parse(localStorage.getItem('pvp-sess')||'null');if(v&&/^[a-z0-9]{4}$/.test(v.code)&&(v.host===true||v.host===false)&&Date.now()-v.t<3*3600e3)return v}catch(e){}return null}
 function setSess(v){try{v?localStorage.setItem('pvp-sess',JSON.stringify(v)):localStorage.removeItem('pvp-sess')}catch(e){}}
 function refreshOnline(){const n=$('onNote'),b=$('bOnline'),rj=$('bResume');if(!n)return;if(roomApi){n.textContent='Online: gli amici aprono questo stesso link e inseriscono il codice.';const s=getSess();if(rj&&s){rj.hidden=false;rj.textContent='Rientra nella partita '+s.code.toUpperCase();rj.onclick=()=>{saveName();joinGame(s.code,s.host)}}}else if(roomChecked){n.textContent='Online non disponibile: controlla la connessione a internet e ricarica la pagina.';b.disabled=true}}
-// Online fuori da Claude: collegamento diretto tra telefoni con PeerJS (WebRTC). L'host fa da centro e ritrasmette le "presenze" di tutti.
-function loadPeerJS(){return new Promise(res=>{if(window.Peer)return res(true);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';s.onload=()=>res(!!window.Peer);s.onerror=()=>res(false);document.head.appendChild(s)})}
-function makeP2P(code,isHost){
- const PFX='pallavspalla-v1-';let peer=null,conns=[],host=null,mine={},all={},myId=null,open=false,hs=[],err='',dead=false,retryT=0;
- const snap=()=>{const ids=Object.keys(all).filter(k=>k!==myId);const out=ids.map(id=>({peer:id,sameTab:false,isMe:false,kind:'viewer',guest:false,by:null,presence:all[id],updatedAt:0}));if(myId)out.push({peer:myId,sameTab:true,isMe:true,kind:'viewer',guest:false,by:null,presence:mine,updatedAt:0});return out};
- const fire=()=>{const p=snap();for(const h of hs.slice())try{h({peers:p,joined:[],left:[],updated:[]})}catch(e){}};
- const bcast=()=>{if(myId)all[myId]=mine;const msg={t:'all',ps:all};for(const c of conns)if(c.open)try{c.send(msg)}catch(e){}};
- const retry=(fn,ms)=>{clearTimeout(retryT);if(!dead)retryT=setTimeout(fn,ms)};
- function connect(){if(dead||!peer||peer.destroyed)return;try{host=peer.connect(PFX+code,{reliable:true,serialization:'json'})}catch(e){retry(connect,2500);return}
-  host.on('open',()=>{open=true;err='';host.send({t:'p',p:mine});fire()});
-  host.on('data',d=>{if(d&&d.t==='all'&&d.ps&&typeof d.ps==='object'){all={};for(const k in d.ps)if(k!==myId&&d.ps[k]&&typeof d.ps[k]==='object')all[k]=d.ps[k];fire()}});
-  host.on('close',()=>{open=false;all={};fire();retry(connect,2500)});host.on('error',()=>{})}
- function start(){
-  try{peer=isHost?new Peer(PFX+code,{debug:0}):new Peer({debug:0})}catch(e){err='PeerJS non disponibile';return}
-  peer.on('open',id=>{myId=id;if(isHost){open=true;all[id]=mine;fire()}else connect()});
-  peer.on('connection',c=>{if(!isHost){try{c.close()}catch(e){}return}conns.push(c);
-   c.on('data',d=>{if(d&&d.t==='p'&&d.p&&typeof d.p==='object'&&JSON.stringify(d.p).length<6000){all[c.peer]=d.p;bcast();fire()}});
-   c.on('open',bcast);c.on('close',()=>{conns=conns.filter(x=>x!==c);delete all[c.peer];bcast();fire()});c.on('error',()=>{})});
-  peer.on('error',e=>{const t=e&&e.type;if(t==='unavailable-id')err='codice già in uso, creane un altro';else if(t==='peer-unavailable'){err='';retry(connect,2500)}else{err=t||'errore di rete';open=isHost&&!peer.disconnected;fire()}});
-  peer.on('disconnected',()=>{if(dead)return;open=false;fire();retry(()=>{try{peer.reconnect()}catch(_){}},2000)});
- }
- start();
- return{p2p:true,presence:async patch=>{mine=Object.assign({},mine,patch);for(const k in patch)if(patch[k]===null)delete mine[k];if(isHost)bcast();else if(host&&host.open){try{host.send({t:'p',p:mine})}catch(e){}}fire()},
-  onPeers:h=>{hs.push(h);setTimeout(fire,0);return()=>{hs=hs.filter(x=>x!==h)}},peers:()=>snap(),connected:()=>open,err:()=>err,
-  p2pLeave:()=>{dead=true;clearTimeout(retryT);try{peer&&peer.destroy()}catch(e){}}}
+// Online fuori da Claude: relay via broker MQTT pubblici (WebSocket sicuro), collegati in parallelo. Ogni giocatore pubblica la sua "presenza" su un topic della partita; niente collegamento diretto tra telefoni.
+const BROKERS=(()=>{try{const q=new URLSearchParams(location.search).getAll('broker');if(q.length)return q}catch(e){}return['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt']})();
+function loadMQTT(){const src=['https://cdn.jsdelivr.net/npm/mqtt@5.16.1/dist/mqtt.min.js','https://unpkg.com/mqtt@5.16.1/dist/mqtt.min.js'];
+ return new Promise(res=>{if(window.mqtt)return res(true);let i=0;const nx=()=>{if(i>=src.length)return res(false);const s=document.createElement('script');s.src=src[i++];s.onload=()=>res(!!window.mqtt);s.onerror=nx;document.head.appendChild(s)};nx()})}
+function makeRelay(code){
+ const T='pallavspalla/v2/'+code+'/',me=PID+'-'+Math.random().toString(36).slice(2,6);let mine={},all={},hs=[],dead=false,ts=0,cl=[],up=[];
+ const snap=()=>{const best={};for(const id in all){const q=all[id].p.pid;if(!q){best[id]=id;continue}if(q===mine.pid)continue;const k='p:'+q;if(!best[k]||all[best[k]].ts<all[id].ts)best[k]=id}const out=Object.values(best).map(id=>({peer:id,sameTab:false,isMe:false,kind:'viewer',guest:false,by:null,presence:all[id].p,updatedAt:all[id].ts}));out.push({peer:me,sameTab:true,isMe:true,kind:'viewer',guest:false,by:null,presence:mine,updatedAt:ts});return out};
+ let fT=0;const fire=()=>{clearTimeout(fT);fT=setTimeout(()=>{const p=snap();for(const h of hs.slice())try{h({peers:p,joined:[],left:[],updated:[]})}catch(e){}},0)};
+ const pub=c=>{if(c.connected)try{c.publish(T+me,JSON.stringify({ts,p:mine}),{retain:true,qos:1})}catch(e){}};
+ BROKERS.forEach((url,i)=>{let c;try{c=mqtt.connect(url,{clientId:'pvp_'+me+'_'+i,clean:true,keepalive:20,reconnectPeriod:2500,connectTimeout:9000,will:{topic:T+me,payload:'',retain:true,qos:1}})}catch(e){return}
+  cl.push(c);c.on('connect',()=>{up[i]=true;c.subscribe(T+'+',{qos:1});pub(c);fire()});
+  c.on('close',()=>{if(up[i]){up[i]=false;fire()}});c.on('error',()=>{});
+  c.on('message',(topic,buf)=>{const id=topic.slice(T.length);if(!id||id===me)return;const s=buf.toString();
+   if(!s){if(all[id]){delete all[id];fire()}return}
+   if(s.length>8000)return;let m;try{m=JSON.parse(s)}catch(e){return}if(!m||typeof m.p!=='object'||!m.p||typeof m.ts!=='number')return;
+   if(Date.now()-m.ts>3*3600e3)return;const o=all[id];if(o&&o.ts>=m.ts)return;all[id]={ts:m.ts,p:m.p};fire()})});
+ return{p2p:true,presence:async patch=>{mine=Object.assign({},mine,patch);for(const k in patch)if(patch[k]===null)delete mine[k];ts=Math.max(Date.now(),ts+1);for(const c of cl)pub(c);fire()},
+  onPeers:h=>{hs.push(h);fire();return()=>{hs=hs.filter(x=>x!==h)}},peers:()=>snap(),connected:()=>up.some(Boolean),
+  err:()=>up.some(Boolean)?'':'server non raggiungibili, riprovo…',links:()=>up.filter(Boolean).length+'/'+BROKERS.length,
+  p2pLeave:()=>{if(dead)return;dead=true;for(const c of cl)try{if(c.connected)c.publish(T+me,'',{retain:true,qos:1},()=>c.end(true));else c.end(true)}catch(e){}}}
 }
 if(window.claude&&window.claude.use)window.claude.use('room').then(r=>{roomApi=r;roomChecked=true;refreshOnline()}).catch(()=>{roomChecked=true;refreshOnline()});
-else loadPeerJS().then(ok=>{roomApi=ok?{p2p:true}:null;roomChecked=true;refreshOnline()});
+else loadMQTT().then(ok=>{roomApi=ok?{p2p:true}:null;roomChecked=true;refreshOnline()});
 let lastErr='',diagT=0;
 function net(p){if(R)R.presence(p).catch(e=>{lastErr=(e&&e.code)||'errore';diag()})}
 function onlineMenu(){
@@ -1492,10 +1487,10 @@ function onlineMenu(){
 const RESET={pick:null,pos:null,aim:null,st:null,lock:false,nx:0,r:0,seed:null,ms:null,hearts:null,lk:null,hd:null,su:null,res:null,da:null,go:0,fmt:null,pl:null};
 function inCode(){return peersNow.filter(p=>p.kind==='viewer'&&p.presence&&p.presence.code===G.code&&typeof p.presence.pid==='string')}
 function diag(){const d=$('diag');if(!d||!R)return;const oth=peersNow.filter(p=>!p.sameTab&&p.kind==='viewer'),oc=inCode().filter(p=>!p.sameTab).length;
- const pe=R.err?R.err():'';d.textContent=(R.connected()?'Connesso':(R.p2p?'Mi collego…':'NON connesso'))+(R.p2p?'':' · altri sulla pagina: '+oth.length)+' · nella partita: '+oc+(lastErr||pe?' · errore: '+(lastErr||pe):'')}
+ const pe=R.err?R.err():'';d.textContent=(R.connected()?'Connesso'+(R.links?' ('+R.links()+' server)':''):(R.p2p?'Mi collego…':'NON connesso'))+(R.p2p?'':' · altri sulla pagina: '+oth.length)+' · nella partita: '+oc+(lastErr||pe?' · errore: '+(lastErr||pe):'')}
 function joinGame(code,isHost){
  if(!roomApi)return;sfx('click');leaveHome();leaveNet();
- R=roomApi.p2p?makeP2P(code,isHost):roomApi;G.code=code;G.host=isHost;setSess({code,host:isHost,t:Date.now()});
+ R=roomApi.p2p?makeRelay(code):roomApi;G.code=code;G.host=isHost;setSess({code,host:isHost,t:Date.now()});
  Object.assign(G,{mode:'online',fmt:'1v1',me:isHost?0:-1,P:[],round:0,seed:0,ms:0,hearts:[3,3],sim:null,hands:[[],[]],locked:[[],[]],phase:'lobby'});
  started=false;hostP=null;
  net(Object.assign({},RESET,{code,pid:PID,n:myName||(isHost?'Host':'Ospite'),role:isHost?'h':'p',cu:myCustom||null}));
