@@ -1565,7 +1565,7 @@ function hlLoop(now){const H=hlS;if(!H)return;if(G.phase!=='hl'){hlS=null;if(H.m
  draw();hud();raf=requestAnimationFrame(hlLoop)}
 function endHL(){const H=hlS;hlS=null;cancelAnimationFrame(raf);cam={z:1,cx:500,cy:500,sx:0,sy:0};G.sim=G.realSim;G.phase='result';draw();hud();
  if(H&&H.mr){H.mr.onstop=()=>{const type=H.mr.mimeType||'video/webm',blob=new Blob(H.chunks,{type}),ext=type.includes('mp4')?'mp4':'webm';G.hlVid={blob,name:'palla-vs-palla-highlights.'+ext};showResult()};try{H.mr.stop()}catch(e){showResult()}}else showResult()}
-function shareHL(){const v=G.hlVid;if(!v)return;const f=new File([v.blob],v.name,{type:v.blob.type});
+async function shareHL(){const v=G.hlVid;if(!v)return;if(window.claude&&window.claude.use){const dl=await window.claude.use('downloads').catch(()=>null);if(dl){dl.save({filename:v.name,data:v.blob}).catch(()=>{});return}}const f=new File([v.blob],v.name,{type:v.blob.type});
  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Palla vs Palla'}).catch(()=>{});
  else{const a=document.createElement('a');a.href=URL.createObjectURL(v.blob);a.download=v.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}}
 
