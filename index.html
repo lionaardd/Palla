@@ -422,7 +422,7 @@ function makeSim(seed,ents){
   if(e.f&&TY[e.f]&&e.f!==e.t){const F=TY[e.f],T=TY[e.t];b.fu=e.f;for(const k of abil(e.f))if(!NOFUSE[k])b.A[k]=1;b.hp=b.max=Math.round((T.hp+F.hp)/2);b.spd=(T.spd+F.spd)/2;b.cd=(T.cd+F.cd)/2}});
  ents.forEach((e,i)=>{const b=S.balls.find(x=>x.ent===i);if(!b)return;
   if(e.hero){const h=e.hero;Object.assign(b,{hero:true,max:h.max,hp:h.hp,spd:h.spd,cd:h.cd,pwA:h.pwA,pw:1,pwC:h.pwC||1,rel:h.rel,regen:h.regen,armorPct:h.armor,act:h.act,actT:0,molla:0,dmgMul:h.dmgMul||1,fam:h.fam||{},famM:h.famM||null,A:Object.fromEntries(h.abs.map(k=>[k,1]))});b.rb=h.r;setR(b);b.badges=h.badges||h.abs.slice(0,4);if(h.rel.shield0)b.shield=true}
-  if(e.mods){const m=e.mods;b.max=b.hp=Math.round(b.max*(m.hp||1));b.spd*=m.spd||1;b.rb*=m.r||1;setR(b);b.cd=b.cd*(m.cdM||1)+(m.cd||0);if(m.pw)b.pw=m.pw;if(m.armor)b.armorPct=m.armor;if(m.regen)b.regen=m.regen;if(m.abs)for(const k of m.abs)b.A[k]=1;if(m.pool)b.pool=m.pool.slice();b.elite=!!m.elite;b.bossName=m.name||null;if(m.elite||m.name){b.tele=Math.round((m.name?300:380)*(m.teleF||1));b.teleNext=m.name?200:260;b.teleD=m.name?12:10}
+  if(e.mods){const m=e.mods;b.max=b.hp=Math.round(b.max*(m.hp||1));b.spd*=m.spd||1;b.rb*=m.r||1;setR(b);b.cd=b.cd*(m.cdM||1)+(m.cd||0);if(m.pw)b.pw=m.pw;if(m.armor)b.armorPct=m.armor;if(m.regen)b.regen=m.regen;if(m.abs)for(const k of m.abs)b.A[k]=1;if(m.pool)b.pool=m.pool.slice();b.elite=!!m.elite;b.bossName=m.name||null;if(m.elite||m.name){b.tele=Math.round((m.name?300:380)*(m.teleF||1));b.teleNext=m.name?200:260;b.teleD=(m.name?12:10)*(m.teleA||1)}
    if(m.dup&&b.ty!=="twins"){const c=mk(S,b.side,b.ty,Math.min(W-b.r,b.x+150),b.y,-b.dx,b.dy);Object.assign(c,{A:{...b.A},pw:b.pw,ent:b.ent,rb:b.rb,max:Math.round(b.max*0.6),hp:Math.round(b.max*0.6),spd:b.spd,cd:b.cd,armorPct:b.armorPct,regen:b.regen});setR(c);b.max=b.hp=Math.round(b.max*0.6)}}});
  {const e0=ents.find(e=>e.terr);if(e0){S.terr=e0.terr.map(t=>Object.assign({hit:0},t))}const e1=ents.find(e=>e.mut);if(e1)S.mut=Object.assign({on:false,used:false},e1.mut)}
  {const h=S.balls.find(b=>b.hero);if(h&&h.fam){const F=h.fam;for(const e of S.balls)if(e.side!==h.side){if(F.ctrl){e.spd*=1-0.1*F.ctrl;if(F.ctrl>=2)e.cd*=0.85}if(F.poison)e.poiM=F.poison>=2?2:1.5}}}
@@ -564,7 +564,7 @@ function step(S){
   b.x+=b.dx*b.spd*m*SPM;b.y+=b.dy*b.spd*m*SPM;
   if(b.A.immobile)clampIn(S,b);
   walls(S,b);
-  if(S.terr)for(const t of S.terr)if(t.k==='bump'){const vx=b.x-t.x,vy=b.y-t.y,q=t.r+b.r,d2=vx*vx+vy*vy;if(d2<q*q&&d2>0){const d=Math.sqrt(d2),ux=vx/d,uy=vy/d;b.x=t.x+ux*q;b.y=t.y+uy*q;const dot=b.dx*ux+b.dy*uy;if(dot<0){b.dx-=2*dot*ux;b.dy-=2*dot*uy;const l=Math.sqrt(b.dx*b.dx+b.dy*b.dy);b.dx/=l;b.dy/=l}b.launch=Math.max(b.launch,8);t.hit=10;S.ev.push('bounce')}}
+  if(S.terr)for(const t of S.terr)if(t.k==='bump'){const vx=b.x-t.x,vy=b.y-t.y,q=t.r+b.r,d2=vx*vx+vy*vy;if(d2<q*q&&d2>0){const d=Math.sqrt(d2),ux=vx/d,uy=vy/d;b.x=t.x+ux*q;b.y=t.y+uy*q;const dot=b.dx*ux+b.dy*uy;if(dot<0){b.dx-=2*dot*ux;b.dy-=2*dot*uy;const l=Math.sqrt(b.dx*b.dx+b.dy*b.dy);b.dx/=l;b.dy/=l}t.hit=10;S.ev.push('bounce')}}
   if(b.poison>0){b.poison--;if(b.poison%20===0)dmg(S,b,b.poiM||1,null)}
   if(sd&&S.t%6===0)dmg(S,b,1.2/cnt[b.side],null);
   if(b.flash>0)b.flash--;
@@ -765,13 +765,13 @@ function passPot(S,a,c){for(const p of S.pots){if(!p.h||S.t-p.cd<20)continue;if(
 // ---- ARENA (pure) ----
 const ARX=['twins','mimo','bolt','cell','zombie','egg','immobile','copier','shy'];
 const ARPOW=TYPES.map(t=>t.id).filter(i=>!ARX.includes(i));
-const ARLV=[0,0.55,0.8,1.1,1.05];
+const ARLV=[0,0.7,0.9,1.15,1.1];
 const ACTS={dash:{n:'Scatto',cd:300,d:'Ti lanci sul nemico: più danno al colpo.'},shield:{n:'Scudo',cd:560,d:'Invulnerabile per un attimo.'},wave:{n:"Onda d'urto",cd:480,d:'Respinge e danneggia chi è vicino.'},heal:{n:'Cura',cd:720,d:'Recuperi una parte della vita.'}};
 const AFF={arm:{n:'Corazzato',m:{armor:0.25}},fast:{n:'Rapido',m:{spd:1.25}},big:{n:'Gigante',m:{r:1.22,hp:1.3}},dup:{n:'Doppio',m:{dup:1}},reg:{n:'Rigenerante',m:{regen:0.9}},vamp:{n:'Vampirico',m:{abs:['vamp']}},xtra:{n:'Esperto',m:{}}};
 function genFoe(R,act,fl,kind){const L=(act-1)*8+fl,pick=a=>a[Math.floor(R()*a.length)];
- if(kind==='boss'){const t='boss'+act,BM=[0,[0.6,0.7,0.8],[1.05,1.0,1.05],[2,1.2,1.25]][act],m={hp:BM[0],pw:BM[1],cdM:BM[2],name:TY[t].n};if(act===2){const P=ARPOW.slice(),q=[];for(let i=0;i<4;i++)q.push(P.splice(Math.floor(R()*P.length),1)[0]);m.pool=q}return{t,mods:m,aff:[],xp:40+8*act,gold:30+10*act,boss:true,L}}
+ if(kind==='boss'){const t='boss'+act,BM=[0,[0.5,0.65,0.75],[1.05,1.0,1.05],[2,1.2,1.25]][act],m={hp:BM[0],pw:BM[1],cdM:BM[2],name:TY[t].n};if(act===2){const P=ARPOW.slice(),q=[];for(let i=0;i<4;i++)q.push(P.splice(Math.floor(R()*P.length),1)[0]);m.pool=q}return{t,mods:m,aff:[],xp:40+8*act,gold:30+10*act,boss:true,L}}
  const pool=TYPES.map(x=>x.id).filter(i=>i!=='mimo'&&i!=='copier'&&(act>1||!['cell','twins','zombie','hole','laser','timestop'].includes(i)));
- const t=pick(pool),el=kind==='elite',m={hp:(0.3+0.09*L+0.08*Math.max(0,L-16))*(el?1.25:1),pw:Math.min(1.45,0.32+0.055*L+(el?0.06:0)),cdM:Math.min(1.6,0.4+0.05*L),spd:0.9+0.008*L,elite:el};
+ const t=pick(pool),el=kind==='elite',m={hp:(0.24+0.07*L+0.045*Math.max(0,L-8)+0.06*Math.max(0,L-16))*(el?1.2:1),pw:Math.min(1.45,0.26+0.05*L+0.015*Math.max(0,L-8)+(el?0.05:0)),cdM:Math.min(1.6,0.34+0.045*L+0.01*Math.max(0,L-8)),spd:0.9+0.008*L,elite:el};
  let na=act===1?(fl>4&&R()<0.35?1:0):act===2?1+(R()<0.25?1:0):2;if(el)na++;
  const ks=Object.keys(AFF).filter(k=>!(k==='dup'&&(t==='twins'||t==='cell'))),aff=[];
  for(let i=0;i<na&&ks.length;i++){const k=ks.splice(Math.floor(R()*ks.length),1)[0];aff.push(k);const a=AFF[k].m;
@@ -792,15 +792,15 @@ function heroSpec(H){let pwC=1,armX=0;for(const p of H.pw)for(const k of (p.k2?[
  let max=H.max+(rel.giant?30:0)+(rel.colosso?25:0);if(rel.glass)max=Math.round(max*0.7);
  const a=ACTS[H.act.k];let cd=a.cd*(1-0.12*(H.act.l-1));if(rel.haste)cd*=0.8;if(rel.adren)cd*=0.7;if(rel.lampo)cd*=0.75;
  return{max,hp:Math.max(1,Math.min(max,H.hp)),spd:H.spd+(rel.haste?1:0),cd:H.cd+(rel.martello?2.5:0),r:(H.r||56)*(rel.giant?1.15:1),regen:H.regen+(FL.guard>=2?0.8:0),armor:Math.min(0.55,H.armor+armX+(FL.guard?0.1*FL.guard:0)),pwC,fam:FL,famM,dmgMul:(rel.glass?1.4:1)*(rel.trophy?1.2:1)*(rel.collect?1+0.03*H.rel.length:1),badges:H.pw.map(p=>p.k),pwA,abs,rel,act:{k:H.act.k,lvl:H.act.l,cd:Math.round(cd)}}}
-const TERR=[[],[{k:'mud',x:500,y:500,r:115},{k:'mud',x:190,y:230,r:80},{k:'mud',x:810,y:770,r:80}],[{k:'bump',x:330,y:330,r:46},{k:'bump',x:670,y:670,r:46},{k:'bump',x:500,y:500,r:58}],[{k:'zap',x:500,y:500,r:130},{k:'bump',x:250,y:500,r:44},{k:'bump',x:750,y:500,r:44}]];
+const TERR=[[],[{k:'mud',x:500,y:500,r:115},{k:'mud',x:190,y:230,r:80},{k:'mud',x:810,y:770,r:80}],[{k:'bump',x:330,y:330,r:40},{k:'bump',x:670,y:670,r:40}],[{k:'zap',x:500,y:500,r:120}]];
 const MUTS=['giant','mini','turbo','rage','tough'];
 function arenaEnts(H,foe,R,act,mut){const a=R()*6.283,c=Math.cos(a),s=Math.sin(a);const E=arenaEnts0(H,foe,a,c,s);if(act&&TERR[act])E[0].terr=TERR[act];if(mut)E[0].mut={t:420+Math.floor(R()*300),x:300+Math.floor(R()*400),y:300+Math.floor(R()*400),k:MUTS[Math.floor(R()*MUTS.length)]};return E}
 function arenaEnts0(H,foe,a,c,s){return[{s:0,t:H.ch||'hero',x:STARTS[0][0],y:STARTS[0][1],dx:0.8,dy:-0.6,f:null,hero:heroSpec(H)},{s:1,t:foe.t,x:STARTS[1][0],y:STARTS[1][1],dx:c,dy:s,f:null,mods:foe.mods}]}
-const CHARS=[{id:'hero',n:'Recluta',d:'Equilibrata, parte senza poteri.',h:{max:80,spd:8.5,cd:4,act:'dash'}},
- {id:'h_tank',n:'Corazza',d:'Tanta vita e armatura, lenta. Parte con Rovo e lo Scudo.',h:{max:105,spd:7,cd:5,armor:0.05,r:64,act:'shield',pw:['thorn']}},
- {id:'h_fast',n:'Saetta',d:'Velocissima ma fragile. Parte con Ninja e Scatto II.',h:{max:60,spd:11,cd:3,act:'dash',al:2,pw:['ninja']}},
- {id:'h_alch',n:'Alchimista',d:'Veleno e cure. Parte con Alveare e Cura.',h:{max:65,spd:8.5,cd:3,act:'heal',pw:['hive']}},
- {id:'h_bomb',n:'Bombarolo',d:'Tutto esplode. Parte con Esplosiva, la Miccia e l\'Onda d\'urto.',h:{max:70,spd:9,cd:4,act:'wave',pw:['burst'],rel:['fuse']}}];
+const CHARS=[{id:'hero',n:'Recluta',d:'Equilibrata, parte senza poteri.',h:{max:100,spd:8.5,cd:4,act:'dash'}},
+ {id:'h_tank',n:'Corazza',d:'Tanta vita e armatura, lenta. Parte con Rovo e lo Scudo.',h:{max:125,spd:7,cd:5,armor:0.05,r:64,act:'shield',pw:['thorn']}},
+ {id:'h_fast',n:'Saetta',d:'Velocissima ma fragile. Parte con Ninja e Scatto II.',h:{max:75,spd:11,cd:3,act:'dash',al:2,pw:['ninja']}},
+ {id:'h_alch',n:'Alchimista',d:'Veleno e cure. Parte con Alveare e Cura.',h:{max:85,spd:8.5,cd:3,act:'heal',pw:['hive']}},
+ {id:'h_bomb',n:'Bombarolo',d:'Tutto esplode. Parte con Esplosiva, la Miccia e l\'Onda d\'urto.',h:{max:90,spd:9,cd:4,act:'wave',pw:['burst'],rel:['fuse']}}];
 function newHero(ch){const C=CHARS.find(c=>c.id===ch)||CHARS[0],h=C.h;return{ch:C.id,max:h.max,hp:h.max,spd:h.spd,cd:h.cd,r:h.r||56,regen:0,armor:h.armor||0,pot:1,pw:(h.pw||[]).map(k=>({k,l:1})),rel:(h.rel||[]).slice(),act:{k:h.act,l:h.al||1},lv:1,xp:0}}
 // ===== SIM END =====
 const PSINGLE={"axe":52,"charge":58,"spider":29,"hive":63,"vamp":9,"thorn":27,"gamble":52,"ghost":67,"banana":33,"mirror":21,"nonna":40,"dragon":78,"hole":38,"sub":46,"puffer":72,"gum":53,"firecracker":29,"shroom":37,"clown":39,"glass":35,"poison":44,"shackle":28,"burst":45,"tank":9,"laser":39,"roger":46,"magnet":5,"potato":43,"pong":55,"knight":53,"cat":72,"glutton":74,"bigtank":26,"mage":48,"disco":30,"snow":29,"bowling":23,"ninja":40};
@@ -1482,7 +1482,7 @@ function showResult(){setMusic('map');
 
 
 // ---------- arena (roguelike single player) ----------
-const RELS={molla:{n:'Molla',d:'Ogni rimbalzo sul muro carica +1,5 danni sul prossimo colpo (fino a 10 cariche).'},spine:{n:'Corazza di spine',d:'Rimandi al nemico il 25% dei danni che subisci.'},leech:{n:'Sanguisuga',d:'Curi il 25% dei danni che infliggi.'},first:{n:'Primo sangue',d:'Il primo colpo di ogni scontro fa il triplo dei danni.'},berserk:{n:'Berserk',d:'Sotto il 30% di vita: +50% danni e velocità.'},venom:{n:'Lama avvelenata',d:'I colpi a contatto avvelenano.'},shield0:{n:'Bolla iniziale',d:'Inizi ogni scontro con uno scudo che para un colpo.'},adren:{n:'Adrenalina',d:"L'abilità attiva si ricarica il 30% più in fretta."},giant:{n:'Gigantismo',d:'+15% di grandezza e +30 vita massima.'},glass:{n:'Cannone di vetro',d:'+40% danni e +15% potenza, ma -30% vita massima.'},multi:{n:'Moltiplicatore',d:'Un quarto spazio per i poteri.'},collect:{n:'Collezionista',d:'+3% danni per ogni reliquia che possiedi.'},eco:{n:'Eco',d:'Il 30% dei proiettili che spari parte doppio.'},piggy:{n:'Salvadanaio',d:'Gli interessi arrivano fino a 10 oro invece di 5.'},bounty:{n:'Taglia',d:'+12 oro per ogni élite e boss battuto.'},coupon:{n:'Tessera sconto',d:'Nel negozio tutto costa il 25% in meno.'},scholar:{n:'Studioso',d:'+30% di esperienza.'},medkit:{n:'Kit medico',d:'Dopo ogni scontro vinto recuperi il 30% della vita invece del 20%.'},haste:{n:'Fretta',d:"+1 velocità e abilità attiva -20% di ricarica."},martello:{n:'Martello',d:'+2,5 danni a ogni colpo a contatto.'},
+const RELS={molla:{n:'Molla',d:'Ogni rimbalzo sul muro carica +1,5 danni sul prossimo colpo (fino a 10 cariche).'},spine:{n:'Corazza di spine',d:'Rimandi al nemico il 25% dei danni che subisci.'},leech:{n:'Sanguisuga',d:'Curi il 25% dei danni che infliggi.'},first:{n:'Primo sangue',d:'Il primo colpo di ogni scontro fa il triplo dei danni.'},berserk:{n:'Berserk',d:'Sotto il 30% di vita: +50% danni e velocità.'},venom:{n:'Lama avvelenata',d:'I colpi a contatto avvelenano.'},shield0:{n:'Bolla iniziale',d:'Inizi ogni scontro con uno scudo che para un colpo.'},adren:{n:'Adrenalina',d:"L'abilità attiva si ricarica il 30% più in fretta."},giant:{n:'Gigantismo',d:'+15% di grandezza e +30 vita massima.'},glass:{n:'Cannone di vetro',d:'+40% danni e +15% potenza, ma -30% vita massima.'},multi:{n:'Moltiplicatore',d:'Un quarto spazio per i poteri.'},collect:{n:'Collezionista',d:'+3% danni per ogni reliquia che possiedi.'},eco:{n:'Eco',d:'Il 30% dei proiettili che spari parte doppio.'},piggy:{n:'Salvadanaio',d:'+30% oro dagli scontri.'},bounty:{n:'Taglia',d:'+12 oro per ogni élite e boss battuto.'},coupon:{n:'Tessera sconto',d:'Nel negozio tutto costa il 25% in meno.'},scholar:{n:'Studioso',d:'+30% di esperienza.'},medkit:{n:'Kit medico',d:'Dopo ogni scontro vinto recuperi il 40% della vita invece del 30%.'},haste:{n:'Fretta',d:"+1 velocità e abilità attiva -20% di ricarica."},martello:{n:'Martello',d:'+2,5 danni a ogni colpo a contatto.'},
  quiver:{n:'Faretra',d:'Conta come un potere in più della famiglia Proiettili.'},vial:{n:'Fiala verde',d:'Conta come un potere in più della famiglia Veleno e fuoco.'},knuck:{n:'Tirapugni',d:'Conta come un potere in più della famiglia Mischia.'},snare:{n:'Tagliola',d:'Conta come un potere in più della famiglia Trappole e zone.'},fuse:{n:'Miccia',d:'Conta come un potere in più della famiglia Esplosioni.'},buckler:{n:'Scudo di legno',d:'Conta come un potere in più della famiglia Difesa.'},frost:{n:'Ghiaccio secco',d:'Conta come un potere in più della famiglia Controllo.'},
  trophy:{n:'Trofeo del rivale',d:'+20% danni. Hai battuto il tuo rivale tre volte.'},phoenix:{n:'Cuore di riserva',d:'La prima volta che perdi uno scontro non muori: riparti col 30% della vita, senza ricompense.'},prisma:{n:'Prisma',d:'Ogni famiglia di cui hai almeno un potere conta uno in più.'}};
 const RRAR={glass:3,multi:3,collect:3,phoenix:3,prisma:3,leech:2,first:2,berserk:2,venom:2,adren:2,giant:2,haste:2,bounty:2,eco:2,quiver:2,vial:2,knuck:2,snare:2,fuse:2,buckler:2,frost:2};
@@ -1499,7 +1499,7 @@ const rpick=a=>a[Math.floor(rr()*a.length)];
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rr()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const rels=()=>relSet(RUN.H.rel);
 const slots=()=>3+(rels().multi?1:0);
-const xpNeed=lv=>20+lv*14;
+const xpNeed=lv=>14+lv*12;
 function genMap(act){RNGO=rng32((RUN.seed*7+act*101)>>>0);try{return genMap0(act)}finally{RNGO=null}}
 function genMap0(act){
  const rows=[];for(let r=1;r<=8;r++)rows.push({});
@@ -1527,7 +1527,7 @@ function powName(p){return p.k2?TY[p.k].n+' + '+TY[p.k2].n:TY[p.k].n}
 function pips(l){return l>=4?'<span class="pip fu">FUSO</span>':'<span class="pips">'+[1,2,3].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')+'</span>'}
 const fmtN=v=>String(Math.round(v*10)/10).replace('.',',');
 function heroStats(H){const sp=heroSpec(H),R=relSet(H.rel),cont=(sp.cd+2*((sp.fam&&sp.fam.contact)||0))*(sp.pwC||1)*sp.dmgMul;
- return[['hp','Vita massima',fmtN(sp.max)],['spd','Velocità',fmtN(sp.spd)],['cd','Danno a contatto',fmtN(cont)],['dm','Moltiplicatore danni','×'+fmtN(sp.dmgMul)],['pot','Forza dei poteri',Math.round(H.pot*(R.glass?1.15:1)*100)+'%'],['arm','Armatura',Math.round(sp.armor*100)+'%'],['reg','Rigenerazione',fmtN(sp.regen)+'/s'],['act',actName(H.act),'ricarica '+fmtN(sp.act.cd/60)+' s'],['rec','Cura dopo ogni vittoria',(R.medkit?30:20)+'%'],['slot','Spazi per i poteri',String(3+(R.multi?1:0))]]}
+ return[['hp','Vita massima',fmtN(sp.max)],['spd','Velocità',fmtN(sp.spd)],['cd','Danno a contatto',fmtN(cont)],['dm','Moltiplicatore danni','×'+fmtN(sp.dmgMul)],['pot','Forza dei poteri',Math.round(H.pot*(R.glass?1.15:1)*100)+'%'],['arm','Armatura',Math.round(sp.armor*100)+'%'],['reg','Rigenerazione',fmtN(sp.regen)+'/s'],['act',actName(H.act),'ricarica '+fmtN(sp.act.cd/60)+' s'],['rec','Cura dopo ogni vittoria',(R.medkit?40:30)-(RUN&&(RUN.asc||0)>=3?10:0)+'%'],['slot','Spazi per i poteri',String(3+(R.multi?1:0))]]}
 function statDiff(H2){const a=heroStats(RUN.H),b=heroStats(H2),out=[];for(let i=0;i<a.length;i++)if(a[i][2]!==b[i][2])out.push(`${a[i][1]}: ${a[i][2]} → ${b[i][2]}`);return out}
 const cloneH=H=>JSON.parse(JSON.stringify(H));
 let statOpen=false;function statBox(){return`<details class="rstat"${statOpen?' open':''}><summary>Le tue statistiche</summary><div class="stg">${heroStats(RUN.H).map(s=>`<span>${esc(s[1])}</span><b>${esc(s[2])}</b>`).join('')}</div></details>`}
@@ -1613,7 +1613,7 @@ function genShop(){const S=RUN.shop||{rr:0,heal:false,actUp:false,items:[]};
  S.items=pw.concat(rl);RUN.shop=S;saveRun()}
 function shopScreen(){if(!RUN.shop)genShop();const S=RUN.shop,H=RUN.H,sp=heroSpec(H),rr=price(5+3*S.rr),hc=price(18),ac=price(55);
  const it=S.items.map((x,i)=>{const cant=x.sold||RUN.gold<x.p;const tag=`<span class="price${x.sold?' sold':''}">${x.sold?'Venduto':x.p+' oro'}</span>`,at=`data-i="${i}"`;const h=x.t==='pow'?powCard(x.o,tag,at):relCard(x.k,tag,at);return cant?h.replace('class="ccard','class="ccard off'):h}).join('');
- arenaScreen(`<h2>Negozio</h2><p>Interessi: a fine scontro ricevi 1 oro ogni 5 che tieni (massimo ${rels().piggy?10:5}).</p><div class="pick3 shop">${it}</div>
+ arenaScreen(`<h2>Negozio</h2><p>Hai ${RUN.gold} oro.</p><div class="pick3 shop">${it}</div>
  <div class="svc"><button class="btn alt" id="bRr" ${RUN.gold<rr?'disabled':''}>Rinnova la vetrina<small>${rr} oro</small></button><button class="btn alt" id="bHeal" ${S.heal||RUN.gold<hc||sp.hp>=sp.max?'disabled':''}>Cura 30%<small>${S.heal?'Già usata':hc+' oro'}</small></button>
  <button class="btn alt" id="bAct" ${S.actUp||H.act.l>=3||RUN.gold<ac?'disabled':''}>${esc(actName({k:H.act.k,l:Math.min(3,H.act.l+1)}))}<small>${H.act.l>=3?'Al massimo':S.actUp?'Già comprato':ac+' oro'}</small></button></div>
  ${H.pw.length?`<p>Vendi un potere:</p><div class="sell">${H.pw.map((p,i)=>`<button class="btn alt" data-sell="${i}">${esc(powName(p))}<small>+${10+8*Math.min(3,p.l)} oro</small></button>`).join('')}</div>`:''}
@@ -1627,10 +1627,10 @@ function shopScreen(){if(!RUN.shop)genShop();const S=RUN.shop,H=RUN.H,sp=heroSpe
 // rest
 function restScreen(){const H=RUN.H,sp=heroSpec(H),tr=H.pw.filter(p=>!p.k2&&p.l<3),fu=H.pw.filter(p=>!p.k2&&p.l>=3);
  arenaScreen(`<h2>Riposo</h2><p>Scegli una cosa sola.</p><div class="rest">
- <button class="btn" id="bR1">Riposa<small>Curi ${Math.round(sp.max*0.35)} vita</small></button>
+ <button class="btn" id="bR1">Riposa<small>Curi ${Math.round(sp.max*0.5)} vita</small></button>
  <button class="btn alt" id="bR2" ${tr.length?'':'disabled'}>Allenati<small>${tr.length?'Un potere sale di livello':'Nessun potere da allenare'}</small></button>
  <button class="btn alt" id="bR3" ${fu.length>=2?'':'disabled'}>Fondi due poteri<small>${fu.length>=2?'Due poteri al III diventano uno, liberando uno spazio':'Servono due poteri al livello III'}</small></button></div>`);
- $('bR1').onclick=()=>{H.hp=Math.min(sp.max,H.hp+sp.max*0.35);sfx('puff');done()};
+ $('bR1').onclick=()=>{H.hp=Math.min(sp.max,H.hp+sp.max*0.5);sfx('puff');done()};
  $('bR2').onclick=()=>{RUN.cur={s:'train'};saveRun();showCur()};$('bR3').onclick=()=>{RUN.cur={s:'fuse',a:[]};saveRun();showCur()}}
 function trainScreen(){const H=RUN.H;
  arenaScreen(`<h2>Allenamento</h2><p>Quale potere alleni?</p><div class="pick3">${H.pw.map((p,i)=>p.k2||p.l>=3?'':`<button class="ccard" data-i="${i}"><canvas data-k="${p.k}"></canvas><b>${esc(TY[p.k].n)}</b>${pips(p.l)}<p class="lvl">${esc(lvlLine(p.k,p.l,p.l+1))}</p></button>`).join('')}</div><button class="btn alt" id="bBk">Indietro</button>`);
@@ -1672,14 +1672,14 @@ function foeInfo(f){const st=foeStats(f),pw=foePowers(f),af=f.aff.filter(k=>AFFD
 // ---- contenuti arena: patti, asta, rivale, ascensioni, album ----
 const ACT3={dash:['Supernova','Lo scatto esplode quando colpisce e ferisce chi è vicino.'],shield:['Specchio','Mentre sei protetto rimandi il 60% dei colpi.'],wave:['Terremoto','L\'onda stordisce i nemici per quasi un secondo.'],heal:['Rinascita','Curi, togli veleno e stordimento e resti intoccabile per un attimo.']};
 const actName=a=>a.l>=3?ACT3[a.k][0]:ACTS[a.k].n+' '+ROMAN[a.l];
-const ASC=['Normale','+10% vita ai nemici','Attacchi segnalati più frequenti','Dopo le vittorie recuperi solo il 10%','Negozio più caro del 25%','Boss con il 25% di vita in più','Parti con 15 vita in meno e i nemici colpiscono più forte'];
+const ASC=['Normale','+10% vita ai nemici','Attacchi segnalati più frequenti','Dopo le vittorie recuperi il 10% in meno','Negozio più caro del 25%','Boss con il 25% di vita in più','Parti con 15 vita in meno e i nemici colpiscono più forte'];
 const TAUNT=['Ci rivediamo! Ho studiato la tua mossa: {p}.','Ancora tu? Stavolta uso il tuo {p}.','Terza volta. Ho copiato {p}: preparati.'];
 function legOffer(n){const own=new Set(RUN.H.pw.flatMap(p=>p.k2?[p.k,p.k2]:[p.k]));return shuf(PLEG.filter(k=>!own.has(k)&&ARPOW.includes(k))).slice(0,n).map(k=>({k,l:1}))}
 function markAlbum(t,k){META.album=META.album||{p:{},r:{}};const A=META.album[t];if(!A[k]){A[k]=1;saveMeta();return true}return false}
 function decorateMap(nodes,act){const fights=nodes.filter(n=>n.k==='fight'&&n.r>=3);for(const n of fights)if(rr()<0.16)n.k='pact';
  for(const n of nodes)if(n.k==='shop'&&rr()<0.35)n.k='auction';
  const cand=nodes.filter(n=>(n.k==='fight'||n.k==='pact')&&n.r>=3&&n.r<=6);if(cand.length&&RUN.rival){const n=cand[Math.floor(rr()*cand.length)];n.k='rival';n.foe=genFoe(rr,act,n.r,'elite');n.foe.t=RUN.rival;n.foe.rival=true}}
-function foeFor(n){let f=JSON.parse(JSON.stringify(n.foe));const m=f.mods,A=RUN.asc||0;
+function foeFor(n){let f=JSON.parse(JSON.stringify(n.foe));const m=f.mods,A=RUN.asc||0;m.teleA=[0,0.65,0.9,1.1][RUN.act]||1;
  if(RUN.dmod==='fast')m.spd=(m.spd||1)*1.25;if(RUN.dmod==='giant'){m.r=(m.r||1)*1.15;m.hp*=1.2}
  if(A>=1)m.hp*=1.1;if(A>=2)m.teleF=0.8;if(A>=5&&f.boss)m.hp*=1.25;if(A>=6)m.cdM=(m.cdM||1)*1.12;
  if(RUN.pact===n.id){m.hp*=1.5;m.spd=(m.spd||1)*1.2;f.pact=true}
@@ -1714,8 +1714,8 @@ function arenaEnd(loser){
  if(loser!==1&&H.rel.includes('phoenix')&&!RUN.phx){RUN.phx=true;H.hp=Math.round(heroSpec(H).max*0.3);RUN.cur={s:'phx'};saveRun();sfx('magic');showCur();return}
  if(loser!==1){RUN.cur={s:'over',n:G.node,f:foeName(f)};RUN.q=[];RUN.dead=true;saveRun();sfx('lose');showCur();return}
  H.hp=Math.max(1,Math.round(h?h.hp:1));RUN.st.kills++;if(f.elite)RUN.st.elites++;RUN.score=(RUN.score||0)+runScore(f);if(f.boss&&RUN.act>=3){RUN.won=true;RUN.score+=300}
- let g=f.gold*(RUN.dmod==='gold'?2:1);if(R.banca)g=Math.round(g*1.5);if(R.bounty&&(f.elite||f.boss))g+=12;const i=Math.min(R.piggy?10:5,Math.floor(RUN.gold/5));RUN.gold+=g+i;RUN.st.gold+=g+i;
- const x=Math.round(f.xp*(R.scholar?1.3:1));H.xp+=x;const sp=heroSpec(H),h0=H.hp;H.hp=Math.min(sp.max,H.hp+sp.max*((R.medkit?0.3:0.2)-((RUN.asc||0)>=3?0.1:0)));const hl=Math.round(H.hp-h0);
+ let g=f.gold*(RUN.dmod==='gold'?2:1);if(R.banca)g=Math.round(g*1.5);if(R.bounty&&(f.elite||f.boss))g+=12;if(R.piggy)g=Math.round(g*1.3);const i=0;RUN.gold+=g;RUN.st.gold+=g;
+ const x=Math.round(f.xp*(R.scholar?1.3:1));H.xp+=x;const sp=heroSpec(H),h0=H.hp;H.hp=Math.min(sp.max,H.hp+sp.max*((R.medkit?0.4:0.3)-((RUN.asc||0)>=3?0.1:0)));const hl=Math.round(H.hp-h0);
  const q=[{s:'sum',g,i,x,h:hl,boss:!!f.boss}];
  while(H.xp>=xpNeed(H.lv)){H.xp-=xpNeed(H.lv);H.lv++;q.push({s:'lvl',o:shuf(Object.keys(STATUP)).slice(0,3)})}
  if(f.boss){q.push({s:'rel',o:relOffer(3),t:'Il bottino del boss'});q.push({s:'pow',o:powOffer(3)});q.push(RUN.act>=3?{s:'win'}:{s:'act'})}
@@ -1751,7 +1751,7 @@ function newRun(ch,daily){RUNK=daily?'pvp-daily':'pvp-run';const di=daily?dailyI
 let RUN_ASC=0;
 function runScore(f){return Math.round((5+2*f.L)*(f.elite?2:1)+(f.boss?150:0))}
 function arenaHub(){leaveHome();setMusic('map');document.body.classList.add('arena','arscr');const nr=loadSlot('pvp-run'),di=dailyInfo(),dr=loadSlot('pvp-daily'),dd=META.daily[di.k],dLive=dr&&dr.daily===di.k;
- showScreen(`<div class="ar"><div class="rwin"><h2>Arena</h2><p>Tre atti, ogni atto una mappa a bivi che finisce con un boss. Vinci scontri per oro ed esperienza, prendi poteri e reliquie, combina le famiglie di poteri. Dopo ogni vittoria recuperi solo il 20% della vita. In battaglia usa l'abilità attiva col pulsante o toccando il campo.</p></div>
+ showScreen(`<div class="ar"><div class="rwin"><h2>Arena</h2><p>Tre atti, ogni atto una mappa a bivi che finisce con un boss. Vinci scontri per oro ed esperienza, prendi poteri e reliquie, combina le famiglie di poteri. Dopo ogni vittoria recuperi il 30% della vita. In battaglia usa l'abilità attiva col pulsante o toccando il campo.</p></div>
  ${nr?`<button class="btn" id="bCont">Continua la run<small>${esc(CHARS.find(c=>c.id===(nr.H.ch||'hero')).n)}, atto ${nr.act}, livello ${nr.H.lv}</small></button>`:''}
  <button class="btn ${nr?'alt':''}" id="bNewR">${nr?'Nuova run (abbandona quella in corso)':'Nuova run'}</button>
  <div class="daily"><div class="dh"><b>Sfida del giorno</b><span>${esc(di.mod.n)}</span></div><p>${esc(di.mod.d)} Stessa mappa per tutti, con la Recluta. Un solo tentativo al giorno.</p>
@@ -1779,7 +1779,7 @@ function loadBoard(k){boardRelay(k).then(r=>{const el=$('lb');if(!el)return;if(!
  r.onPeers(render);setTimeout(()=>render({}),2500)})}
 
 function startArena(){arenaHub()}
-function introScreen(){arenaScreen(`<div class="rwin"><h2>Arena</h2><p>Tre atti, ogni atto una mappa a bivi che finisce con un boss. Parti debole: vinci scontri per oro ed esperienza, prendi poteri e reliquie, potenziali e fondili. La vita resta tra uno scontro e l'altro: dopo ogni vittoria ne recuperi solo il 20%.</p><p>Durante lo scontro usa l'abilità attiva col pulsante o toccando il campo.</p></div><button class="btn" id="bOk">Inizia</button>`);$('bOk').onclick=()=>{sfx('click');mapScreen()}}
+function introScreen(){arenaScreen(`<div class="rwin"><h2>Arena</h2><p>Tre atti, ogni atto una mappa a bivi che finisce con un boss. Parti debole: vinci scontri per oro ed esperienza, prendi poteri e reliquie, potenziali e fondili. La vita resta tra uno scontro e l'altro: dopo ogni vittoria ne recuperi il 30%.</p><p>Durante lo scontro usa l'abilità attiva col pulsante o toccando il campo.</p></div><button class="btn" id="bOk">Inizia</button>`);$('bOk').onclick=()=>{sfx('click');mapScreen()}}
 
 // ---------- telecronista ----------
 let cronOn=true;try{cronOn=localStorage.getItem('pvp-cron')!=='0'}catch(e){}
