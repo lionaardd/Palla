@@ -210,6 +210,11 @@ body.arena .hearts,body.arena .hand{display:none}
 .wkb{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:8px 14px 8px 8px;box-shadow:0 5px 0 var(--ink);transform:rotate(-.8deg)}
 .wkb canvas{width:64px;height:64px;border-radius:10px;border:2px solid var(--ink);background:#fff}.wkb i{display:block;font:400 15px Shrikhand,serif;color:var(--tom);font-style:normal}.wkb b{font:800 18px Archivo,sans-serif;display:block}.wkb span span{font-size:13.5px;line-height:1.3}
 .nd.k-horde{background:#d8f3dc}
+.nchip{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);font:800 10.5px/1 Archivo,sans-serif;white-space:nowrap;padding:2px 5px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;pointer-events:none}
+.nchip.t1{background:#b7efc5}.nchip.t2{background:#fff3b0}.nchip.t3{background:#ffadad}
+.ndrop{position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 11px/1 Archivo,sans-serif;font-style:normal;background:#fff;pointer-events:none}
+.ndrop.d-pow{background:var(--sun)}.ndrop.d-up{background:var(--sky);color:#fff}.ndrop.d-rel{background:var(--tom);color:#fff}.ndrop.d-gold{background:#ffe066;color:#b8860b}
+.mleg{font-size:12.5px!important;line-height:1.4}.tier{font-size:12px;border:1.5px solid var(--ink);border-radius:999px;padding:1px 7px}.tier.t1{background:#b7efc5}.tier.t2{background:#fff3b0}.tier.t3{background:#ffadad}
 /* --- UI 2: compatta, fluida --- */
 body{background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.08) 1.3px,transparent 1.6px) 0 0/13px 13px fixed}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
@@ -300,7 +305,7 @@ body:not(.home) .wrap>details{display:none}
   <div class="draft off" id="draft"></div>
   <div class="home" id="home" hidden></div>
   <div class="ctrl" id="ctrl"></div>
-  <details><summary>Come si gioca</summary><p>A inizio partita si fa il draft: un veto a testa, poi scelte alternate fino a 5 palle (6 per squadra nel 2 contro 2). Ogni round scegli in segreto una palla, la piazzi nella tua metà, mira e blocca: poi combattono da sole. Chi perde il round perde un cuore; la palla che vince (nel 2 contro 2 l'MVP) resta bloccata. Una volta a partita puoi rubare una palla all'avversario. Con il 5% di probabilità scatta la fusione: ogni palla si fonde con un'altra della propria mano. Perde chi finisce i 3 cuori; a 1:00 l'arena si restringe e a 1:20 scatta la morte improvvisa.</p><p><b>Arena (da solo):</b> tre atti con mappa a bivi e un boss in fondo a ciascuno. Vinci scontri per oro ed esperienza, scegli poteri (salgono fino al livello III e due al III si fondono), reliquie che fanno combo, negozio, riposo ed eventi. La vita resta tra uno scontro e l'altro. In battaglia usi l'abilità attiva col pulsante o toccando il campo. La run si salva da sola. I poteri appartengono a famiglie (Proiettili, Veleno e fuoco, Mischia, Trappole e zone, Esplosioni, Difesa, Controllo): con 2 o 3 della stessa famiglia si attiva un bonus. Vincendo una run sblocchi il personaggio successivo. Ogni giorno c'è una sfida uguale per tutti, con classifica.</p><p><b>Arena, dettagli:</b> prima di ogni scontro piazzi e miri la tua palla. Élite e boss caricano un colpo segnalato da un mirino rosso: quando diventa giallo usa lo Scatto, lo Scudo o l'Onda d'urto per schivarlo. Ogni atto ha un campo diverso (fango, respingenti, piastra elettrica) e a volte compare una pozza che fa mutare chi la tocca. Sulla mappa trovi patti, aste e il tuo rivale, che ti insegue per tutta la run. Le abilità attive al livello III si evolvono. Vincendo sblocchi personaggi e livelli di difficoltà; l'album raccoglie ogni potere e reliquia trovati.</p><p><b>Poteri a 5 livelli:</b> il II li rinforza, il III aggiunge un effetto che si vede (veleno, esplosioni, stordimento, rallentamento, colpi doppi o scudi, secondo il tipo di potere), il IV lo potenzia e il V è l'evoluzione: un piccolo aiutante con lo stesso potere combatte al tuo fianco. <b>Orde:</b> nodi con ondate di nemici piccoli che cadono in fretta; danno più esperienza e due scelte di potere.</p><p><b>Highlights:</b> a fine partita puoi rivedere i 3 momenti migliori e salvarli come video.</p></details>
+  <details><summary>Come si gioca</summary><p>A inizio partita si fa il draft: un veto a testa, poi scelte alternate fino a 5 palle (6 per squadra nel 2 contro 2). Ogni round scegli in segreto una palla, la piazzi nella tua metà, mira e blocca: poi combattono da sole. Chi perde il round perde un cuore; la palla che vince (nel 2 contro 2 l'MVP) resta bloccata. Una volta a partita puoi rubare una palla all'avversario. Con il 5% di probabilità scatta la fusione: ogni palla si fonde con un'altra della propria mano. Perde chi finisce i 3 cuori; a 1:00 l'arena si restringe e a 1:20 scatta la morte improvvisa.</p><p><b>Arena (da solo):</b> tre atti con mappa a bivi e un boss in fondo a ciascuno. Vinci scontri per oro ed esperienza, scegli poteri (salgono fino al livello III e due al III si fondono), reliquie che fanno combo, negozio, riposo ed eventi. La vita resta tra uno scontro e l'altro. In battaglia usi l'abilità attiva col pulsante o toccando il campo. La run si salva da sola. I poteri appartengono a famiglie (Proiettili, Veleno e fuoco, Mischia, Trappole e zone, Esplosioni, Difesa, Controllo): con 2 o 3 della stessa famiglia si attiva un bonus. Vincendo una run sblocchi il personaggio successivo. Ogni giorno c'è una sfida uguale per tutti, con classifica.</p><p><b>Arena, dettagli:</b> prima di ogni scontro piazzi e miri la tua palla. Élite e boss caricano un colpo segnalato da un mirino rosso: quando diventa giallo usa lo Scatto, lo Scudo o l'Onda d'urto per schivarlo. Ogni atto ha un campo diverso (fango, respingenti, piastra elettrica) e a volte compare una pozza che fa mutare chi la tocca. Sulla mappa trovi patti, aste e il tuo rivale, che ti insegue per tutta la run. Le abilità attive al livello III si evolvono. Vincendo sblocchi personaggi e livelli di difficoltà; l'album raccoglie ogni potere e reliquia trovati.</p><p><b>Poteri a 5 livelli:</b> il II li rinforza, il III aggiunge un effetto che si vede (veleno, esplosioni, stordimento, rallentamento, colpi doppi o scudi, secondo il tipo di potere), il IV lo potenzia e il V è l'evoluzione: un piccolo aiutante con lo stesso potere combatte al tuo fianco. <b>Orde:</b> nodi con ondate di nemici piccoli che cadono in fretta. <b>Mappa:</b> ogni atto ha 10 piani; sotto ogni nemico vedi l'esperienza (il colore indica la difficoltà) e un simbolo per il premio: ★ potere, ▲ potenziamento, ◆ reliquia, ● oro extra.</p><p><b>Highlights:</b> a fine partita puoi rivedere i 3 momenti migliori e salvarli come video.</p></details>
   <details><summary>Tutte le palle</summary><div class="dex" id="dex"></div></details>
   <details><summary>Statistiche</summary><div class="stats" id="stats"></div></details>
 </div>
@@ -1539,24 +1544,33 @@ const rpick=a=>a[Math.floor(rr()*a.length)];
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rr()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const rels=()=>relSet(RUN.H.rel);
 const slots=()=>3+(rels().multi?1:0);
-const xpNeed=lv=>14+lv*12;
+const xpNeed=lv=>20+lv*18;
+const NR=10,flS=r=>Math.max(1,Math.round(r*0.8));
+const TIERN=['','Facile','Normale','Difficile'],DROPN={pow:'una scelta di potere',up:'un potenziamento a scelta',rel:'una reliquia a scelta',gold:'oro extra',none:'solo oro ed esperienza'},DROPS={pow:'★',up:'▲',rel:'◆',gold:'●'};
+function tierNode(n){const f=n.foe;if(!f||f.boss||f.elite&&!f.rival)return;let t=n.k==='rival'?3:n.k==='pact'?2:(()=>{const x=rr();return x<0.33?1:x<0.75?2:3})();
+ const W=[null,{none:45,gold:30,up:25},{pow:40,up:30,gold:15,none:15},{pow:45,up:30,rel:25}][t];if(f.horde){W.up=(W.up||0)+(W.none||0);W.none=0}
+ let tot=0;for(const k in W)tot+=W[k];let x=rr()*tot,d='none';for(const k in W){x-=W[k];if(x<=0){d=k;break}}if(n.k==='pact')d='pow';if(n.k==='rival')d='rel';
+ const hs=[0,0.8,1,1.25][t],ps=[0,0.85,1,1.15][t],rs=[0,0.7,1,1.6][t];
+ if(f.horde){f.M.hp*=hs;f.M.cd*=ps}else{f.mods.hp*=hs;f.mods.pw=(f.mods.pw||1)*ps;f.mods.cdM=(f.mods.cdM||1)*ps}
+ f.xp=Math.round(f.xp*rs);f.gold=Math.round(f.gold*rs);f.tier=t;f.drop=d}
 function genMap(act){RNGO=rng32((RUN.seed*7+act*101)>>>0);try{return genMap0(act)}finally{RNGO=null}}
 function genMap0(act){
- const rows=[];for(let r=1;r<=8;r++)rows.push({});
+ const rows=[];for(let r=1;r<=NR;r++)rows.push({});
  const starts=shuf([0,1,2,3]).slice(0,2);const paths=[starts[0],starts[1],rpick([0,1,2,3]),rpick([0,1,2,3])];
  const edge={};
- for(const c0 of paths){let c=c0;for(let r=0;r<8;r++){rows[r][c]=rows[r][c]||{r:r+1,c,to:[]};if(r<7){let nc=Math.min(3,Math.max(0,c+rpick([-1,0,1])));rows[r][c].to.includes(nc)||rows[r][c].to.push(nc);c=nc}}}
+ for(const c0 of paths){let c=c0;for(let r=0;r<NR;r++){rows[r][c]=rows[r][c]||{r:r+1,c,to:[]};if(r<NR-1){let nc=Math.min(3,Math.max(0,c+rpick([-1,0,1])));rows[r][c].to.includes(nc)||rows[r][c].to.push(nc);c=nc}}}
  const nodes=[];
  rows.forEach((row,ri)=>Object.values(row).forEach(n=>{const r=n.r;let k;
-  if(r===1)k='fight';else if(r===8)k='rest';else if(r===5)k='treasure';
+  if(r===1)k='fight';else if(r===NR)k='rest';else if(r===6)k='treasure';
   else{const x=rr();k=r>=3&&x<0.16?'elite':x<0.5?'fight':x<0.66?'event':x<0.8?'shop':r>=3&&x<0.9?'rest':'fight'}
   n.k=k;n.id=r+'-'+n.c;n.jx=Math.round((rr()-0.5)*14);n.to=n.to.map(c=>(r+1)+'-'+c);
-  if(k==='fight'||k==='elite')n.foe=genFoe(rr,act,r,k);nodes.push(n)}));
+  if(k==='fight'||k==='elite')n.foe=genFoe(rr,act,flS(r),k);nodes.push(n)}));
  decorateMap(nodes,act);
- for(const n of nodes)if(n.r===8)n.to=['boss'];
- nodes.push({id:'boss',r:9,c:1.5,k:'boss',to:[],jx:0,foe:genFoe(rr,act,9,'boss')});
+ for(const n of nodes)if(n.r===NR)n.to=['boss'];
+ nodes.push({id:'boss',r:NR+1,c:1.5,k:'boss',to:[],jx:0,foe:genFoe(rr,act,9,'boss')});
  // avoid back-to-back shops/rests
- for(const n of nodes)for(const t of n.to){const m=nodes.find(x=>x.id===t);if(m&&m.r<8&&(m.k==='shop'||m.k==='rest')&&m.k===n.k)m.k='fight',m.foe=genFoe(rr,act,m.r,'fight')}
+ for(const n of nodes)for(const t of n.to){const m=nodes.find(x=>x.id===t);if(m&&m.r<NR&&(m.k==='shop'||m.k==='rest')&&m.k===n.k)m.k='fight',m.foe=genFoe(rr,act,flS(m.r),'fight')}
+ for(const n of nodes)tierNode(n);
  return nodes}
 const node=id=>RUN.map.find(n=>n.id===id);
 function avNodes(){if(!RUN.at)return RUN.map.filter(n=>n.r===1).map(n=>n.id);return node(RUN.at).to}
@@ -1590,13 +1604,13 @@ const ICON={pact:'<svg viewBox="0 0 24 24"><circle cx="12" cy="11" r="7" fill="#
 const KN={horde:'Orda',pact:'Patto',auction:'Asta',rival:'Rivale',fight:'Scontro',elite:'Élite',boss:'Boss',shop:'Negozio',rest:'Riposo',event:'Evento',treasure:'Tesoro'};
 function mapScreen(sel){
  RUN.cur=null;saveRun();G.mode='arena';G.phase='map';
- const av=avNodes(),M=RUN.map,RH=74,top=30,H9=top+9*RH,X=c=>12+c*25.3;
+ const av=avNodes(),M=RUN.map,RH=74,top=30,H9=top+Math.max(...M.map(n=>n.r))*RH,X=c=>12+c*25.3;
  const Y=r=>H9-(r-0.5)*RH;
  const lines=[];for(const n of M)for(const t of n.to){const m=node(t);if(!m)continue;const tk=RUN.path.includes(n.id)&&(RUN.path.includes(m.id)||RUN.at===n.id&&sel===m.id);lines.push(`<line x1="${X(n.c)+n.jx/4}%" y1="${Y(n.r)}" x2="${X(m.c)+m.jx/4}%" y2="${Y(m.r)}" class="${tk?'tk':''}"/>`)}
  const sn=sel&&node(sel);
  let det='';if(sn){const f=sn.foe;det=`<div class="ndet"><div class="ndh">${f?'<canvas data-k="'+f.t+'"></canvas>':`<span class="nic">${ICON[sn.k]}</span>`}<div><b>${KN[sn.k]}${f&&!f.horde?': '+esc(foeName(f)):''}</b>${f?(f.aff.length?`<p class="tags">${esc(foeTags(f).join(', '))}</p>`:''):`<p>${{shop:'Compra poteri e reliquie, cura e potenzia l\'abilità.',rest:'Riposa, allenati o fondi due poteri.',event:'Qualcosa di imprevisto.',treasure:'Una reliquia gratis.'}[sn.k]}</p>`}</div></div>${f?foeInfo(foeFor(sn)):''}${sn.k==='pact'?'<p class="pnote">Patto: puoi rendere questo nemico più forte in cambio di un potere leggendario.</p>':''}${sn.k==='rival'?'<p class="pnote">Il tuo rivale: copierà il tuo potere migliore. Battilo per una reliquia.</p>':''}<button class="btn${sn.k==='boss'||sn.k==='elite'?' red':''}" id="bGo">${f?'Combatti':'Vai'}</button></div>`}
- arenaScreen(`<div class="mhead"><div class="mtop"><h2>Atto ${RUN.act}: ${ACTN[RUN.act-1]}</h2><button class="lnk" id="bAM">Menu</button></div>${RUN.daily?`<p class="dtag">Sfida del giorno: ${esc((DMODS.find(m=>m.id===RUN.dmod)||{}).n||'')}, ${RUN.score|0} punti</p>`:''}<p>Scegli il prossimo passo. Tocca un nodo per vedere cosa c'è.</p></div>
- <div class="map" style="height:${H9+10}px"><svg class="mlines" width="100%" height="${H9+10}">${lines.join('')}</svg>${M.map(n=>{const a=av.includes(n.id),v=RUN.path.includes(n.id);return`<button class="nd k-${n.k}${a?' av':''}${v?' vis':''}${n.id===RUN.at?' at':''}${n.id===sel?' sel':''}" style="left:calc(${X(n.c)+n.jx/4}% - ${n.k==='boss'?36:26}px);top:${Y(n.r)-(n.k==='boss'?36:26)}px" data-id="${n.id}" ${a||n.foe?'':'tabindex="-1"'} aria-label="${KN[n.k]}">${n.foe?`<canvas data-k="${n.foe.t}"></canvas>`:ICON[n.k]}</button>`}).join('')}</div>
+ arenaScreen(`<div class="mhead"><div class="mtop"><h2>Atto ${RUN.act}: ${ACTN[RUN.act-1]}</h2><button class="lnk" id="bAM">Menu</button></div>${RUN.daily?`<p class="dtag">Sfida del giorno: ${esc((DMODS.find(m=>m.id===RUN.dmod)||{}).n||'')}, ${RUN.score|0} punti</p>`:''}<p class="mleg">Sotto ogni nemico l'esperienza, colorata per difficoltà (verde facile, giallo normale, rosso difficile). Il simbolo dice il premio: <b>★</b> potere, <b>▲</b> potenziamento, <b>◆</b> reliquia, <b>●</b> oro extra.</p></div>
+ <div class="map" style="height:${H9+10}px"><svg class="mlines" width="100%" height="${H9+10}">${lines.join('')}</svg>${M.map(n=>{const a=av.includes(n.id),v=RUN.path.includes(n.id);return`<button class="nd k-${n.k}${a?' av':''}${v?' vis':''}${n.id===RUN.at?' at':''}${n.id===sel?' sel':''}" style="left:calc(${X(n.c)+n.jx/4}% - ${n.k==='boss'?36:26}px);top:${Y(n.r)-(n.k==='boss'?36:26)}px" data-id="${n.id}" ${a||n.foe?'':'tabindex="-1"'} aria-label="${KN[n.k]}">${n.foe?`<canvas data-k="${n.foe.t}"></canvas>`:ICON[n.k]}${n.foe&&!n.foe.boss?`<span class="nchip t${n.foe.tier||3}">${n.foe.xp} xp</span>`:''}${n.foe&&(n.foe.drop&&DROPS[n.foe.drop]||n.k==='elite')?`<i class="ndrop d-${n.k==='elite'?'rel':n.foe.drop}">${n.k==='elite'?'◆':DROPS[n.foe.drop]}</i>`:''}</button>`}).join('')}</div>
  ${det}<button class="lnk ab" id="bAbandon">Abbandona la run</button>`);
  scr.querySelectorAll('.nd').forEach(b=>b.onclick=()=>{sfx('click');mapScreen(b.dataset.id===sel?null:b.dataset.id)});
  if($('bGo'))$('bGo').onclick=()=>{if(!av.includes(sel)){sfx('nope');return}enterNode(sel)};
@@ -1673,8 +1687,8 @@ function restScreen(){const H=RUN.H,sp=heroSpec(H),tr=H.pw.filter(p=>!p.k2&&p.l<
  $('bR1').onclick=()=>{H.hp=Math.min(sp.max,H.hp+sp.max*0.5);sfx('puff');done()};
  $('bR2').onclick=()=>{RUN.cur={s:'train'};saveRun();showCur()};$('bR3').onclick=()=>{RUN.cur={s:'fuse',a:[]};saveRun();showCur()}}
 function trainScreen(){const H=RUN.H;
- arenaScreen(`<h2>Allenamento</h2><p>Quale potere alleni?</p><div class="pick3">${H.pw.map((p,i)=>p.k2||p.l>=5?'':`<button class="ccard" data-i="${i}"><canvas data-k="${p.k}"></canvas><b>${esc(TY[p.k].n)}</b>${pips(p.l)}<p class="lvl">${esc(lvlLine(p.k,p.l,p.l+1))}</p></button>`).join('')}</div><button class="btn alt" id="bBk">Indietro</button>`);
- scr.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{H.pw[+b.dataset.i].l++;sfx('magic');done()});$('bBk').onclick=()=>{RUN.cur={s:'rest'};showCur()}}
+ arenaScreen(`<h2>Allenamento</h2><p>${RUN.cur&&RUN.cur.up?'Il premio dello scontro: scegli quale potere sale di livello.':'Quale potere alleni?'}</p><div class="pick3">${H.pw.map((p,i)=>p.k2||p.l>=5?'':`<button class="ccard" data-i="${i}"><canvas data-k="${p.k}"></canvas><b>${esc(TY[p.k].n)}</b>${pips(p.l)}<p class="lvl">${esc(lvlLine(p.k,p.l,p.l+1))}</p></button>`).join('')}</div>${RUN.cur&&RUN.cur.up?'':'<button class="btn alt" id="bBk">Indietro</button>'}`);
+ scr.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{H.pw[+b.dataset.i].l++;markAlbum('p',H.pw[+b.dataset.i].k);sfx('magic');done()});if($('bBk'))$('bBk').onclick=()=>{RUN.cur={s:'rest'};showCur()}}
 function fuseScreen(c){const H=RUN.H,sel=c.a||[];
  arenaScreen(`<h2>Fusione</h2><p>Scegli due poteri al III: diventano un potere solo con entrambe le abilità al ${Math.round(FUSL*100)}%.</p><div class="pick3">${H.pw.map((p,i)=>p.k2||p.l<3?'':`<button class="ccard${sel.includes(i)?' on':''}" data-i="${i}"><canvas data-k="${p.k}"></canvas><b>${esc(TY[p.k].n)}</b>${pips(p.l)}</button>`).join('')}</div><button class="btn" id="bF" ${sel.length===2?'':'disabled'}>Fondi</button><button class="btn alt" id="bBk">Indietro</button>`);
  scr.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,a=sel.includes(i)?sel.filter(x=>x!==i):sel.concat(i).slice(-2);RUN.cur={s:'fuse',a};sfx('click');showCur()});
@@ -1706,11 +1720,11 @@ const AFFD={arm:'Subisce il 25% di danni in meno.',fast:'Più veloce del 25%.',b
 const BOSSD={boss1:'Ogni 5 secondi chiama due scagnozzi. Sotto metà vita accelera e manda onde d\'urto.',boss3:'Fase 1: due raggi rotanti. Sotto due terzi di vita aggiunge spirali di proiettili. Sotto un terzo apre buchi neri e accelera.'};
 function foeStats(f){const T=TY[f.t],m=f.mods,dm=RUN.dmod;let hp=Math.round(T.hp*m.hp*(dm==='giant'?1.2:1));const sp=T.spd*(m.spd||1)*(dm==='fast'?1.25:1);return{hp:m.dup?Math.round(hp*0.6):hp,n:m.dup?2:1,cd:Math.round(T.cd*(m.cdM||1)*10)/10,spd:Math.round(sp*10)/10,pw:Math.round((m.pw||1)*100)}}
 function foePowers(f){if(f.horde)return f.kinds.map(k=>({k:'mob_'+k,n:TY['mob_'+k].n,d:TY['mob_'+k].d}));const m=f.mods,out=[];if(f.boss){out.push({k:f.t,n:TY[f.t].n,d:f.t==='boss2'?`Ruba un potere ogni 6 secondi, a rotazione: ${m.pool.map(k=>TY[k].n).join(', ')}. Sotto metà vita ne usa due insieme.`:BOSSD[f.t]});if(m.pool)for(const k of m.pool)out.push({k,n:TY[k].n,d:TY[k].d})}else{out.push({k:f.t,n:TY[f.t].n,d:TY[f.t].d});for(const k of m.abs||[])if(k!==f.t)out.push({k,n:TY[k].n,d:TY[k].d})}return out}
-function foeInfo(f){if(f.horde)return`<div class="finfo"><p class="frw"><b>${f.total} nemici</b> in 5 ondate. Cadono in fretta, ma attaccano in gruppo: tienili lontani o falciali.</p><div class="fpw">${f.kinds.map(k=>`<div><canvas data-k="mob_${k}"></canvas><p><b>${esc(TY['mob_'+k].n)}</b> ${esc(TY['mob_'+k].d)}</p></div>`).join('')}</div><p class="frw">Ricompensa: ${f.gold} oro e ${f.xp} esperienza, più un extra per ogni nemico abbattuto, e due scelte di potere. La tua vita: ${Math.round(heroSpec(RUN.H).hp)}.</p></div>`;const st=foeStats(f),pw=foePowers(f),af=f.aff.filter(k=>AFFD[k]);
+function foeInfo(f){if(f.horde)return`<div class="finfo"><p class="frw"><b>${f.total} nemici</b> in 5 ondate. Cadono in fretta, ma attaccano in gruppo: tienili lontani o falciali.</p><div class="fpw">${f.kinds.map(k=>`<div><canvas data-k="mob_${k}"></canvas><p><b>${esc(TY['mob_'+k].n)}</b> ${esc(TY['mob_'+k].d)}</p></div>`).join('')}</div><p class="frw"><b class="tier t${f.tier||2}">${TIERN[f.tier||2]}</b> Ricompensa: ${f.xp} esperienza e ${f.gold} oro, più un extra per ogni nemico abbattuto, e ${DROPN[f.drop||'pow']}. La tua vita: ${Math.round(heroSpec(RUN.H).hp)}.</p></div>`;const st=foeStats(f),pw=foePowers(f),af=f.aff.filter(k=>AFFD[k]);
  return`<div class="finfo"><div class="fst"><span><b>${st.n>1?'2 × ':''}${st.hp}</b> vita</span><span><b>${String(st.cd).replace('.',',')}</b> danno</span><span><b>${String(st.spd).replace('.',',')}</b> velocità</span><span><b>${st.pw}%</b> forza poteri</span></div>
  <div class="fpw">${pw.map(p=>`<div><canvas data-k="${p.k}"></canvas><p><b>${esc(p.n)}</b> ${esc(p.d)}</p></div>`).join('')}</div>
  ${af.length?`<ul class="faff">${af.map(k=>`<li><b>${AFF[k].n}:</b> ${AFFD[k]}</li>`).join('')}</ul>`:''}
- <p class="frw">Ricompensa: ${f.gold} oro, ${f.xp} esperienza. La tua vita: ${Math.round(heroSpec(RUN.H).hp)}.</p></div>`}
+ <p class="frw">${f.tier?`<b class="tier t${f.tier}">${TIERN[f.tier]}</b> `:''}Ricompensa: ${f.xp} esperienza, ${f.gold} oro${f.elite&&!f.rival?', una reliquia e una scelta di potere':f.boss?', reliquie e un potere':f.drop?', '+DROPN[f.drop]:''}. La tua vita: ${Math.round(heroSpec(RUN.H).hp)}.</p></div>`}
 // ---- contenuti arena: patti, asta, rivale, ascensioni, album ----
 const ACT3={dash:['Supernova','Lo scatto esplode quando colpisce e ferisce chi è vicino.'],shield:['Specchio','Mentre sei protetto rimandi il 60% dei colpi.'],wave:['Terremoto','L\'onda stordisce i nemici per quasi un secondo.'],heal:['Rinascita','Curi, togli veleno e stordimento e resti intoccabile per un attimo.']};
 const actName=a=>a.l>=3?ACT3[a.k][0]:ACTS[a.k].n+' '+ROMAN[a.l];
@@ -1719,9 +1733,9 @@ const TAUNT=['Ci rivediamo! Ho studiato la tua mossa: {p}.','Ancora tu? Stavolta
 function legOffer(n){const own=new Set(RUN.H.pw.flatMap(p=>p.k2?[p.k,p.k2]:[p.k]));return shuf(PLEG.filter(k=>!own.has(k)&&ARPOW.includes(k))).slice(0,n).map(k=>({k,l:1}))}
 function markAlbum(t,k){META.album=META.album||{p:{},r:{}};const A=META.album[t];if(!A[k]){A[k]=1;saveMeta();return true}return false}
 function decorateMap(nodes,act){const fights=nodes.filter(n=>n.k==='fight'&&n.r>=3);for(const n of fights)if(rr()<0.16)n.k='pact';
- for(const n of nodes)if(n.k==='fight'&&rr()<0.42){n.k='horde';n.foe=genHorde(rr,act,n.r)}
+ for(const n of nodes)if(n.k==='fight'&&rr()<0.42){n.k='horde';n.foe=genHorde(rr,act,flS(n.r))}
  for(const n of nodes)if(n.k==='shop'&&rr()<0.35)n.k='auction';
- const cand=nodes.filter(n=>(n.k==='fight'||n.k==='pact')&&n.r>=3&&n.r<=6);if(cand.length&&RUN.rival){const n=cand[Math.floor(rr()*cand.length)];n.k='rival';n.foe=genFoe(rr,act,n.r,'elite');n.foe.t=RUN.rival;n.foe.rival=true}}
+ const cand=nodes.filter(n=>(n.k==='fight'||n.k==='pact')&&n.r>=3&&n.r<=8);if(cand.length&&RUN.rival){const n=cand[Math.floor(rr()*cand.length)];n.k='rival';n.foe=genFoe(rr,act,flS(n.r),'elite');n.foe.t=RUN.rival;n.foe.rival=true}}
 function foeFor(n){let f=JSON.parse(JSON.stringify(n.foe));const m=f.mods,A=RUN.asc||0;if(f.horde){if(A>=1)f.M.hp*=1.1;if(A>=6)f.M.cd*=1.12;if(RUN.dmod==='fast')f.M.spd*=1.2;return f}m.teleA=[0,0.65,0.9,1.1][RUN.act]||1;
  if(RUN.dmod==='fast')m.spd=(m.spd||1)*1.25;if(RUN.dmod==='giant'){m.r=(m.r||1)*1.15;m.hp*=1.2}
  if(A>=1)m.hp*=1.1;if(A>=2)m.teleF=0.8;if(A>=5&&f.boss)m.hp*=1.25;if(A>=6)m.cdM=(m.cdM||1)*1.12;
@@ -1757,16 +1771,15 @@ function arenaEnd(loser){
  if(loser!==1&&H.rel.includes('phoenix')&&!RUN.phx){RUN.phx=true;H.hp=Math.round(heroSpec(H).max*0.3);RUN.cur={s:'phx'};saveRun();sfx('magic');showCur();return}
  if(loser!==1){RUN.cur={s:'over',n:G.node,f:foeName(f)};RUN.q=[];RUN.dead=true;saveRun();sfx('lose');showCur();return}
  H.hp=Math.max(1,Math.round(h?h.hp:1));RUN.st.kills++;if(f.elite)RUN.st.elites++;RUN.score=(RUN.score||0)+runScore(f);if(f.boss&&RUN.act>=3){RUN.won=true;RUN.score+=300}
- const mk2=(S.mobK||0);let g=(f.gold+(f.horde?Math.round(mk2*0.5):0))*(RUN.dmod==='gold'?2:1);if(R.banca)g=Math.round(g*1.5);if(R.bounty&&(f.elite||f.boss))g+=12;if(R.piggy)g=Math.round(g*1.3);const i=0;RUN.gold+=g;RUN.st.gold+=g;
+ const mk2=(S.mobK||0);let g=(f.gold+(f.horde?Math.round(mk2*0.5):0)+(f.drop==='gold'?Math.round(f.gold*1.3)+10:0))*(RUN.dmod==='gold'?2:1);if(R.banca)g=Math.round(g*1.5);if(R.bounty&&(f.elite||f.boss))g+=12;if(R.piggy)g=Math.round(g*1.3);const i=0;RUN.gold+=g;RUN.st.gold+=g;
  const x=Math.round((f.xp+(f.horde?mk2:0))*(R.scholar?1.3:1));H.xp+=x;const sp=heroSpec(H),h0=H.hp;H.hp=Math.min(sp.max,H.hp+sp.max*((R.medkit?0.4:0.3)-((RUN.asc||0)>=3?0.1:0)));const hl=Math.round(H.hp-h0);
  const q=[{s:'sum',g,i,x,h:hl,boss:!!f.boss}];
  while(H.xp>=xpNeed(H.lv)){H.xp-=xpNeed(H.lv);H.lv++;q.push({s:'lvl',o:shuf(Object.keys(STATUP)).slice(0,3)})}
  if(f.boss){q.push({s:'rel',o:relOffer(3),t:'Il bottino del boss'});q.push({s:'pow',o:powOffer(3)});q.push(RUN.act>=3?{s:'win'}:{s:'act'})}
  else if(f.elite){q.push({s:'rel',o:relOffer(1),t:"Il bottino dell'élite",skip:1});q.push({s:'pow',o:powOffer(3)})}
- else q.push({s:'pow',o:powOffer(3)});
- if(f.horde)q.push({s:'pow',o:powOffer(3),t:'Bottino dell\'orda: un altro potere'});
+ else{const d=f.drop||'pow';if(d==='pow')q.push({s:'pow',o:powOffer(3)});else if(d==='up')q.push(H.pw.some(p=>!p.k2&&p.l<5)?{s:'train',up:1}:{s:'pow',o:powOffer(3)});else if(d==='rel')q.push({s:'rel',o:relOffer(2),t:'Il bottino: una reliquia'})}
  if(f.pact){q.push({s:'pow',o:legOffer(3),t:'Il patto è rispettato: un potere leggendario'});RUN.pact=null}
- if(f.rival){RUN.rivalN=(RUN.rivalN||0)+1;if(RUN.rivalN>=3&&!H.rel.includes('trophy'))q.push({s:'rel',o:['trophy'],t:'Il rivale si arrende per sempre'});else q.push({s:'rel',o:relOffer(2),t:'Il rivale scappa e lascia cadere qualcosa'})}
+ if(f.rival){RUN.rivalN=(RUN.rivalN||0)+1;if(RUN.rivalN>=3&&!H.rel.includes('trophy'))q.push({s:'rel',o:['trophy'],t:'Il rivale si arrende per sempre'})}
  RUN.q=q.concat(RUN.q);RUN.cur=null;saveRun();if(RUN.daily)pushScore();G.phase='result';sfx('win');showCur()}
 function overScreen(c){const H=RUN.H,win=c.s==='win',st=RUN.st,min=Math.round((Date.now()-RUN.t0)/60000);
  const fin=RUN;if(fin.daily){fin.dead=!win;fin.won=win;RUN=fin;pushScore();const d=META.daily[fin.daily];if(d)d.live=0;saveMeta()}let unl='';if(win&&!fin.daily&&(fin.asc||0)>=(META.asc||0)&&(META.asc||0)<6){META.asc=(fin.asc||0)+1;fin.ascU=META.asc}if(win&&!fin.daily){const ch=H.ch||'hero',i=CHARS.findIndex(c=>c.id===ch);META.wins[ch]=(META.wins[ch]||0)+1;if(i+2>META.unl&&CHARS[i+1]){META.unl=i+2;unl=CHARS[i+1].n}saveMeta()}RUN=null;saveRun();
