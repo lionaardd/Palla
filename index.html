@@ -483,7 +483,7 @@ function makeSim(seed,ents){
   b.mimoOf=o.ty;
   if(b.ty==='mimo'&&!b.fu){b.A=Object.assign({},o.A,{mimo:1});b.pw=o.pw;b.rb=o.rb;b.r=o.rb*RSC;b.hp=b.max=o.max;b.spd=o.spd;b.cd=o.cd}
   else Object.assign(b.A,o.A)}
- for(const b of S.balls){S.smax[b.side]+=b.max;if(b.A.potato)S.pots.push({h:b,o:b.side,t:210,cd:0,w:0})}
+ for(const b of S.balls){if(!b.decoy)S.smax[b.side]+=b.max;if(b.A.potato)S.pots.push({h:b,o:b.side,t:210,cd:0,w:0})}
  S.gamble=S.balls.some(b=>b.A.gamble);S.glutton=S.balls.some(b=>b.A.glutton);S.crafter=S.balls.some(b=>b.A.crafter);for(const b of S.balls)if(b.A.bubble)b.shield=true;
  return S;
 }
