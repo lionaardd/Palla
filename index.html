@@ -1787,7 +1787,8 @@ function powScreen(c){
 function replScreen(c){
  arenaScreen(`<h2>Spazi pieni</h2><p>Quale potere sostituisci con ${esc(TY[c.o.k].n)} ${ROMAN[c.o.l]}?</p><div class="pick3">${RUN.H.pw.map((p,i)=>`<button class="ccard" data-i="${i}"><canvas data-k="${p.k}" data-f="${p.k2||''}"></canvas><b>${esc(powName(p))}</b>${pips(p.l)}</button>`).join('')}</div><button class="btn alt" id="bSk">Tieni i poteri che hai${c.o.refund?'<small>Ti ridò '+c.o.refund+' oro</small>':''}</button>`);
  scr.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{RUN.H.pw[+b.dataset.i]={k:c.o.k,l:c.o.l};sfx('magic');done()});$('bSk').onclick=()=>{if(c.o.refund){RUN.gold+=c.o.refund;sfx('coin')}else sfx('click');done()}}
-function relScreen(c){const o=c.o.length?c.o:[];
+function relScreen(c){const o=c.o&&c.o.length?c.o:[];
+ if(!o.length){const g=c.s==='treasure'||c.t==='Il bottino del boss'?90:50;arenaScreen(`<div class="rwin"><h2>Collezione completa</h2><p>Hai già tutte le reliquie: al posto di questa ricevi ${g} oro.</p></div><button class="btn" id="bOk">Prendi ${g} oro</button>`);$('bOk').onclick=()=>{RUN.gold+=g;sfx('coin');done()};return}
  arenaScreen(`<h2>${c.s==='treasure'?'Tesoro!':c.t||'Scegli una reliquia'}</h2><p>Le reliquie restano per tutta la run. Alcune coppie formano una combo.</p><div class="pick3">${o.map(k=>relCard(k)).join('')}</div>${c.s==='treasure'||c.skip?'<button class="btn alt" id="bSk">Prendi 25 oro invece</button>':''}`);
  scr.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{addRel(b.dataset.r);done()});
  if($('bSk'))$('bSk').onclick=()=>{RUN.gold+=25;sfx('coin');done()}}
@@ -1948,7 +1949,7 @@ const CIM=[
  {id:'pack',n:'Zaino',r:3,d:s=>['abilità attiva al livello II','abilità attiva al II e +10 vita','abilità attiva al II e +20 vita'][s-1],f:(R,s)=>{R.H.act.l=Math.max(R.H.act.l,2);R.H.max+=[0,10,20][s-1];R.H.hp=R.H.max}},
  {id:'clover',n:'Quadrifoglio',r:3,d:s=>`+${[20,30,40][s-1]}% probabilità di carte rare e leggendarie`,f:(R,s)=>{R.cim.rare+=[0.2,0.3,0.4][s-1]}},
  {id:'magnet',n:'Calamita d\'oro',r:3,d:s=>['una carta in più nella prima scelta di ogni atto','una carta in più nelle prime 2 scelte di ogni atto','una carta in più nelle prime 3 scelte di ogni atto'][s-1],f:(R,s)=>{R.cim.c4=s}},
- {id:'crown',n:'Corona di cartone',r:4,d:s=>['inizi con una reliquia rara a caso','reliquia rara a caso e +10 vita','reliquia rara a caso e +20 vita'][s-1],f:(R,s)=>{const P=Object.keys(RELS).filter(k=>rrar(k)===2&&!R.H.rel.includes(k));R.H.rel.push(P[Math.floor(Math.random()*P.length)]);R.H.max+=[0,10,20][s-1];R.H.hp=R.H.max}},
+ {id:'crown',n:'Corona di cartone',r:4,d:s=>['inizi con una reliquia rara a caso','reliquia rara a caso e +10 vita','reliquia rara a caso e +20 vita'][s-1],f:(R,s)=>{const P=Object.keys(RELS).filter(k=>rrar(k)===2&&!R.H.rel.includes(k));if(P.length)R.H.rel.push(P[Math.floor(Math.random()*P.length)]);R.H.max+=[0,10,20][s-1];R.H.hp=R.H.max}},
  {id:'medal',n:'Medaglia del campione',r:4,d:s=>['scegli il primo potere tra 3, prima di partire','primo potere tra 3, anche rari','primo potere tra 3, anche rari, al livello II'][s-1],f:(R,s)=>{R.q.push({s:'pow',o:withRW(s>1?[0,40,50,10]:[0,66,30,4],()=>powOffer(3,true)).map(o=>Object.assign(o,{l:s>2?2:1})),t:'La medaglia: scegli il primo potere'})}},
  {id:'heart',n:'Cuore di scorta',r:4,d:s=>['inizi con il Cuore di riserva','Cuore di riserva e +10 vita','Cuore di riserva e +20 vita'][s-1],f:(R,s)=>{if(!R.H.rel.includes('phoenix'))R.H.rel.push('phoenix');R.H.max+=[0,10,20][s-1];R.H.hp=R.H.max}}];
 const CIMI=Object.fromEntries(CIM.map(c=>[c.id,c]));
