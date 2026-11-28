@@ -1436,8 +1436,9 @@ function menu(){
  refreshOnline();setCtrl('');hud();demoStart();setMusic('menu');
 }
 function saveName(){sfx('click');const v=($('nick')?.value||'').trim().slice(0,16);myName=v;try{localStorage.setItem('pvp-name',v)}catch(e){}}
-const OPTD={draft:1,lives:3,hand:0,fu:1,steal:1,lock:1,hp:1,spd:1,size:1,terr:0,mut:0,dur:1},FMTS=['1v1','2v2','3v3'],FUP=[0,0.05,0.35,1];
+const OPTD={mirror:0,draft:1,lives:3,hand:0,fu:1,steal:1,lock:1,hp:1,spd:1,size:1,terr:0,mut:0,dur:1},FMTS=['1v1','2v2','3v3'],FUP=[0,0.05,0.35,1];
 const OPTS=[
+ {k:'mirror',n:'Mazzi uguali',d:'Le due squadre ricevono la stessa mano di palle, pescata a caso: vince chi la usa meglio. Niente draft e niente furti.',v:[[0,'No'],[1,'Sì']]},
  {k:'draft',n:'Draft',d:'Con il draft si vetano e si scelgono le palle a turno. Senza, ogni squadra riceve una mano a caso.',v:[[1,'Sì'],[0,'Mani casuali']]},
  {k:'lives',n:'Vite',d:'Quanti round deve perdere una squadra per essere eliminata.',v:[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],[7,'7']]},
  {k:'hand',n:'Palle per mano',d:'Quante palle ha ogni squadra. Auto: 5 in 1v1, 6 in 2v2, 7 in 3v3.',v:[[0,'Auto'],[3,'3'],[4,'4'],[5,'5'],[6,'6'],[8,'8']]},
@@ -1463,7 +1464,7 @@ function rulesScreen(back,info){G.inRules=true;showScreen(`<h2 style="font-size:
  $('bRst').onclick=()=>{OPT=Object.assign({},OPTD);saveOpt();sfx('click');rulesScreen(back)};$('bOk').onclick=()=>{sfx('click');G.inRules=false;back()}}
 function dOrder(){const snake=[];const n=2*handN();for(let i=0;i<n;i++)snake.push(['p',[0,1,1,0][i%4]]);return[['b',0],['b',1],...snake]}
 function newMatch(ms,customs){
- G.ms=ms>>>0;const H=handN(),base=poolOf(G.ms,gop('draft')?2+2*H:2*H);G.pool=base.concat(customs||[]);
+ G.ms=ms>>>0;const H=handN(),base=poolOf(G.ms,gop('mirror')?H:gop('draft')?2+2*H:2*H);G.pool=base.concat(customs||[]);
  G.da=G.P.map(()=>[]);G.hands=[[],[]];G.locked=[[],[]];G.hearts=[gop('lives'),gop('lives')];G.round=0;G.hls=[];G.hlVid=null;G.su=G.P.map(()=>false);dKey='';
 }
 function localCustoms(){if(!myCustom)return[];regCustom('cu0',myCustom,G.P[0].name);return['cu0']}
@@ -1473,7 +1474,7 @@ function startLocal(mode){
  newMatch(Math.random()*4294967296,localCustoms());draftScreen(true);
 }
 function dState(){
- if(!gop('draft')){const H=handN(),hands=[G.pool.slice(0,H),G.pool.slice(H,2*H)];for(const id of G.pool.slice(2*H)){const sl=parseInt(id.slice(2),10);if(TY[id]&&TY[id].custom&&sl>=0)hands[sl%2].push(id)}return{step:0,done:true,turn:null,hands,used:{},ord:[]}}
+ if(gop('mirror')||!gop('draft')){const H=handN(),M=gop('mirror'),hands=M?[G.pool.slice(0,H),G.pool.slice(0,H)]:[G.pool.slice(0,H),G.pool.slice(H,2*H)];for(const id of G.pool.slice(M?H:2*H)){const sl=parseInt(id.slice(2),10);if(TY[id]&&TY[id].custom&&sl>=0){if(M){hands[0].push(id);hands[1].push(id)}else hands[sl%2].push(id)}}return{step:0,done:true,turn:null,hands,used:{},ord:[]}}
  const ord=dOrder(),used={},hands=[[],[]],idx=G.P.map(()=>0),tc=[0,0];let step=0,turn=null;
  for(;step<ord.length;step++){const [k,s]=ord[step],mem=members(s),w=mem[tc[s]%mem.length],id=(G.da[w]||[])[idx[w]];
   if(id===undefined||!G.pool.includes(id)||used[id]){turn=[k,s,w];break}used[id]=k+s;idx[w]++;tc[s]++;if(k==='p')hands[s].push(id)}
@@ -1509,7 +1510,7 @@ function pickScreen(slot){
  showStage();G.phase='pick';G.aimSlot=slot;setCtrl('');hint.classList.add('off');draw();
  const s=sideOf(slot),mate=takenByMate(slot);let av=avail(slot).filter(id=>!mate.includes(id));if(!av.length)av=avail(slot);if(!av.includes(G.sel))G.sel=av[0];
  const oppFree=G.hands[1-s].filter(id=>!G.locked[1-s].includes(id));
- const stealTxt=G.su[slot]||!gop('steal')?'':(G.steal[slot]?`<p>Ruberai <b>${esc(TY[G.steal[slot]].n)}</b> a fine round. <button class="lnk" id="bNoSt">annulla</button></p>`:`<button class="btn alt" id="bSt">Ruba una palla<small>Una sola volta per partita</small></button>`);
+ const stealTxt=G.su[slot]||!gop('steal')||gop('mirror')?'':(G.steal[slot]?`<p>Ruberai <b>${esc(TY[G.steal[slot]].n)}</b> a fine round. <button class="lnk" id="bNoSt">annulla</button></p>`:`<button class="btn alt" id="bSt">Ruba una palla<small>Una sola volta per partita</small></button>`);
  panel(`<h2><span class="tm s${s}">${esc(G.P[slot].name)}</span>, scegli la palla</h2>
  <div class="tiles" style="grid-template-columns:repeat(${Math.min(6,Math.max(5,G.hands[s].length))},minmax(0,1fr))">${G.hands[s].map(id=>`<button class="tile${id===G.sel?' sel':''}" data-id="${id}" ${av.includes(id)?'':'disabled'}><canvas></canvas>${esc(TY[id].n)}</button>`).join('')}</div>
  <div class="det"><b>${esc(TY[G.sel].n)}</b><em>${TY[G.sel].hp} HP, velocità ${TY[G.sel].spd}</em><p>${esc(TY[G.sel].d)}</p></div>
@@ -1554,7 +1555,7 @@ function lockAim(slot){
   const av=avail(1);G.picks[1]=av[Math.floor(Math.random()*av.length)];
   G.pos[1]=clampPos(1,150+Math.random()*700,80+Math.random()*340);
   const x=500+(Math.random()-0.5)*700-G.pos[1][0],y=500+(Math.random()-0.5)*700-G.pos[1][1],l=Math.hypot(x,y)||1;G.aims[1]=[x/l,y/l];
-  if(gop('steal')&&!G.su[1]&&Math.random()<0.25){const f=G.hands[0].filter(id=>!G.locked[0].includes(id));if(f.length)G.steal[1]=f[Math.floor(Math.random()*f.length)]}
+  if(gop('steal')&&!gop('mirror')&&!G.su[1]&&Math.random()<0.25){const f=G.hands[0].filter(id=>!G.locked[0].includes(id));if(f.length)G.steal[1]=f[Math.floor(Math.random()*f.length)]}
   fight();
  }else{
   G.phase='wait';G.sim=null;draw();
@@ -1680,7 +1681,7 @@ const xpNeed=lv=>20+lv*18;
 const NR=10,flS=r=>Math.max(1,Math.round(r*0.8));
 const TIERN=['','Facile','Normale','Difficile'],DROPN={pow:'una scelta di potere',up:'un potenziamento a scelta',rel:'una reliquia a scelta',gold:'oro extra',none:'solo oro ed esperienza'},DROPS={pow:'★',up:'▲',rel:'◆',gold:'●'};
 function tierNode(n){const f=n.foe;if(!f||f.boss||f.elite&&!f.rival)return;let t=n.k==='rival'?3:n.k==='pact'?2:(()=>{const x=rr();return x<0.33?1:x<0.75?2:3})();
- const W=[null,{none:45,gold:30,up:25},{pow:40,up:30,gold:15,none:15},{pow:45,up:30,rel:25}][t];if(f.horde){W.up=(W.up||0)+(W.none||0);W.none=0}
+ const W=[null,{none:45,gold:30,up:25},{pow:40,up:30,gold:15,none:15},{pow:50,up:38,rel:12}][t];if(f.horde){W.up=(W.up||0)+(W.none||0);W.none=0}
  let tot=0;for(const k in W)tot+=W[k];let x=rr()*tot,d='none';for(const k in W){x-=W[k];if(x<=0){d=k;break}}if(n.k==='pact')d='pow';if(n.k==='rival')d='rel';
  const hs=[0,0.8,1,1.25][t],ps=[0,0.85,1,1.15][t],rs=[0,0.7,1,1.6][t];
  if(f.horde){f.M.hp*=hs;f.M.cd*=ps}else{f.mods.hp*=hs;f.mods.pw=(f.mods.pw||1)*ps;f.mods.cdM=(f.mods.cdM||1)*ps}
@@ -1753,7 +1754,7 @@ function mapScreen(sel){
 }
 function enterNode(id){const n=node(id);RUN.at=id;RUN.path.push(id);if(n.k==='pact'){RUN.cur={s:'pact',n:id};saveRun();sfx('lock');showCur();return}if(n.k==='auction'){RUN.cur={s:'auction'};saveRun();sfx('lock');showCur();return}if(n.foe)RUN.pend=id;saveRun();sfx('lock');
  if(n.foe){arenaFight(n);return}
- if(n.k==='shop'){RUN.shop=null;RUN.cur={s:'shop'}}else if(n.k==='rest')RUN.cur={s:'rest'};else if(n.k==='event')RUN.cur={s:'event',e:rpick(EVENTS.filter(e=>!e.ok||e.ok())).id};else RUN.cur={s:'treasure',o:relOffer(3)};
+ if(n.k==='shop'){RUN.shop=null;RUN.cur={s:'shop'}}else if(n.k==='rest')RUN.cur={s:'rest'};else if(n.k==='event')RUN.cur={s:'event',e:rpick(EVENTS.filter(e=>!e.ok||e.ok())).id};else RUN.cur=rr()<0.5?{s:'treasure',o:relOffer(2)}:{s:'pow',o:withRW([0,35,45,20],()=>powOffer(3)),t:'Tesoro! Dentro c\'è un potere raro'};
  saveRun();showCur()}
 function showCur(){const c=RUN.cur;if(!c&&RUN.pend&&node(RUN.pend)){arenaFight(node(RUN.pend));return}if(!c){if(RUN.q.length){RUN.cur=RUN.q.shift();saveRun();showCur()}else mapScreen();return}
  ({chest:chestScreen,loop:loopScreen,pact:pactScreen,auction:auctionScreen,phx:()=>{arenaScreen(`<div class="rwin"><h2>Salvata!</h2><p>Il Cuore di riserva si spezza: riparti con il 30% della vita. Niente ricompense per questo scontro.</p></div><button class="btn" id="bOk">Continua</button>`);$('bOk').onclick=()=>{sfx('click');done()}},sum:sumScreen,lvl:lvlScreen,pow:powScreen,rel:relScreen,shop:shopScreen,rest:restScreen,event:eventScreen,treasure:relScreen,act:actScreen,repl:replScreen,train:trainScreen,fuse:fuseScreen,actsw:actSwScreen,over:overScreen,win:overScreen})[c.s](c)}
@@ -1794,14 +1795,14 @@ function relScreen(c){const o=c.o&&c.o.length?c.o:[];
  if($('bSk'))$('bSk').onclick=()=>{RUN.gold+=25;sfx('coin');done()}}
 function addRel(k){markAlbum('r',k);const H=RUN.H,before=heroSpec(H).max;H.rel.push(k);sfx(comboHint(k)?'magic':'ding');const after=heroSpec(H).max;if(after>before)H.hp+=after-before}
 function loopScreen(){const L=(RUN.loop||0)+1;
- arenaScreen(`<div class="rwin"><h2>${L>1?'Ciclo '+L+' completato!':'Hai vinto!'}</h2><p>Puoi chiudere la run e incassare i premi, oppure ripartire dall'atto 1 con la stessa build: Ciclo ${L+1}, nemici molto più forti e premi più ricchi.</p></div><div class="rest"><button class="btn red" id="bLp">Continua: Ciclo ${L+1}<small>Nemici con circa ${Math.round((1+0.7*L)*100)}% di vita, ricompense +${30*L}%</small></button><button class="btn alt" id="bLe">Chiudi la run e incassa</button></div>`);
+ arenaScreen(`<div class="rwin"><h2>${L>1?'Ciclo '+L+' completato!':'Hai vinto!'}</h2><p>Puoi chiudere la run e incassare i premi, oppure ripartire dall'atto 1 con la stessa build: Ciclo ${L+1}, nemici molto più forti e premi più ricchi.</p></div><div class="rest"><button class="btn red" id="bLp">Continua: Ciclo ${L+1}<small>Forti come all'atto 3, poi vita ×${(1.3**L).toFixed(1).replace('.',',')} e danni ×${(1.7**L).toFixed(1).replace('.',',')}. Ricompense +${30*L}%</small></button><button class="btn alt" id="bLe">Chiudi la run e incassa</button></div>`);
  $('bLp').onclick=()=>{RUN.loop=L;RUN.act=0;sfx('rage');saveRun();actScreen()};$('bLe').onclick=()=>{RUN.cur={s:'win'};saveRun();showCur()}}
 function actScreen(){RUN.act++;RUN.map=genMap(RUN.act);RUN.at=null;RUN.path=[];RUN.H.hp=heroSpec(RUN.H).max;RUN.cur=null;saveRun();
  arenaScreen(`<div class="rwin"><h2>${RUN.loop&&RUN.act===1?'Ciclo '+(RUN.loop+1)+'! ':''}Atto ${RUN.act}: ${ACTN[RUN.act-1]}</h2><p>${RUN.loop&&RUN.act===1?'Si ricomincia, con la tua build e nemici molto più forti.':'Vita al massimo. I nemici da qui sono più forti e hanno più modificatori.'}</p></div><button class="btn" id="bOk">Avanti</button>`);$('bOk').onclick=()=>{sfx('click');mapScreen()}}
 // shop
 function price(p){return Math.max(1,Math.round(p*(rels().coupon?0.75:1)*((RUN.asc||0)>=4?1.25:1)))}
 function genShop(){const S=RUN.shop||{rr:0,heal:false,actUp:false,items:[]};
- const pw=powOffer(3).map(o=>({t:'pow',o,p:price(o.up?30+15*o.l:[0,34,50,72][prar(o.k)]+(o.l>1?20:0))})),rl=relOffer(2).map(k=>({t:'rel',k,p:price([0,62,85,120][rrar(k)]+Math.floor(rr()*12))}));
+ const pw=powOffer(3).map(o=>({t:'pow',o,p:price(o.up?30+15*o.l:[0,34,50,72][prar(o.k)]+(o.l>1?20:0))})),rl=relOffer(2).map(k=>({t:'rel',k,p:price([0,72,98,140][rrar(k)]+Math.floor(rr()*12))}));
  S.items=pw.concat(rl);RUN.shop=S;saveRun()}
 function shopScreen(){if(!RUN.shop)genShop();const S=RUN.shop,H=RUN.H,sp=heroSpec(H),rr=(RUN.cim&&RUN.cim.rr>0)?0:price(5+3*S.rr),hc=price(18),ac=price(55);
  const it=S.items.map((x,i)=>{const cant=x.sold||RUN.gold<x.p;const tag=`<span class="price${x.sold?' sold':''}">${x.sold?'Venduto':x.p+' oro'}</span>`,at=`data-i="${i}"`;const h=x.t==='pow'?powCard(x.o,tag,at):relCard(x.k,tag,at);return cant?h.replace('class="ccard','class="ccard off'):h}).join('');
@@ -1874,7 +1875,10 @@ function decorateMap(nodes,act){const fights=nodes.filter(n=>n.k==='fight'&&n.r>
  for(const n of nodes)if(n.k==='fight'){const x=rr();if(x<0.36){n.k='horde';n.foe=genHorde(rr,act,flS(n.r))}else if(x<0.58&&n.r>=2){n.k='squad';n.foe=genSquad(rr,act,flS(n.r))}}
  for(const n of nodes)if(n.k==='shop'&&rr()<0.35)n.k='auction';
  const cand=nodes.filter(n=>(n.k==='fight'||n.k==='pact')&&n.r>=3&&n.r<=8);if(cand.length&&RUN.rival){const n=cand[Math.floor(rr()*cand.length)];n.k='rival';n.foe=genFoe(rr,act,flS(n.r),'elite');n.foe.t=RUN.rival;n.foe.rival=true}}
-function foeFor(n){let f=JSON.parse(JSON.stringify(n.foe));const m=f.mods,A=RUN.asc||0,LP=RUN.loop||0;if(f.horde)f.M.hp*=1.08;else{m.hp*=1.08;m.pw=(m.pw||1)*1.04}if(LP){const ls=1+0.3*LP;f.xp=Math.round(f.xp*ls);f.gold=Math.round(f.gold*ls);if(f.horde){f.M.hp*=1+0.7*LP;f.M.cd*=1+0.25*LP;f.M.spd*=1+0.05*LP}else{m.hp*=1+0.7*LP;m.pw=(m.pw||1)*(1+0.25*LP);m.cdM=(m.cdM||1)*(1+0.22*LP);m.spd=(m.spd||1)*(1+0.04*LP)}}if(f.horde){if(A>=1)f.M.hp*=1.1;if(A>=6)f.M.cd*=1.12;if(RUN.dmod==='fast')f.M.spd*=1.2;return f}m.teleA=[0,0.65,0.9,1.1][RUN.act]||1;
+function foeFor(n){let f=JSON.parse(JSON.stringify(n.foe));const m=f.mods,A=RUN.asc||0,LP=RUN.loop||0;if(f.horde)f.M.hp*=1.08;else{m.hp*=1.08;m.pw=(m.pw||1)*1.04}const AM=[1,1,1.1,1.2][RUN.act]||1;if(f.horde)f.M.hp*=AM;else if(!f.boss){m.hp*=AM;m.pw=(m.pw||1)*(AM===1?1:AM-0.06)}
+ if(LP){const ls=1+0.3*LP,L=f.L||8,L2=L+24*LP,hpF=x=>0.24+0.07*x+0.045*Math.max(0,x-8)+0.06*Math.max(0,x-16);f.xp=Math.round(f.xp*ls);f.gold=Math.round(f.gold*ls);
+  if(f.horde){const a=f.squad?0.15:0.1,b=f.squad?0.07:0.05;f.M.hp*=(0.75+a*L2)/(0.75+a*L)*Math.pow(1.3,LP);f.M.cd*=(0.5+b*L2)/(0.5+b*L)*Math.pow(1.6,LP);f.M.spd*=1+0.05*LP}
+  else{m.hp*=(f.boss?Math.max(1,3.6/m.hp):hpF(L2)/hpF(L))*Math.pow(1.3,LP);m.pw=Math.max(m.pw||1,f.boss?0.55:1.45)*Math.pow(1.7,LP);m.cdM=Math.max(m.cdM||1,f.boss?0.6:1.6)*Math.pow(1.7,LP);m.spd=(m.spd||1)*(1+0.04*LP)}}if(f.horde){if(A>=1)f.M.hp*=1.1;if(A>=6)f.M.cd*=1.12;if(RUN.dmod==='fast')f.M.spd*=1.2;return f}m.teleA=[0,0.65,0.9,1.1][RUN.act]||1;
  if(RUN.dmod==='fast')m.spd=(m.spd||1)*1.25;if(RUN.dmod==='giant'){m.r=(m.r||1)*1.15;m.hp*=1.2}
  if(A>=1)m.hp*=1.1;if(A>=2)m.teleF=0.8;if(A>=5&&f.boss)m.hp*=1.25;if(A>=6)m.cdM=(m.cdM||1)*1.12;
  if(RUN.pact===n.id){m.hp*=1.5;m.spd=(m.spd||1)*1.2;f.pact=true}
@@ -1883,8 +1887,9 @@ function foeFor(n){let f=JSON.parse(JSON.stringify(n.foe));const m=f.mods,A=RUN.
 function pactScreen(c){const n=node(c.n);
  arenaScreen(`<div class="evt"><span class="nic pact">${ICON.pact}</span><h2>Il patto</h2><p>Un'ombra ti offre un accordo: il prossimo nemico avrà il 50% di vita in più e sarà più veloce. Se vinci, scegli tra poteri rari con buone probabilità di un leggendario.</p></div>${foeInfo(foeFor(n))}<div class="rest"><button class="btn red" id="bPa">Accetta il patto</button><button class="btn alt" id="bPr">Rifiuta e combatti normalmente</button></div>`);
  const go=acc=>{if(acc)RUN.pact=n.id;RUN.pend=n.id;RUN.cur=null;saveRun();sfx(acc?'rage':'click');arenaFight(n)};$('bPa').onclick=()=>go(true);$('bPr').onclick=()=>go(false)}
-function auctionScreen(c){if(!c.it){const rel=rr()<0.5,tr=rr()<0.35?3:2,pool=rel?Object.keys(RELS).filter(k=>rrar(k)===tr&&k!=='trophy'&&!RUN.H.rel.includes(k)):ARPOW.filter(k=>prar(k)===tr&&!RUN.H.pw.some(p=>p.k===k||p.k2===k));const k=pool.length?pool[Math.floor(rr()*pool.length)]:'phoenix';
-  c.it={t:rel&&pool.length?'rel':'pow',k};c.bid=rel?40:35;c.ai=Math.round((rel?110:90)*(tr===3?1:0.7)*(0.6+rr()*0.8));c.top='ai';c.log=['Palla Riccona apre l\'asta a '+c.bid+' oro.'];c.done=false;saveRun()}
+function auctionScreen(c){if(!c.it){const rel=rr()<0.5,tr=rr()<0.35?3:2,pool=rel?Object.keys(RELS).filter(k=>rrar(k)===tr&&k!=='trophy'&&!RUN.H.rel.includes(k)):ARPOW.filter(k=>prar(k)===tr&&!RUN.H.pw.some(p=>p.k===k||p.k2===k));let k=pool.length?pool[Math.floor(rr()*pool.length)]:null,isRel=rel&&!!k;if(!k){const P2=rel?ARPOW.filter(k=>!RUN.H.pw.some(p=>p.k===k||p.k2===k)):Object.keys(RELS).filter(k=>k!=='trophy'&&!RUN.H.rel.includes(k));if(P2.length){k=P2[Math.floor(rr()*P2.length)];isRel=!rel}}
+  if(!k){if(!c.empty){c.empty=1;RUN.gold+=40;saveRun()}arenaScreen(`<div class="rwin"><h2>L'asta</h2><p>Palla Riccona non ha niente che tu non abbia già. Ti lascia 40 oro per il disturbo.</p></div><button class="btn" id="bOk">Continua</button>`);$('bOk').onclick=()=>{sfx('coin');done()};return}
+  c.it={t:isRel?'rel':'pow',k};c.bid=rel?40:35;c.ai=Math.round((rel?110:90)*(tr===3?1:0.7)*(0.6+rr()*0.8));c.top='ai';c.log=['Palla Riccona apre l\'asta a '+c.bid+' oro.'];c.done=false;saveRun()}
  const it=c.it,next=c.bid+10,card=it.t==='rel'?relCard(it.k):powCard({k:it.k,l:1});
  arenaScreen(`<div class="evt"><span class="nic auc">${ICON.auction}</span><h2>L'asta</h2><p>Palla Riccona vuole lo stesso oggetto. Rilancia di 10 oro alla volta: vince chi offre di più.</p></div><div class="pick3 one">${card}</div><ul class="loot alog">${c.log.slice(-4).map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
  ${c.done?'<button class="btn" id="bAo">Continua</button>':`<div class="rest"><button class="btn red" id="bAr" ${RUN.gold<next?'disabled':''}>Rilancia a ${next} oro<small>Ne hai ${RUN.gold}</small></button><button class="btn alt" id="bAp">Lascia perdere</button></div>`}`);
@@ -1914,7 +1919,7 @@ function arenaEnd(loser){
  const q=[{s:'sum',g,i,x,h:hl,boss:!!f.boss,rep:REP}];
  while(H.xp>=xpNeed(H.lv)){H.xp-=xpNeed(H.lv);H.lv++;q.push({s:'lvl',o:shuf(Object.keys(STATUP)).slice(0,3)})}
  if(f.boss){RUN.bossK=(RUN.bossK||0)+1;q.push({s:'rel',o:withRW([0,50,38,12],()=>relOffer(3)),t:'Il bottino del boss'});q.push({s:'pow',o:withRW([0,50,38,12],()=>powOffer(3))});q.push(RUN.act>=3?(RUN.daily?{s:'win'}:{s:'loop'}):{s:'act'})}
- else if(f.elite){q.push({s:'rel',o:withRW([0,55,37,8],()=>relOffer(1)),t:"Il bottino dell'élite",skip:1});q.push({s:'pow',o:withRW([0,55,37,8],()=>powOffer(nOff()))});}
+ else if(f.elite){if(rr()<0.5)q.push({s:'rel',o:withRW([0,55,37,8],()=>relOffer(1)),t:"Il bottino dell'élite",skip:1});else{const gx=Math.round(15+5*RUN.act);RUN.gold+=gx;q[0].g+=gx}q.push({s:'pow',o:withRW([0,55,37,8],()=>powOffer(nOff()))});}
  else{const d=f.drop||'pow';if(d==='pow')q.push({s:'pow',o:powOffer(nOff())});else if(d==='up')q.push(H.pw.some(p=>!p.k2&&p.l<5)?{s:'train',up:1}:{s:'pow',o:powOffer(3)});else if(d==='rel')q.push({s:'rel',o:relOffer(2),t:'Il bottino: una reliquia'})}
  if(f.pact){q.push({s:'pow',o:legOffer(3),t:'Il patto è rispettato: poteri rari, forse leggendari'});RUN.pact=null}
  if(f.rival){RUN.rivalN=(RUN.rivalN||0)+1;if(RUN.rivalN>=3&&!H.rel.includes('trophy'))q.push({s:'rel',o:['trophy'],t:'Il rivale si arrende per sempre'})}
