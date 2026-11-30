@@ -114,7 +114,7 @@ input{min-height:50px;border-radius:14px;border:3px solid var(--ink);background:
 /* editor */
 .edrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
 #pad{width:100%;aspect-ratio:1;touch-action:none;border-radius:50%;background:#e9ecff;border:3px solid var(--ink)}
-.edside{display:grid;gap:8px}.pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.edside{display:grid;gap:8px}.phn{font-size:12px;opacity:.8}.pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .pal button{aspect-ratio:1;min-height:32px;border-radius:50%;border:2.5px solid var(--ink);cursor:pointer}.pal button.on{outline:3px solid var(--ink);outline-offset:2px}
 .fl{display:grid;gap:4px;font-weight:800;font-size:15px;color:var(--ink)}.fl select{min-height:46px;border-radius:12px;font-size:16px;font-weight:700;padding:6px 10px;background:var(--paper);color:var(--ink);border:3px solid var(--ink)}
 .fl input[type=range]{width:100%;min-height:32px;accent-color:var(--cob);border:0;padding:0}
@@ -1297,6 +1297,11 @@ const EMB={
  wwe:c=>{c.fillStyle='#ffd60a';c.beginPath();c.moveTo(-0.55,-0.45);c.quadraticCurveTo(-0.2,-0.15,-0.1,-0.25);c.quadraticCurveTo(-0.15,0.05,-0.5,0.05);c.closePath();c.fill();c.beginPath();c.moveTo(0.55,-0.45);c.quadraticCurveTo(0.2,-0.15,0.1,-0.25);c.quadraticCurveTo(0.15,0.05,0.5,0.05);c.closePath();c.fill();circ(c,-0.28,-0.15,0.07,INK);circ(c,0.28,-0.15,0.07,INK);c.fillStyle='#fff';c.fillRect(-0.25,0.3,0.5,0.1)},
  dragon:c=>{poly(c,[[-0.5,-0.55],[-0.3,-1.05],[-0.15,-0.62]],'#f2e6c8');poly(c,[[0.5,-0.55],[0.3,-1.05],[0.15,-0.62]],'#f2e6c8');for(const s of [-1,1]){c.fillStyle='#ffd23f';c.beginPath();c.ellipse(s*0.25,-0.1,0.16,0.12,0,0,7);c.fill();c.fillStyle=INK;c.fillRect(s*0.25-0.03,-0.21,0.06,0.22)}circ(c,-0.12,0.35,0.05,INK);circ(c,0.12,0.35,0.05,INK)}
 };
+const IMGC={},PHRE=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/;
+function photoImg(u){if(!u)return null;let i=IMGC[u];if(!i){i=new Image();i.onload=()=>{if(typeof onPhoto==='function')onPhoto()};i.src=u;IMGC[u]=i}return i.complete&&i.naturalWidth?i:null}
+function drawPhoto(c,x,y,r,u){const im=photoImg(u);if(!im)return false;c.save();c.beginPath();c.arc(x,y,r,0,7);c.clip();c.drawImage(im,x-r,y-r,2*r,2*r);c.restore();return true}
+function pickPhoto(cb){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const N=112,cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,N,N);let q=0.72,u=cv.toDataURL('image/jpeg',q);while(u.length>15000&&q>0.3){q-=0.1;u=cv.toDataURL('image/jpeg',q)}cb(u)};im.onerror=()=>sfx('nope');im.src=rd.result};rd.readAsDataURL(f)};inp.click()}
+let onPhoto=null;
 function drawBall(c,x,y,r,ty,side,b,hidden){
  const T=TY[ty];
  if(b&&b.subm){c.save();c.strokeStyle='rgba(110,198,255,.5)';c.lineWidth=4;for(const k of [0.6,0.9]){c.beginPath();c.ellipse(x,y,r*k*1.3,r*k*0.5,0,0,7);c.stroke()}c.fillStyle='#3a3a3a';c.fillRect(x-4,y-r*0.9,8,r*0.9);c.fillRect(x-4,y-r*0.9,20,8);c.strokeStyle=SIDEC[side];c.lineWidth=3;c.beginPath();c.ellipse(x,y,r*1.2,r*0.45,0,0,7);c.stroke();c.restore();return}
@@ -1308,11 +1313,13 @@ function drawBall(c,x,y,r,ty,side,b,hidden){
  const g=c.createRadialGradient(x-r*0.4,y-r*0.45,r*0.1,x,y,r);
  if(hidden){g.addColorStop(0,'#9aa0b8');g.addColorStop(1,'#4a5070')}else{g.addColorStop(0,shade(T.c,1.25));g.addColorStop(0.35,T.c);g.addColorStop(1,shade(T.c,0.5))}
  c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();
- if(!hidden&&SKIN&&HEROT.has(ty)&&!(b&&b.comp)){paintSkin(c,x,y,r,SKIN);c.beginPath();c.arc(x,y,r,0,7)}
+ if(!hidden&&T.p&&drawPhoto(c,x,y,r,T.p)){c.beginPath();c.arc(x,y,r,0,7)}
+ const phS=!hidden&&SKIN==='photo'&&HEROT.has(ty)&&!(b&&b.comp)&&META.photo;
+ if(!hidden&&SKIN&&HEROT.has(ty)&&!(b&&b.comp)){if(phS)drawPhoto(c,x,y,r,META.photo);else paintSkin(c,x,y,r,SKIN);c.beginPath();c.arc(x,y,r,0,7)}
  if(side>=0){c.lineWidth=Math.max(2,r*0.13);c.strokeStyle=SIDEC[side];c.stroke()}
  c.save();c.translate(x,y);c.scale(r,r);
  if(hidden){c.fillStyle='#fff';c.font="1.1px Shrikhand,serif";c.textAlign='center';c.textBaseline='middle';c.fillText('?',0,0.08)}
- else if(EMB[ty])EMB[ty](c,b);
+ else if(EMB[ty]&&!phS)EMB[ty](c,b);
  else if(T.custom&&T.s)drawStrokes(c,T.s);
  c.restore();
  if(b){
@@ -1573,15 +1580,16 @@ function validCustom(d){
  const a=Array.isArray(d.a)?[...new Set(d.a.filter(x=>CEL.includes(x)))].slice(0,2):[];
  const hp=Math.max(40,Math.min(160,Math.round((+d.hp||100)/10)*10)),spd=Math.max(6,Math.min(13,Math.round((+d.spd||9)*2)/2)),w=+d.w;
  const s=typeof d.s==='string'?d.s.slice(0,320).replace(/[^A-Za-z0-9\-_.]/g,''):'';
- if(!n||!a.length||!(w>=0&&w<=CMAX))return null;return{n,c,a,hp,spd,s,w}}
-function regCustom(id,d,owner){TY[id]={id,n:d.n,c:CPAL[d.c],hp:d.hp,r:58,spd:d.spd,cd:5,abs:d.a.slice(),pw:0.65,custom:true,s:d.s,d:`Palla personalizzata${owner?' di '+owner:''}: ${d.a.map(x=>TY[x].n).join(' + ')} (poteri al 65%).`}}
+ const p=typeof d.p==='string'&&d.p.length<=16000&&PHRE.test(d.p)?d.p:'';
+ if(!n||!a.length||!(w>=0&&w<=CMAX))return null;const o={n,c,a,hp,spd,s,w};if(p)o.p=p;return o}
+function regCustom(id,d,owner){if(d.p)photoImg(d.p);TY[id]={id,n:d.n,c:CPAL[d.c],hp:d.hp,r:58,spd:d.spd,cd:5,abs:d.a.slice(),pw:0.65,custom:true,s:d.s,p:d.p||'',d:`Palla personalizzata${owner?' di '+owner:''}: ${d.a.map(x=>TY[x].n).join(' + ')} (poteri al 65%).`}}
 function drawStrokes(c,s){c.strokeStyle='#fff';c.lineWidth=0.11;c.lineCap='round';c.lineJoin='round';for(const st of s.split('.')){if(st.length<2)continue;c.beginPath();for(let i=0;i+1<st.length;i+=2){const x=B64.indexOf(st[i])/31.5-1,y=B64.indexOf(st[i+1])/31.5-1;i?c.lineTo(x,y):c.moveTo(x,y)}if(st.length===2){const x=B64.indexOf(st[0])/31.5-1,y=B64.indexOf(st[1])/31.5-1;c.lineTo(x+0.01,y)}c.stroke()}}
 let myCustom=null;try{myCustom=validCustom(JSON.parse(localStorage.getItem('pvp-custom')||'null'))}catch(e){}
 function editor(){
  const d=myCustom?JSON.parse(JSON.stringify(myCustom)):{n:myName?('Palla di '+myName).slice(0,16):'La mia palla',c:0,a:['axe'],hp:100,spd:9,s:''};
  const opts=sel=>'<option value="">— nessuna —</option>'+CEL.map(id=>`<option value="${id}"${id===sel?' selected':''}>${TY[id].n}</option>`).join('');
  showScreen(`<h2>La tua palla</h2><p>Disegna il simbolo, scegli fino a 2 poteri (al 65% della forza), vita e velocità. Per salvarla la pagina simula 200 scontri contro le altre palle: deve vincerne al massimo il ${CMAX}%. Entra nel draft: si può vetare o rubare.</p>
- <div class="edrow"><canvas id="pad" width="440" height="440"></canvas><div class="edside"><input id="cn" maxlength="16" value="${esc(d.n)}" placeholder="Nome"><div class="pal">${CPAL.map((c,i)=>`<button data-c="${i}" style="background:${c}" aria-label="Colore ${i+1}"${i===d.c?' class="on"':''}></button>`).join('')}</div><button class="btn alt" id="clr">Cancella disegno</button></div></div>
+ <div class="edrow"><canvas id="pad" width="440" height="440"></canvas><div class="edside"><input id="cn" maxlength="16" value="${esc(d.n)}" placeholder="Nome"><div class="pal">${CPAL.map((c,i)=>`<button data-c="${i}" style="background:${c}" aria-label="Colore ${i+1}"${i===d.c?' class="on"':''}></button>`).join('')}</div><button class="btn alt" id="clr">Cancella disegno</button><button class="btn alt" id="ph">${d.p?'Cambia foto':'Usa una foto'}</button><button class="btn alt" id="phx" ${d.p?'':'hidden'}>Togli la foto</button><small class="phn">Con la foto, online la vedono anche gli altri giocatori.</small></div></div>
  <label class="fl">Potere 1<select id="a1">${opts(d.a[0])}</select></label><label class="fl">Potere 2<select id="a2">${opts(d.a[1])}</select></label>
  <label class="fl">Vita <b id="hpv"></b><input type="range" id="hp" min="40" max="160" step="10" value="${d.hp}"></label>
  <label class="fl">Velocità <b id="spv"></b><input type="range" id="sp" min="6" max="13" step="0.5" value="${d.spd}"></label>
@@ -1589,12 +1597,13 @@ function editor(){
  <button class="btn" id="ms">Misura la forza (200 scontri)</button>
  <div class="row"><button class="btn blue" id="sv">Salva</button><button class="btn alt" id="bk">Indietro</button></div>${myCustom?'<button class="btn red" id="del">Elimina la mia palla</button>':''}`);
  const pad=$('pad'),pc=pad.getContext('2d');let strokes=d.s?d.s.split('.').filter(Boolean):[],cur=null;
- const redraw=()=>{pc.setTransform(1,0,0,1,0,0);pc.clearRect(0,0,440,440);const g=pc.createRadialGradient(150,140,20,220,220,210);g.addColorStop(0,shade(CPAL[d.c],1.25));g.addColorStop(0.35,CPAL[d.c]);g.addColorStop(1,shade(CPAL[d.c],0.5));pc.fillStyle=g;pc.beginPath();pc.arc(220,220,210,0,7);pc.fill();pc.setTransform(210,0,0,210,220,220);drawStrokes(pc,strokes.join('.'))};
+ const redraw=()=>{pc.setTransform(1,0,0,1,0,0);pc.clearRect(0,0,440,440);const g=pc.createRadialGradient(150,140,20,220,220,210);g.addColorStop(0,shade(CPAL[d.c],1.25));g.addColorStop(0.35,CPAL[d.c]);g.addColorStop(1,shade(CPAL[d.c],0.5));pc.fillStyle=g;pc.beginPath();pc.arc(220,220,210,0,7);pc.fill();if(d.p)drawPhoto(pc,220,220,210,d.p);pc.setTransform(210,0,0,210,220,220);drawStrokes(pc,strokes.join('.'))};onPhoto=()=>{if(pad.isConnected)redraw()};
  const pt=e=>{const r=pad.getBoundingClientRect();const x=Math.max(0,Math.min(63,Math.round(((e.clientX-r.left)/r.width)*63))),y=Math.max(0,Math.min(63,Math.round(((e.clientY-r.top)/r.height)*63)));return B64[x]+B64[y]};
  pad.addEventListener('pointerdown',e=>{if(strokes.join('.').length>300)return;cur=pt(e);strokes.push(cur);try{pad.setPointerCapture(e.pointerId)}catch(_){}redraw()});
  pad.addEventListener('pointermove',e=>{if(!cur)return;const p=pt(e);const s=strokes[strokes.length-1];if(s.slice(-2)!==p&&strokes.join('.').length<318){strokes[strokes.length-1]=s+p;redraw()}});
  const up=()=>{cur=null};pad.addEventListener('pointerup',up);pad.addEventListener('pointercancel',up);
  $('clr').onclick=()=>{strokes=[];redraw()};
+ $('ph').onclick=()=>pickPhoto(u=>{d.p=u;photoImg(u);$('ph').textContent='Cambia foto';$('phx').hidden=false;redraw()});$('phx').onclick=()=>{delete d.p;$('ph').textContent='Usa una foto';$('phx').hidden=true;redraw()};
  scr.querySelectorAll('.pal button').forEach(b=>b.onclick=()=>{d.c=+b.dataset.c;scr.querySelectorAll('.pal button').forEach(x=>x.classList.toggle('on',x===b));redraw()});
  let meas=null,measuring=false;const mkey=()=>JSON.stringify([d.a,d.hp,d.spd]);if(myCustom&&myCustom.w!==undefined)meas={k:mkey(),w:myCustom.w};
  const upd=()=>{d.a=[$('a1').value,$('a2').value].filter(Boolean);d.a=[...new Set(d.a)];d.hp=+$('hp').value;d.spd=+$('sp').value;$('hpv').textContent=d.hp;$('spv').textContent=d.spd;
@@ -1645,7 +1654,7 @@ function menu(){
  ${(()=>{const NEW=['chess','harpoon','potion','ascend','train','fib','snake','fortress','d20','eclipse','lance','drift','frog','weaver','horde'],wk=Math.floor((Date.now()/864e5+3)/7),k=NEW[wk%NEW.length];return`<div class="wkb"><canvas data-k="${k}"></canvas><span><i>Palla della settimana</i><b>${esc(TY[k].n)}</b><span>${esc(TY[k].d)}</span></span></div>`})()}
  <button class="lnk crt" id="bCron">Telecronista: ${cronOn?'sì':'no'}</button>
  <p id="onNote">${roomApi?'':'Controllo la connessione online…'}</p>`;
- H.querySelectorAll('.wkb canvas').forEach(c=>mini(c,c.dataset.k,-1,false));const mc=H.querySelector('.mycard canvas');if(myCustom){regCustom('cuMine',myCustom,myName);mini(mc,'cuMine',-1,false)}else mini(mc,'mimo',-1,false);
+ H.querySelectorAll('.wkb canvas').forEach(c=>mini(c,c.dataset.k,-1,false));onPhoto=()=>{const mc2=H.querySelector('.mycard canvas');if(mc2&&mc2.isConnected&&myCustom){regCustom('cuMine',myCustom);mini(mc2,'cuMine',-1,false)}};const mc=H.querySelector('.mycard canvas');if(myCustom){regCustom('cuMine',myCustom,myName);mini(mc,'cuMine',-1,false)}else mini(mc,'mimo',-1,false);
  $('bLocal').onclick=()=>{saveName();leaveHome();startLocal('local')};
  $('bArena').onclick=()=>{saveName();startArena()};
  $('bCron').onclick=()=>{cronOn=!cronOn;try{localStorage.setItem('pvp-cron',cronOn?'1':'0')}catch(e){}$('bCron').textContent='Telecronista: '+(cronOn?'sì':'no');sfx('click')};
@@ -2210,6 +2219,7 @@ const SKINS=[
  {id:'check',n:'Scacchiera',p:7,tier:2},{id:'melon',n:'Anguria',p:7,tier:2},{id:'soccer',n:'Pallone',p:8,tier:2},{id:'zebra',n:'Zebra',p:8,tier:2},
  {id:'lava',n:'Lava viva',p:14,tier:3},{id:'rainbow',n:'Arcobaleno',p:14,tier:3},{id:'galaxy',n:'Galassia',p:16,tier:3},
  {id:'gold',n:'Oro olimpico',p:22,tier:4},{id:'glitch',n:'Glitch',p:24,tier:4},{id:'neon',n:'Neon fantasma',p:26,tier:4},
+ {id:'photo',n:'La tua foto',p:20,tier:4,ph:1},
  {id:'halo',n:'Aureola',p:0,tier:5,sec:1},{id:'abyss',n:'Abisso',p:0,tier:5,sec:1},{id:'diamond',n:'Diamante',p:0,tier:5,sec:1},{id:'delirium',n:'Delirio',p:0,tier:5,sec:1},{id:'legend',n:'Leggenda dorata',p:0,tier:5,sec:1}];
 const HEROT=new Set(['hero','h_tank','h_fast','h_alch','h_bomb','h_ghost','h_gold','h_chess','h_void']);
 function mInit(){META.tok=META.tok||0;META.stars=META.stars||0;META.chests=META.chests||[];META.cim=META.cim||{};META.eq=META.eq||[];META.skins=META.skins||{};if(META.skin===undefined)META.skin=''}
@@ -2289,10 +2299,12 @@ function spScreen(back){mInit();META.pp=META.pp||{};const cur=META.sp||'';
 let wardRaf=0;
 function wardScreen(){mInit();cancelAnimationFrame(wardRaf);
  showScreen(`<div class="ar enter"><div class="wallet"><span class="star">${META.stars} stelle</span></div><h2>Guardaroba</h2><p>Le stelle si guadagnano solo vincendo una run: di più ai livelli di difficoltà alti e in ogni ciclo in più. Le skin valgono per la tua palla nell'Arena.</p>
- <div class="skins">${SKINS.map(k=>{const own=!k.id||META.skins[k.id],on=META.skin===k.id;return k.sec&&!own?`<button class="skn t5 sec" disabled><canvas data-sk=""></canvas><b>Segreta</b><span>${esc((UNLS.find(u=>u.id===k.id)||{}).d||'')}</span></button>`:`<button class="skn t${k.tier}${on?' on':''}" data-sk="${k.id}"><canvas data-sk="${k.id}"></canvas><b>${esc(k.n)}</b><span>${on?'Indossata':own?'Indossa':k.p+' stelle'}</span></button>`}).join('')}</div>
+ <div class="skins">${SKINS.map(k=>{const own=!k.id||META.skins[k.id],on=META.skin===k.id;return k.sec&&!own?`<button class="skn t5 sec" disabled><canvas data-sk=""></canvas><b>Segreta</b><span>${esc((UNLS.find(u=>u.id===k.id)||{}).d||'')}</span></button>`:`<button class="skn t${k.tier}${on?' on':''}" data-sk="${k.id}"><canvas data-sk="${k.id}"></canvas><b>${esc(k.n)}</b><span>${k.ph&&own&&(on||!META.photo)?(META.photo?'Cambia foto':'Scegli la foto'):on?'Indossata':own?'Indossa':k.p+' stelle'}</span></button>`}).join('')}</div>
  <button class="btn alt" id="bBk">Indietro</button></div>`);
  const cvs=[...scr.querySelectorAll('canvas[data-sk]')];const drawP=()=>{for(const c of cvs){if(!c.isConnected){cancelAnimationFrame(wardRaf);return}const d=Math.max(1,window.devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==w*d){c.width=w*d;c.height=h*d}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);const o=SKIN;SKIN=c.dataset.sk;drawBall(x,w/2,h/2,Math.min(w,h)*0.36,'hero',0,null,false);SKIN=o}wardRaf=requestAnimationFrame(drawP)};drawP();
- scr.querySelectorAll('button[data-sk]').forEach(b=>b.onclick=()=>{const id=b.dataset.sk,k=SKINS.find(s=>s.id===id);if(id&&!META.skins[id]){if(META.stars<k.p){sfx('nope');return}if(!b.dataset.ok){b.dataset.ok=1;b.querySelector('span').textContent='Compra per '+k.p+'?';return}META.stars-=k.p;META.skins[id]=1;sfx('fanfare')}else sfx('click');META.skin=id;SKIN=id;saveMeta();wardScreen()});
+ scr.querySelectorAll('button[data-sk]').forEach(b=>b.onclick=()=>{const id=b.dataset.sk,k=SKINS.find(s=>s.id===id);if(id&&!META.skins[id]){if(META.stars<k.p){sfx('nope');return}if(!b.dataset.ok){b.dataset.ok=1;b.querySelector('span').textContent='Compra per '+k.p+'?';return}META.stars-=k.p;META.skins[id]=1;sfx('fanfare')}else sfx('click');
+  if(k&&k.ph&&(META.skin===id||!META.photo)){META.skin=id;SKIN=id;saveMeta();pickPhoto(u=>{META.photo=u;photoImg(u);saveMeta();sfx('lock');wardScreen()});wardScreen();return}
+  META.skin=id;SKIN=id;saveMeta();wardScreen()});
  $('bBk').onclick=()=>{cancelAnimationFrame(wardRaf);sfx('click');arenaHub()}}
 
 // ---------- segni e sblocchi (alla Isaac) ----------
@@ -2329,6 +2341,7 @@ function marksScreen(){const mk=META.mk||{};
 function charAvail(c){const i=CHARS.indexOf(c);return c.u?!!(META.un||{})[c.id]:i<(META.unl||1)}
 // arena hub: personaggi, sfida del giorno
 let META={unl:1,wins:{},daily:{}};try{const v=JSON.parse(localStorage.getItem('pvp-arena-meta')||'null');if(v&&v.unl)META=Object.assign(META,v)}catch(e){}
+if(META.photo&&!PHRE.test(META.photo))delete META.photo;if(META.photo)photoImg(META.photo);
 function saveMeta(){try{localStorage.setItem('pvp-arena-meta',JSON.stringify(META))}catch(e){}}
 setTimeout(()=>{mInit();SKIN=META.skin||''},0);
 function loadSlot(k){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&v.H&&v.v===1&&!v.dead?v:null}catch(e){return null}}
