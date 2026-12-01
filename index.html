@@ -1404,8 +1404,8 @@ function drawBall(c,x,y,r,ty,side,b,hidden){
  if(hidden){g.addColorStop(0,'#9aa0b8');g.addColorStop(1,'#4a5070')}else{g.addColorStop(0,shade(T.c,1.25));g.addColorStop(0.35,T.c);g.addColorStop(1,shade(T.c,0.5))}
  c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();
  if(!hidden&&T.p&&drawPhoto(c,x,y,r,T.p)){c.beginPath();c.arc(x,y,r,0,7)}
- const SK=b&&G.coop&&b.hero&&b.hi!==G.myHi?(G.coSk||''):SKIN,phS=!hidden&&SK==='photo'&&HEROT.has(ty)&&!(b&&b.comp===true)&&META.photo;
- if(!hidden&&SK&&HEROT.has(ty)&&!(b&&b.comp===true)){if(phS)drawPhoto(c,x,y,r,META.photo);else paintSkin(c,x,y,r,SK);c.beginPath();c.arc(x,y,r,0,7)}
+ const OV=SKOV||(b&&G.coop&&b.hero&&b.hi!==G.myHi?coMateSkin():null),SK=OV?OV.sk:SKIN,PH=OV?OV.ph:META.photo,phS=!hidden&&SK==='photo'&&HEROT.has(ty)&&!(b&&b.comp===true)&&PH;
+ if(!hidden&&SK&&HEROT.has(ty)&&!(b&&b.comp===true)){if(phS)drawPhoto(c,x,y,r,PH);else paintSkin(c,x,y,r,SK);c.beginPath();c.arc(x,y,r,0,7)}
  if(side>=0){c.lineWidth=Math.max(2,r*0.13);c.strokeStyle=SIDEC[side];c.stroke()}
  c.save();c.translate(x,y);c.scale(r,r);
  if(hidden){c.fillStyle='#fff';c.font="1.1px Shrikhand,serif";c.textAlign='center';c.textBaseline='middle';c.fillText('?',0,0.08)}
@@ -1521,7 +1521,7 @@ function draw(){
   ctx.fillStyle=sd?'rgba(240,56,74,.10)':'rgba(47,124,246,.10)';ctx.fillRect(0,sd?0:HALF[0][0]-TR,W,sd?HALF[1][1]+TR:W-HALF[0][0]+TR);
   ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,sd?500:0,W,500);
   if(G.mode==='arena'&&G.foe&&!G.foe.horde){const f=G.foe;drawBall(ctx,STARTS[1][0],STARTS[1][1],TY[f.t].r*RSC*((f.mods&&f.mods.r)||1),f.t,1,null,false)}
-  for(const t of G.P.map((p,i)=>i).filter(i=>i!==sl&&i%2===sd&&G.pick2&&G.pick2[i])){const tp=G.pick2[t];drawBall(ctx,tp.pos[0],tp.pos[1],TY[tp.pick].r*RSC*gop('size'),tp.pick,sd,null,false)}
+  for(const t of G.P.map((p,i)=>i).filter(i=>i!==sl&&i%2===sd&&G.pick2&&G.pick2[i])){const tp=G.pick2[t],dr=()=>drawBall(ctx,tp.pos[0],tp.pos[1],TY[tp.pick].r*RSC*gop('size'),tp.pick,sd,null,false);if(G.coop)withMate(dr);else dr()}
   let px=x,py=y,dx=u[0],dy=u[1],left=1500;ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=6;ctx.setLineDash([14,14]);ctx.beginPath();ctx.moveTo(px,py);
   for(let s=0;s<4&&left>0;s++){const tx=dx>0?(W-TR-px)/dx:dx<0?(TR-px)/dx:1e9,ty=dy>0?(W-TR-py)/dy:dy<0?(TR-py)/dy:1e9,t=Math.min(tx,ty,left);px+=dx*t;py+=dy*t;left-=t;ctx.lineTo(px,py);if(tx<ty)dx=-dx;else dy=-dy}
   ctx.stroke();ctx.setLineDash([]);drawBall(ctx,x,y,TR,T.id,sd,null,false);
@@ -1913,7 +1913,7 @@ function fight(){
  if(!AR)G.ents=buildEnts();else G.fuse=null;G.cr={last:performance.now(),txt:'',until:0};G.sim=makeSim(G.seed,G.ents);if(AR){G.sim.inputs=G.inputs;G.sim.ii=0}G.realSim=G.sim;acc=0;draw();hud();
  const col=s=>`<div class="${s?'vsr':'vsl'}">${members(s).map(sl=>`<canvas data-sl="${sl}"></canvas><b>${esc(G.P[sl].name)}</b><span>${AR?(sl?esc((G.foe.elite?'Élite: ':G.foe.boss?'Boss: ':'')+foePowers(G.foe).filter(p=>!G.foe.boss||p.k===G.foe.t).map(p=>p.n).join(' + ')+(G.foe.aff.length?'. '+foeTags(G.foe).join(', '):'')):'Livello '+(G.P[sl]&&G.P[sl].lv||RUN.H.lv)):esc(TY[G.picks[sl]].n)+(G.fuse&&G.fuse[sl]?' + '+esc(TY[G.fuse[sl]].n):'')}</span>`).join('')}</div>`;
  panel(`${G.fuse?'<div class="fus">FUSIONE!</div>':''}${AR&&G.taunt?`<div class="taunt">${esc(G.taunt)}</div>`:''}${AR&&G.foe&&G.foe.boss?`<div class="taunt bossd">${esc(BOSSD[G.foe.t]||'')}</div>`:''}<div class="vsw${G.fmt==='1v1'?'':' v2'+(G.fmt==='3v3'?' v3':'')}">${col(0)}<div class="vsx">VS</div>${col(1)}</div>`);
- ov.querySelectorAll('canvas[data-sl]').forEach(c=>{const sl=+c.dataset.sl;mini(c,G.picks[sl],sideOf(sl),false,G.fuse?G.fuse[sl]:null)});sfx(G.fuse?'magic':'vs');if(G.fuse)setTimeout(()=>sfx('vs'),300);
+ ov.querySelectorAll('canvas[data-sl]').forEach(c=>{const sl=+c.dataset.sl,dr=()=>mini(c,G.picks[sl],sideOf(sl),false,G.fuse?G.fuse[sl]:null);if(G.coop&&sl!==G.me&&sideOf(sl)===0)withMate(dr);else dr()});sfx(G.fuse?'magic':'vs');if(G.fuse)setTimeout(()=>sfx('vs'),300);
  setTimeout(()=>{if(G.phase!=='vs')return;G.phase='fight';hideOv();acc=0;last=performance.now();AR?actCtrl():speedCtrl();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)},G.fuse?2600:AR&&(G.taunt||G.foe&&G.foe.boss)?3600:1800);
 }
 function speedCtrl(){setCtrl(`<button class="btn alt" id="bSp">Velocità ×${G.speed}</button>`);$('bSp').onclick=()=>{G.speed=G.speed===1?2:G.speed===2?4:1;speedCtrl()}}
@@ -2332,7 +2332,8 @@ const SKINS=[
  {id:'halo',n:'Aureola',p:0,tier:5,sec:1},{id:'abyss',n:'Abisso',p:0,tier:5,sec:1},{id:'diamond',n:'Diamante',p:0,tier:5,sec:1},{id:'delirium',n:'Delirio',p:0,tier:5,sec:1},{id:'legend',n:'Leggenda dorata',p:0,tier:5,sec:1},{id:'twins',n:'Gemelli',p:0,tier:5,sec:1},{id:'cupid',n:'Cuore di squadra',p:0,tier:5,sec:1}];
 const HEROT=new Set(['hero','h_tank','h_fast','h_alch','h_bomb','h_ghost','h_gold','h_chess','h_void']);
 function mInit(){META.tok=META.tok||0;META.stars=META.stars||0;META.chests=META.chests||[];META.cim=META.cim||{};META.eq=META.eq||[];META.skins=META.skins||{};if(META.skin===undefined)META.skin=''}
-let SKIN='';function skinNow(){return SKIN}
+let SKIN='',SKOV=null;function skinNow(){return SKIN}
+function withMate(fn){SKOV=coMateSkin();try{fn()}finally{SKOV=null}}
 function paintSkin(c,x,y,r,id){const t=performance.now()/1000;c.save();c.beginPath();c.arc(x,y,r,0,7);c.clip();const S=SKINS.find(k=>k.id===id);
  if(S&&S.c){const g=c.createRadialGradient(x-r*0.4,y-r*0.45,r*0.1,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(0.25,S.c[0]);g.addColorStop(1,S.c[1]);c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
  else if(id==='night'){c.fillStyle='#1b1d4a';c.fillRect(x-r,y-r,2*r,2*r);c.fillStyle='#fff';for(let i=0;i<14;i++){const a=i*2.39,d=r*((i*37)%90)/100;c.globalAlpha=0.5+0.5*((i*13)%7)/7;c.fillRect(x+Math.cos(a)*d,y+Math.sin(a)*d,r*0.05,r*0.05)}c.globalAlpha=1}
@@ -2728,10 +2729,14 @@ let CO=null;
 function coName(){return(myName||'Giocatore').slice(0,16)}
 function coMN(){return(RUN&&RUN.coop&&RUN.coop.mn)||(CO&&CO.mp&&String(CO.mp.n||'').slice(0,16))||'il compagno'}
 function coPub(p){if(CO&&CO.r)CO.r.presence(p).catch(()=>{})}
+function coMySkin(){const sk=META.skin||'';if(sk!=='photo')return{sk,pp:null};if(!META.photo)return{sk:'',pp:null};if(!coMySkin.u||coMySkin.src!==META.photo){coMySkin.u=null;const im=photoImg(META.photo);if(im){coMySkin.src=META.photo;const cv=document.createElement('canvas');cv.width=cv.height=56;cv.getContext('2d').drawImage(im,0,0,56,56);let q=0.7,u=cv.toDataURL('image/jpeg',q);while(u.length>3500&&q>0.3){q-=0.1;u=cv.toDataURL('image/jpeg',q)}coMySkin.u=u.length<=4000?u:null}}return{sk:coMySkin.u?'photo':'',pp:coMySkin.u}}
+function coSkinPub(){const m=coMySkin();coPub({sk:m.sk,pp:m.pp})}
+function coMateSkin(){const m=CO&&CO.mp;let sk=m&&typeof m.sk==='string'?m.sk:(RUN&&RUN.coop&&RUN.coop.msk)||'';if(sk&&!SKINS.some(k=>k.id===sk))sk='';let ph=null;if(sk==='photo'){const pp=m&&typeof m.pp==='string'&&PHRE.test(m.pp)&&m.pp.length<=4000?m.pp:(RUN&&RUN.coop&&RUN.coop.mpp)||null;if(pp){ph=pp;photoImg(pp)}else sk=''}
+ if(RUN&&RUN.coop&&m&&(RUN.coop.msk!==sk||sk==='photo'&&RUN.coop.mpp!==ph)){RUN.coop.msk=sk;RUN.coop.mpp=ph;saveRun()}return{sk,ph}}
 function coToast(t){let d=$('coT');if(!d){d=document.createElement('div');d.id='coT';d.className='cotoast';document.body.appendChild(d)}d.textContent=t;d.classList.add('on');clearTimeout(coToast.t);coToast.t=setTimeout(()=>d.classList.remove('on'),3200)}
 function coConnect(code,host,then){
  const go=()=>{if(!window.mqtt){then(false);return}coLeave();CO={code,host,r:makeRelay('co-'+code),mp:null,pend:null,seen:Date.now(),done:{}};
-  coPub({co:1,pid:PID,n:coName(),role:host?'h':'p',ch:CO.ch||'hero',asc:META.asc||0});
+  coPub({co:1,pid:PID,n:coName(),role:host?'h':'p',ch:CO.ch||'hero',asc:META.asc||0});coSkinPub();
   CO.un=CO.r.onPeers(ch=>coPeers(ch.peers));then(true)};
  if(window.mqtt)go();else loadMQTT().then(go)}
 function coLeave(){if(!CO)return;try{CO.un&&CO.un()}catch(e){}try{CO.r.p2pLeave()}catch(e){}CO=null}
@@ -2744,12 +2749,12 @@ function coPeers(ps){if(!CO)return;const want=RUN&&RUN.coop&&RUN.coop.mate;const
  if(CO.lobby){coLobby();return}
  coCheck()}
 // stato che il compagno vede
-function coStatus(ph){if(!CO||!RUN||!RUN.coop)return;CO.started=true;const sp=heroSpec(RUN.H);coPub({co:1,ph,at:RUN.at,act:RUN.act,loop:RUN.loop||0,hp:Math.round(sp.hp),mx:sp.max,lv:RUN.H.lv,gd:RUN.gold,ch:RUN.H.ch||'hero',pw:RUN.H.pw.map(p=>p.k)});coBar()}
+function coStatus(ph){if(!CO||!RUN||!RUN.coop)return;CO.started=true;const sp=heroSpec(RUN.H),ms=coMySkin();coPub({co:1,sk:ms.sk,pp:ph==='fight'?null:ms.pp,ph,at:RUN.at,act:RUN.act,loop:RUN.loop||0,hp:Math.round(sp.hp),mx:sp.max,lv:RUN.H.lv,gd:RUN.gold,ch:RUN.H.ch||'hero',pw:RUN.H.pw.map(p=>p.k)});coBar()}
 function coBar(){const el=$('coSt');if(!el||!RUN||!RUN.coop)return;const m=CO&&CO.mp;
  if(!m){el.innerHTML=`<span class="coav off"></span><div><b>${esc(coMN())}</b><small>${CO&&CO.r&&CO.r.connected()?'non è collegato: la partita aspetta':'mi collego…'}</small></div>${Date.now()-((CO&&CO.seen)||0)>20000?'<button class="lnk" id="coSolo">Continua da solo</button>':''}`;const b=$('coSolo');if(b)b.onclick=coSolo;return}
  const w=m.mx?Math.round(Math.max(0,m.hp)/m.mx*100):100;
  el.innerHTML=`<canvas class="coav" data-h="${esc(m.ch||'hero')}"></canvas><div><b>${esc(coMN())}</b><small>Lv ${m.lv|0} · ${esc(COLBL[m.ph]||'gioca')}</small><i class="cohp"><i style="width:${w}%"></i></i></div><span class="rgold sm">${m.gd|0}</span>${RUN.gold>=15?`<button class="btn alt sm" id="coGift">Regala 15 oro</button>`:''}`;
- const c=el.querySelector('canvas');if(c&&TY[m.ch])mini(c,m.ch,0,false);const g=$('coGift');if(g)g.onclick=()=>{if(RUN.gold<15)return;RUN.gold-=15;RUN.coop.gv=(RUN.coop.gv||0)+15;saveRun();coPub({gf:RUN.coop.gv});sfx('coin');coToast('Hai regalato 15 oro a '+coMN());const rg=scr.querySelector('.rgold');if(rg)rg.textContent=RUN.gold;coBar()}}
+ const c=el.querySelector('canvas');if(c&&TY[m.ch])withMate(()=>mini(c,m.ch,0,false));const g=$('coGift');if(g)g.onclick=()=>{if(RUN.gold<15)return;RUN.gold-=15;RUN.coop.gv=(RUN.coop.gv||0)+15;saveRun();coPub({gf:RUN.coop.gv});sfx('coin');coToast('Hai regalato 15 oro a '+coMN());const rg=scr.querySelector('.rgold');if(rg)rg.textContent=RUN.gold;coBar()}}
 setInterval(()=>{if(CO&&RUN&&RUN.coop&&$('coSt'))coBar()},4000);
 function coSolo(){if(!RUN)return;RUN.coop=null;saveRun();coLeave();G.coop=false;coToast('Ora giochi da solo');showCur()}
 // voti: mappa, bivio, portale, ciclo
@@ -2782,11 +2787,11 @@ function coFight(n){G.inRun=true;applyTheme();const f=coFoe(foeFor(n)),hi=CO&&CO
  G.picks=hi?[mc,f.t,me]:[me,f.t,mc];G.pos=[[330,760],[740,260],[670,760]];G.aims=[null,null,null];G.pick2={};G.coLast=-1;
  document.body.classList.remove('arscr');showStage();hud();setMusic(f.boss?'boss':'fight');coStatus('aim');aimScreen(G.me);coCheck()}
 function coLock(slot){const hs=JSON.parse(JSON.stringify(heroSpec(RUN.H)));G.coHs=hs;G.phase='wait';hint.classList.add('off');if(CO&&CO.host)G.foe=JSON.parse(JSON.stringify(G.foe));const kk=G.coK;setTimeout(()=>{if(G.phase==='wait'&&G.coop&&G.coK===kk&&!$('coDrop2')){const pn=ov.querySelector('.panel');if(pn){pn.insertAdjacentHTML('beforeend','<button class="btn alt" id="coDrop2">'+esc(coMN())+' non arriva: gioca da solo</button>');$('coDrop2').onclick=()=>{hideOv();coSolo()}}}},25000);
- coPub({cf:{k:G.coK,pos:G.pos[slot],aim:G.aims[slot],hs,ch:RUN.H.ch||'hero',lv:RUN.H.lv,sk:META.skin==='photo'?'':(META.skin||''),f:CO&&CO.host?G.foe:null},fz:null});
+ coPub({cf:{k:G.coK,pos:G.pos[slot],aim:G.aims[slot],hs,ch:RUN.H.ch||'hero',lv:RUN.H.lv,f:CO&&CO.host?G.foe:null},fz:null});
  panel(`<h2>Pronto!</h2><p>Aspetto che ${esc(coMN())} prenda la mira…</p><p class="cosub">Nello scontro: usate l'abilità insieme (entro un secondo e mezzo) per la <b>Mossa di coppia</b>. Se uno dei due cade, l'altro può ancora vincere per tutti e due.</p>`);setCtrl('');coCheck()}
 function coGo(){const m=CO.mp.cf;if(!validAim(m.aim)||!validPos2(m.pos)||!m.hs||!m.hs.act)return;G.phase='vs';
  if(!CO.host&&m.f&&m.f.t&&TY[m.f.t])G.foe=m.f;const f=G.foe;G.P[1].name=foeName(f);
- G.coSk=typeof m.sk==='string'&&SKINS.some(k=>k.id===m.sk)&&m.sk!=='photo'?m.sk:'';const mine={pos:clampPos2c(G.pos[G.me]),aim:G.aims[G.me],hs:G.coHs,ch:RUN.H.ch||'hero'},mt={pos:clampPos2c(m.pos),aim:m.aim,hs:m.hs,ch:TY[m.ch]?m.ch:'hero'},A=CO.host?mine:mt,B=CO.host?mt:mine;
+ const mine={pos:clampPos2c(G.pos[G.me]),aim:G.aims[G.me],hs:G.coHs,ch:RUN.H.ch||'hero'},mt={pos:clampPos2c(m.pos),aim:m.aim,hs:m.hs,ch:TY[m.ch]?m.ch:'hero'},A=CO.host?mine:mt,B=CO.host?mt:mine;
  const Rr=rng32((G.seed^0x5A5A)>>>0),u=unit(Rr);
  const E=[{s:0,t:A.ch,x:A.pos[0],y:A.pos[1],dx:A.aim[0],dy:A.aim[1],f:null,hero:A.hs,hi:0},{s:1,t:f.t,x:STARTS[1][0],y:STARTS[1][1],dx:u[0],dy:u[1],f:null,mods:f.mods},{s:0,t:B.ch,x:B.pos[0],y:B.pos[1],dx:B.aim[0],dy:B.aim[1],f:null,hero:B.hs,hi:1}];
  if(f.horde){E[1].horde={waves:f.waves.map((w,i)=>i===0?Object.assign({},w,{n:w.n-1}):w),M:f.M,total:f.total};E[1].mods={}}
@@ -2820,7 +2825,7 @@ function coLobby(){if(!CO||!CO.lobby)return;const m=CO.mp,st=scr.scrollTop;
  <div class="asc"><b>Difficoltà</b>${CO.host?`<div class="ascb">${Array.from({length:maxA+1},(_,i)=>`<button class="${i===asc?'on':''}" data-asc="${i}">${i?ROMAN[i]||i:'0'}</button>`).join('')}</div><p>La più alta che avete sbloccato tutti e due.</p>`:`<p>Sceglie chi ha creato la stanza: <b>${asc?ROMAN[asc]:'Normale'}</b></p>`}</div>
  ${CO.host?`<button class="btn" id="coGo" ${m&&m.rd?'':'disabled'}>${m?m.rd?'Partite!':'Aspetto che '+esc(String(m.n||'il compagno'))+' sia pronto':'Aspetto il compagno'}</button>`:`<button class="btn${CO.rd?' alt':''}" id="coRd">${CO.rd?'Non sono più pronto':'Sono pronto'}</button>`}
  <button class="btn alt" id="coX">Esci dalla stanza</button></div>`);
- scr.querySelectorAll('canvas.chc').forEach(c=>mini(c,c.dataset.h,0,false));scr.scrollTop=st;
+ scr.querySelectorAll('canvas.chc').forEach((c,i)=>i?withMate(()=>mini(c,c.dataset.h,0,false)):mini(c,c.dataset.h,0,false));scr.scrollTop=st;
  $('coCh').onclick=()=>{sfx('click');coChar()};$('coX').onclick=()=>{sfx('click');coLeave();coopMenu()};
  scr.querySelectorAll('[data-asc]').forEach(b=>b.onclick=()=>{CO.asc=+b.dataset.asc;coPub({sa:CO.asc});sfx('click');coLobby()});
  if($('coRd'))$('coRd').onclick=()=>{CO.rd=!CO.rd;coPub({rd:CO.rd?1:0});sfx('click');coLobby()};
