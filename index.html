@@ -17,12 +17,12 @@ body{margin:0;color:#fff;font:400 16px/1.45 Archivo,system-ui,sans-serif;font-st
 .wrap{max-width:540px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 14px 32px}
 .top{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
 .logo{flex:1;margin:0;font:400 30px/1 Shrikhand,'Archivo',serif;color:var(--sun);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg);transform-origin:left center;white-space:nowrap;letter-spacing:.2px}
-body.home .logo{font-size:clamp(50px,15vw,78px);line-height:.92;white-space:nowrap;-webkit-text-stroke:3px var(--ink);text-shadow:5px 6px 0 var(--ink);transform:rotate(-5deg);margin:22px 0 14px 4px}
+body.home .logo{font-size:clamp(50px,15vw,78px);line-height:.92;white-space:nowrap;-webkit-text-stroke:3px var(--ink);text-shadow:5px 6px 0 var(--ink);transform:rotate(-5deg);margin:52px 0 12px 4px}
 body.home .logo span{color:var(--tom)}
 body.home .top{position:relative}body.home .mute{position:absolute;top:0;right:0}
 body.home .top{align-items:flex-start}
 #modeLbl{display:block;font-weight:700;font-size:14px;color:rgba(255,255,255,.8);font-stretch:112%}
-body.home #modeLbl,body.home .hud,body.edit .hud,body.edit #modeLbl{display:none}
+body.nohud .hud,body.home #modeLbl,body.home .hud,body.edit .hud,body.edit #modeLbl{display:none}
 .mute{min-height:40px;min-width:44px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:700 14px Archivo,sans-serif;font-stretch:110%;padding:0 12px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
 .sub{margin:-2px 0 10px;font-weight:600;color:rgba(255,255,255,.85)}
 .hud{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end;margin-bottom:10px}
@@ -40,6 +40,7 @@ body.home #modeLbl,body.home .hud,body.edit .hud,body.edit #modeLbl{display:none
 .stage{position:relative;aspect-ratio:1;border-radius:22px;background:var(--court);border:3px solid var(--ink);box-shadow:0 7px 0 var(--ink);overflow:hidden}
 .stage>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .stage.hid{display:none}
+.stage.tall{aspect-ratio:auto}.stage.tall>canvas{bottom:auto;height:auto;aspect-ratio:1}.stage.tall>.ov{position:relative;inset:auto;min-height:var(--sq)}
 .ov{position:absolute;inset:0;display:flex;padding:12px;background:rgba(22,19,63,.55);backdrop-filter:blur(2px);overflow:auto}
 .ov.off{display:none}
 .panel,.draft{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink)}
@@ -330,7 +331,7 @@ body:not(.home) .wrap>details{display:none}
 .lnk.ab{justify-self:center}
 .ndet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(540px,100%);max-height:70vh;border-radius:20px 20px 0 0;border-bottom:0;padding:12px 14px max(14px,env(safe-area-inset-bottom));animation:sheet .25s cubic-bezier(.2,1.2,.4,1);box-shadow:0 -6px 0 var(--ink),0 -20px 40px rgba(0,0,0,.25)}
 @keyframes sheet{from{transform:translate(-50%,100%)}}
-.map{margin-bottom:40vh}
+.map.wdet{margin-bottom:40vh}
 .loot li{animation:enter .3s ease-out both}.loot li:nth-child(2){animation-delay:.12s}.loot li:nth-child(3){animation-delay:.24s}.loot li:nth-child(4){animation-delay:.36s}
 @media (max-width:360px){.pick3{gap:4px}.ccard p{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.ccard.deal,.ar.enter,.ndet,.loot li{animation:none}}
@@ -1609,8 +1610,10 @@ let cam={z:1,cx:500,cy:500,sx:0,sy:0},koT=0,dKey='',cpuT=0;
 let myName='';try{myName=localStorage.getItem('pvp-name')||''}catch(e){}
 let PID='';try{PID=localStorage.getItem('pvp-pid')||'';if(!PID){PID=Math.random().toString(36).slice(2,10);localStorage.setItem('pvp-pid',PID)}}catch(e){PID=Math.random().toString(36).slice(2,10)}
 const ov=$('ov'),ctrl=$('ctrl'),hint=$('hint'),scr=$('draft');
-function panel(html){ov.innerHTML='<div class="panel">'+html+'</div>';ov.classList.remove('off')}
-function hideOv(){ov.classList.add('off');ov.innerHTML=''}
+function panel(html){ov.innerHTML='<div class="panel">'+html+'</div>';ov.classList.remove('off');fitOv()}
+addEventListener('resize',()=>{if(typeof ov!=='undefined'&&!ov.classList.contains('off'))fitOv()});
+function fitOv(){const st=$('stage');st.classList.remove('tall');if(ov.classList.contains('off'))return;st.style.setProperty('--sq',st.clientWidth+'px');if(ov.scrollHeight>st.clientHeight+2)st.classList.add('tall')}
+function hideOv(){ov.classList.add('off');ov.innerHTML='';$('stage').classList.remove('tall')}
 function setCtrl(html){ctrl.innerHTML=html}
 function showStage(){$('stage').classList.remove('hid');scr.classList.add('off')}
 function showScreen(html){$('stage').classList.add('hid');scr.classList.remove('off');scr.innerHTML=html;hideOv();setCtrl('');hint.classList.add('off')}
@@ -1619,6 +1622,7 @@ function members(side){return G.P.map((p,i)=>i).filter(i=>i%2===side)}
 function teamName(side){return members(side).map(i=>G.P[i]?G.P[i].name:'?').join(' & ')||(side?'Giocatore 2':'Giocatore 1')}
 const handKey=['',''];
 function hud(){
+ if(G.phase!=='lobby'&&G.phase!=='omenu')document.body.classList.remove('nohud');
  for(let i=0;i<2;i++){
   const mine=G.mode==='online'&&sideOf(G.me)===i;
   $('nm'+i).textContent=teamName(i)+(mine?' (tu)':'');
@@ -1718,7 +1722,7 @@ function demoStart(){cancelAnimationFrame(draf);const ids=TYPES.map(t=>t.id),a=i
 function demoStop(){cancelAnimationFrame(draf);G.demo=null;if(G.phase==='menu')G.sim=null}
 function leaveHome(){document.body.classList.remove('home','edit');$('home').hidden=true;cancelAnimationFrame(draf);G.demo=null;G.sim=null}
 function menu(){
- G.inRun=false;document.body.classList.remove('th-aby','th-void');
+ G.inRun=false;document.body.classList.remove('nohud');document.body.classList.remove('th-aby','th-void');
  leaveNet();showStage();clearTimeout(cpuT);cancelAnimationFrame(raf);cam={z:1,cx:500,cy:500,sx:0,sy:0};hideOv();hint.classList.add('off');
  G.inRules=false;Object.assign(G,{opt:null,mode:null,fmt:'1v1',phase:'menu',P:[],round:0,hearts:[3,3],sim:null,realSim:null,hands:[[],[]],locked:[[],[]]});
  document.body.classList.remove('edit','arena','arscr');document.body.classList.add('home');const H=$('home');H.hidden=false;
@@ -1738,7 +1742,7 @@ function menu(){
  $('bCron').onclick=()=>{saveName();sfx('click');leaveHome();cronEditor(menu)};
  $('bCpu').onclick=()=>{saveName();leaveHome();startLocal('cpu')};
  $('bRules').onclick=()=>{saveName();sfx('click');leaveHome();rulesScreen(menu)};
- $('bOnline').onclick=()=>{saveName();$('home').hidden=true;onlineMenu()};
+ $('bOnline').onclick=()=>{saveName();leaveHome();onlineMenu()};
  $('bCustom').onclick=()=>{saveName();leaveHome();document.body.classList.add('edit');editor()};
  refreshOnline();setCtrl('');hud();demoStart();setMusic('menu');
  let seen=false;try{seen=!!localStorage.getItem('pvp-wel')}catch(e){}if(!seen)welcome();
@@ -2052,7 +2056,7 @@ function mapScreen(sel){
  const sn=sel&&node(sel);
  let det='';if(sn){const f=sn.foe;det=`<div class="ndet"><div class="ndh">${f?'<canvas data-k="'+f.t+'"></canvas>':`<span class="nic">${ICON[sn.k]}</span>`}<div><b>${KN[sn.k]}${f&&!f.horde?': '+esc(foeName(f)):''}</b>${f?(f.aff.length?`<p class="tags">${esc(foeTags(f).join(', '))}</p>`:''):`<p>${{vault:(RUN.keys||0)>0?'Serve una chiave (ne hai '+RUN.keys+'): dentro c\'è un premio ricco.':'Serve una chiave e non ne hai: se entri passi oltre senza premio.',shop:'Compra poteri e reliquie, cura e potenzia l\'abilità.',rest:'Riposa, allenati o fondi due poteri.',event:'Qualcosa di imprevisto.',treasure:'Una reliquia gratis.'}[sn.k]}</p>`}</div></div>${f?foeInfo(foeFor(sn)):''}${sn.k==='pact'?'<p class="pnote">Patto: puoi rendere questo nemico più forte in cambio di poteri rari, forse leggendari.</p>':''}${sn.k==='rival'?'<p class="pnote">Il tuo rivale: copierà il tuo potere migliore. Battilo per una reliquia.</p>':''}<button class="btn${sn.k==='boss'||sn.k==='elite'?' red':''}" id="bGo">${f?'Combatti':'Vai'}</button></div>`}
  arenaScreen(`<div class="mhead"><div class="mtop"><h2>${RUN.loop?'Ciclo '+(RUN.loop+1)+', ':''}Atto ${RUN.act}: ${actNm(RUN)}</h2><button class="lnk" id="bAM">Menu</button></div>${RUN.daily?`<p class="dtag">Sfida del giorno: ${esc((DMODS.find(m=>m.id===RUN.dmod)||{}).n||'')}, ${RUN.score|0} punti</p>`:''}<p class="mleg">Sotto ogni nemico l'esperienza, colorata per difficoltà (verde facile, giallo normale, rosso difficile). Il simbolo dice il premio: <b>★</b> potere, <b>▲</b> potenziamento, <b>◆</b> reliquia, <b>●</b> oro extra.</p></div>
- <div class="map" style="height:${H9+10}px"><svg class="mlines" width="100%" height="${H9+10}">${lines.join('')}</svg>${M.map(n=>{const a=av.includes(n.id),v=RUN.path.includes(n.id);return`<button class="nd k-${n.k}${a?' av':''}${v?' vis':''}${n.id===RUN.at?' at':''}${n.id===sel?' sel':''}" style="left:calc(${X(n.c)+n.jx/4}% - ${n.k==='boss'?36:26}px);top:${Y(n.r)-(n.k==='boss'?36:26)}px" data-id="${n.id}" ${a||n.foe?'':'tabindex="-1"'} aria-label="${KN[n.k]}">${n.foe?`<canvas data-k="${n.foe.t}"></canvas>`:ICON[n.k]}${n.foe&&!n.foe.boss?`<span class="nchip t${n.foe.tier||3}">${n.foe.xp} xp</span>`:''}${n.foe&&(n.foe.drop&&DROPS[n.foe.drop]||n.k==='elite')?`<i class="ndrop d-${n.k==='elite'?'rel':n.foe.drop}">${n.k==='elite'?'◆':DROPS[n.foe.drop]}</i>`:''}</button>`}).join('')}</div>
+ <div class="map${sn?' wdet':''}" style="height:${H9+10}px"><svg class="mlines" width="100%" height="${H9+10}">${lines.join('')}</svg>${M.map(n=>{const a=av.includes(n.id),v=RUN.path.includes(n.id);return`<button class="nd k-${n.k}${a?' av':''}${v?' vis':''}${n.id===RUN.at?' at':''}${n.id===sel?' sel':''}" style="left:calc(${X(n.c)+n.jx/4}% - ${n.k==='boss'?36:26}px);top:${Y(n.r)-(n.k==='boss'?36:26)}px" data-id="${n.id}" ${a||n.foe?'':'tabindex="-1"'} aria-label="${KN[n.k]}">${n.foe?`<canvas data-k="${n.foe.t}"></canvas>`:ICON[n.k]}${n.foe&&!n.foe.boss?`<span class="nchip t${n.foe.tier||3}">${n.foe.xp} xp</span>`:''}${n.foe&&(n.foe.drop&&DROPS[n.foe.drop]||n.k==='elite')?`<i class="ndrop d-${n.k==='elite'?'rel':n.foe.drop}">${n.k==='elite'?'◆':DROPS[n.foe.drop]}</i>`:''}</button>`}).join('')}</div>
  ${det}<button class="lnk ab" id="bAbandon">Abbandona la run</button>`);
  scr.querySelectorAll('.nd').forEach(b=>b.onclick=()=>{sfx('click');mapScreen(b.dataset.id===sel?null:b.dataset.id)});
  if($('bGo'))$('bGo').onclick=()=>{if(!av.includes(sel)){sfx('nope');return}enterNode(sel)};
@@ -2579,6 +2583,7 @@ else loadMQTT().then(ok=>{roomApi=ok?{p2p:true}:null;roomChecked=true;refreshOnl
 let lastErr='',diagT=0;
 function net(p){if(R)R.presence(p).catch(e=>{lastErr=(e&&e.code)||'errore';diag()})}
 function onlineMenu(){
+ G.phase='omenu';document.body.classList.add('nohud');try{cv.getContext('2d').clearRect(0,0,cv.width,cv.height)}catch(e){}
  panel(`<h2 style="font-size:26px">Online</h2><button class="btn blue" id="bCreate">Crea partita</button><p>oppure entra con un codice</p>
  <div class="row"><input id="code" maxlength="4" placeholder="CODICE" autocapitalize="characters" autocomplete="off"><button class="btn red" id="bJoin">Entra</button></div>
  <p id="err"></p><button class="btn alt" id="bM">Indietro</button>`);
@@ -2603,7 +2608,7 @@ function joinGame(code,isHost){
 function lobbyPlayers(){const me=peersNow.find(p=>p.sameTab);const list=inCode().filter(p=>!p.sameTab&&p.presence.role==='p');const seen={},out=[];for(const p of list.sort((a,b)=>a.peer<b.peer?-1:1)){if(seen[p.presence.pid])continue;seen[p.presence.pid]=1;out.push({pid:p.presence.pid,n:String(p.presence.n||'Amico').slice(0,16)})}return out}
 let lobbyOrder=[];
 function lobby(){
- if(G.phase!=='lobby'||G.inRules)return;setCtrl('');const st=scr.scrollTop;
+ if(G.phase!=='lobby'||G.inRules)return;document.body.classList.add('nohud');setCtrl('');const st=scr.scrollTop;
  const code=esc(G.code.toUpperCase());
  if(G.host){
   const others=lobbyPlayers();lobbyOrder=lobbyOrder.filter(pid=>others.some(o=>o.pid===pid));for(const o of others)if(!lobbyOrder.includes(o.pid))lobbyOrder.push(o.pid);
