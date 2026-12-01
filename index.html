@@ -120,7 +120,7 @@ body.th-aby::after,body.th-void::after{content:'';position:fixed;inset:0;pointer
 .edrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
 #pad{width:100%;aspect-ratio:1;touch-action:none;border-radius:50%;background:#e9ecff;border:3px solid var(--ink)}
 .edside{display:grid;gap:8px}.edh{margin:6px 0 0;font:800 18px Archivo,sans-serif}.edp{margin:0;font-size:14px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);border:3px solid var(--ink);border-radius:14px;overflow:hidden}.seg button{min-height:44px;border:0;background:var(--paper);color:var(--ink);font:800 14px Archivo,sans-serif;cursor:pointer}.seg button+button{border-left:2px solid var(--ink)}.seg button.on{background:var(--sun)}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--ink);border:3px solid var(--ink);border-radius:14px;overflow:hidden}.seg button{min-height:44px;border:0;background:var(--paper);color:var(--ink);font:800 14px Archivo,sans-serif;cursor:pointer}.seg button.on{background:var(--sun)}
 .chk{display:flex;gap:8px;align-items:center;font-weight:700;text-align:left}.chk input{width:22px;min-height:22px;height:22px}
 textarea{width:100%;border-radius:12px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 12px;font:600 15px/1.35 Archivo,sans-serif;resize:vertical}.phn{font-size:12px;opacity:.8}.pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .pal button{aspect-ratio:1;min-height:32px;border-radius:50%;border:2.5px solid var(--ink);cursor:pointer}.pal button.on{outline:3px solid var(--ink);outline-offset:2px}
@@ -1735,7 +1735,7 @@ function menu(){
  <button class="btn red" id="bResume" hidden></button>
  <h3 class="hsec">Personalizza</h3>
  <button class="mycard" id="bCustom"><canvas></canvas><span><b>${myCustom?esc(myCustom.n):'Crea la tua palla'}</b><span>${myCustom?'Tocca per modificarla':'Disegno o foto, poteri e battute: poi la porti nel draft'}</span></span></button>
- <div class="tools"><button class="tool" id="bRules"><b>Regole</b><small>${optSum(OPT).length?optSum(OPT).length+' modificate':'Classiche'}</small></button><button class="tool" id="bCron"><b>Telecronista</b><small>${['Spento','Solo testo','Voce robotica'][cronMode]}</small></button></div>
+ <div class="tools"><button class="tool" id="bRules"><b>Regole</b><small>${optSum(OPT).length?optSum(OPT).length+' modificate':'Classiche'}</small></button><button class="tool" id="bCron"><b>Telecronista</b><small>${['Spento','Solo testo','Voce robotica','Solo le palle'][cronMode]}</small></button></div>
  ${(()=>{const NEW=['chess','harpoon','potion','ascend','train','fib','snake','fortress','d20','eclipse','lance','drift','frog','weaver','horde'],wk=Math.floor((Date.now()/864e5+3)/7),k=NEW[wk%NEW.length];return`<h3 class="hsec">Novità</h3><div class="wkb"><canvas data-k="${k}"></canvas><span><i>Palla della settimana</i><b>${esc(TY[k].n)}</b><span>${esc(TY[k].d)}</span></span></div>`})()}
  <p id="onNote">${roomApi?'':'Controllo la connessione online…'}</p>`;
  H.querySelectorAll('.wkb canvas').forEach(c=>mini(c,c.dataset.k,-1,false));onPhoto=()=>{const mc2=H.querySelector('.mycard canvas');if(mc2&&mc2.isConnected&&myCustom){regCustom('cuMine',myCustom);mini(mc2,'cuMine',-1,false)}};const mc=H.querySelector('.mycard canvas');if(myCustom){regCustom('cuMine',myCustom,myName);mini(mc,'cuMine',-1,false)}else mini(mc,'mimo',-1,false);
@@ -2489,7 +2489,7 @@ let CRC={mix:true,l:{}};try{const v=JSON.parse(localStorage.getItem('pvp-crc')||
 function crPool(k){const own=CRC.l[k]||[],base=CR[k]||[];const P=(CRC.mix?base:[]).concat(own);return P.length?P:base}
 function cronEditor(back){const H=k=>(CRC.l[k]||[]).join('\n');
  showScreen(`<h2>Il telecronista</h2><p>Scrivi le frasi che vuoi sentire, una per riga. <b>{a}</b> diventa il nome della palla protagonista, <b>{b}</b> quello dell'altra. Per la mossa leggendaria, <b>{a}</b> è il nome della mossa.</p>
- <div class="seg" role="radiogroup">${['No','Solo testo','Testo e voce'].map((n,i)=>`<button data-cm="${i}" class="${cronMode===i?'on':''}">${n}</button>`).join('')}</div>
+ <div class="seg" role="radiogroup">${['No','Solo testo','Testo e voce','Solo palle'].map((n,i)=>`<button data-cm="${i}" class="${cronMode===i?'on':''}">${n}</button>`).join('')}</div>
  <label class="chk"><input type="checkbox" id="crMix" ${CRC.mix?'checked':''}> Usa anche le frasi di serie</label>
  ${CRK.map(([k,n])=>`<label class="fl">${n}<textarea data-k="${k}" rows="3" placeholder="${esc(CR[k][0])}">${esc(H(k))}</textarea></label>`).join('')}
  <div class="row"><button class="btn alt" id="crTry">Ascolta una frase</button><button class="btn" id="crOk">Salva</button></div>`);
@@ -2501,7 +2501,7 @@ function drawBub(now){const B=G.cr&&G.cr.bub;if(!B||now>B.until||!G.sim)return;c
  ctx.fillStyle='#fff';ctx.strokeStyle='#16133f';ctx.lineWidth=5;ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,58,18):ctx.rect(x,y,w,58);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(b.x-12,y+56);ctx.lineTo(b.x,y+80);ctx.lineTo(b.x+12,y+56);ctx.fill();ctx.fillStyle='#16133f';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(B.txt,x+20,y+30,tw);ctx.restore()}
 function ballLine(S,b,k,now){const T=TY[b.ty];if(!T||!T.v||!T.v[k])return false;G.cr.bub={id:b.id,txt:T.v[k],t0:now,until:now+2600};roboSay(T.v[k],{pitch:1.6,rate:1.2});return true}
 // ---------- telecronista ----------
-let cronMode=2;try{const v=localStorage.getItem('pvp-cron');cronMode=v==='0'?0:v==='1'?1:2}catch(e){}let cronOn=cronMode>0;
+let cronMode=2;try{const v=localStorage.getItem('pvp-cron');cronMode=v==='0'?0:v==='1'?1:v==='3'?3:2}catch(e){}let cronOn=cronMode>0;
 const CR={start:['Si parte! {a} contro {b}, che sfida!','Signore e signori, {a} e {b} in campo!','Fischio d\'inizio: chi la spunterà?','{a} contro {b}: il pubblico è in delirio!'],
  big:['CHE BOTTA di {a}!','{a} non perdona: {b} vede le stelle!','Ahia! {b} lo sentirà domani.','Colpo pazzesco di {a}!','{b} è stato appena ridimensionato.'],
  low:['{a} è alle corde!','{a} barcolla, il pubblico trattiene il fiato!','{a} è appesa a un filo!'],
@@ -2512,7 +2512,7 @@ const CR={start:['Si parte! {a} contro {b}, che sfida!','Signore e signori, {a} 
  leg:['{a}! Che giocata!','Avete visto? {a}!','Roba da leggenda: {a}!','{a}! Il pubblico impazzisce!'],
  fill:['Ma cosa sta facendo {a}?','Bella giornata per una partita a palle.','{a} rimbalza con grande eleganza.','{b} studia l\'avversario... o forse si è persa.','Che tensione, signori.','Qualcuno ha visto il mio caffè?']};
 function crName(S,side){const b=S.balls.find(x=>x.side===side&&!x.decoy)||S.balls.find(x=>x.side===side);return b&&TY[b.ty]?TY[b.ty].n:'?'}
-function crSay(k,a,b,now,force){const L=crPool(k),t=L[Math.floor(Math.random()*L.length)].replace('{a}',a).replace('{b}',b);if(!force&&now<G.cr.until-500)return;G.cr.txt=t;G.cr.until=now+2600;G.cr.last=now}
+function crSay(k,a,b,now,force){if(cronMode===3)return;const L=crPool(k),t=L[Math.floor(Math.random()*L.length)].replace('{a}',a).replace('{b}',b);if(!force&&now<G.cr.until-500)return;G.cr.txt=t;G.cr.until=now+2600;G.cr.last=now}
 function cronaca(S,now){if(!cronOn||!G.cr)return;const C=G.cr,n0=crName(S,0),n1=crName(S,1),hp=[0,0];for(const b of S.balls)if(!b.decoy&&b.alive)hp[b.side]+=Math.max(0,b.hp);const r=[hp[0]/S.smax[0],hp[1]/S.smax[1]],nm=[n0,n1];
  if(S.waves){if(!C.st&&S.t>=20){C.st=1;G.cr.txt=S.waves.length===S.waves.filter(w=>w.sq).length?'Una squadra in assetto da battaglia!':'Arriva l\'orda! Tieni duro.';G.cr.until=now+2600;G.cr.last=now}if(S.over&&!C.ko){C.ko=1;G.cr.txt=S.loser===1?'Orda sbaragliata! Che pulizia.':'L\'orda ha avuto la meglio...';G.cr.until=now+2600;G.cr.last=now}if(S.wi>(C.wv||0)&&S.wi>1&&now>G.cr.until){C.wv=S.wi;G.cr.txt='Ondata '+S.wi+' di '+S.waves.length+'!';G.cr.until=now+1800;G.cr.last=now}return}
  if(!C.st&&S.t>=20){C.st=1;crSay('start',n0,n1,now,1);return}
@@ -2525,7 +2525,7 @@ function cronaca(S,now){if(!cronOn||!G.cr)return;const C=G.cr,n0=crName(S,0),n1=
  if(S.t>=S.SHR&&!C.shr){C.shr=1;crSay('shr','','',now,1);return}if(S.t>=S.SD&&!C.sd){C.sd=1;crSay('sd','','',now,1);return}
  for(let k=0;k<2;k++){if(r[k]<0.25&&!C['low'+k]){C['low'+k]=1;crSay('low',nm[k],nm[1-k],now);return}if(C['low'+k]&&!C['bk'+k]&&r[k]>r[1-k]+0.1){C['bk'+k]=1;crSay('back',nm[k],nm[1-k],now,1);return}}
  if(now-C.last>8000){crSay('fill',Math.random()<0.5?n0:n1,Math.random()<0.5?n1:n0,now)}}
-function drawCron(now){drawBub(now);if(!cronOn||!G.cr||!G.cr.txt||now>G.cr.until)return;if(G.cr.txt!==G.cr.sp&&now-G.cr.last<400){G.cr.sp=G.cr.txt;roboSay(G.cr.txt)}const k=Math.min(1,(G.cr.until-now)/300,(now-(G.cr.last||0))/150);ctx.save();ctx.globalAlpha=Math.max(0,k);ctx.font="800 30px Archivo,sans-serif";const tw=Math.min(860,ctx.measureText(G.cr.txt).width),w=tw+110,x=500-w/2,y=W-104;
+function drawCron(now){drawBub(now);if(!cronOn||cronMode===3||!G.cr||!G.cr.txt||now>G.cr.until)return;if(G.cr.txt!==G.cr.sp&&now-G.cr.last<400){G.cr.sp=G.cr.txt;roboSay(G.cr.txt)}const k=Math.min(1,(G.cr.until-now)/300,(now-(G.cr.last||0))/150);ctx.save();ctx.globalAlpha=Math.max(0,k);ctx.font="800 30px Archivo,sans-serif";const tw=Math.min(860,ctx.measureText(G.cr.txt).width),w=tw+110,x=500-w/2,y=W-104;
  ctx.fillStyle='#16133f';ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,64,32):ctx.rect(x,y,w,64);ctx.fill();ctx.fillStyle='#ff4b3e';ctx.beginPath();ctx.arc(x+34,y+32,16,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(x+30,y+22,8,16);ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(G.cr.txt,x+64,y+34,tw);ctx.restore()}
 
 // ---------- highlights ----------
