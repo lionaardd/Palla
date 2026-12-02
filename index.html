@@ -3844,7 +3844,7 @@ function pxFull(){return PD.balls.length>=pxCap()}
 // vita persistente fra una spedizione e l'altra
 function pxHp(b){const st=pxStats(b);return b.hp==null?st.hp:Math.min(st.hp,b.hp)}
 function pxBusy(b){return b.heal?'in cura':PD.bre&&PD.bre.t0&&(PD.bre.a===b.u||PD.bre.b===b.u)?'in pensione':pxHp(b)<=0?'a terra':''}
-function pxCureCost(b){const st=pxStats(b),miss=1-pxHp(b)/st.hp;if(miss<=0)return null;const ko=pxHp(b)<=0;return{c:Math.ceil(miss*(5+b.lv*1.4)+(ko?6+b.lv:0)),min:Math.ceil(miss*(12+b.lv*2)+(ko?25:0))}}
+function pxCureCost(b){const st=pxStats(b),miss=1-pxHp(b)/st.hp;if(miss<=0)return null;const ko=pxHp(b)<=0;return{c:Math.ceil(miss*(5+b.lv*1.4)+(ko?6+b.lv:0)),min:Math.max(150,Math.ceil(miss*(12+b.lv*2)+(ko?25:0)))}}
 function pxCure(){pxTheme('spring');pxTick2();const L=PD.balls.filter(b=>b.heal||pxCureCost(b)).sort((a,b)=>pxHp(a)/pxStats(a).hp-pxHp(b)/pxStats(b).hp);const usable=PD.balls.some(b=>!pxBusy(b)),cheapest=Math.min(...L.filter(b=>!b.heal).map(b=>pxCureCost(b).c),9999);
  const r=pxScreen(`<div class=pxspr><h2 class=pxh2>Sorgente</h2><p class=pxmut>Le palle non guariscono da sole. L'acqua della sorgente le rimette in sesto, ma costa e ci vuole tempo. Chi è a terra paga anche il risveglio.</p>
  ${L.length?L.map(b=>{const st=pxStats(b),hp=pxHp(b),cc=pxCureCost(b);return`<div class="pxcure ${b.heal?'on':''}" data-u=${b.u}>${pxCv({u:b.u,anim:1,w:64,k:0.3})}<div><b>${esc(pxName(b))}</b><small>Lv ${b.lv} · ${hp<=0?'a terra':Math.round(hp)+'/'+st.hp}</small><em><i style="width:${Math.round(hp/st.hp*100)}%"></i></em></div>
