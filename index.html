@@ -602,6 +602,30 @@ body:not(.home) .wrap>details{display:none}
 .pxnode.n-boss{background:linear-gradient(#ff8fc8,#d43a8a)!important;color:#fff!important}.pxnode.n-boss b,.pxnode.n-boss small{color:#fff!important}
 /* lotta */
 .pxbui{background:linear-gradient(#0b082400,#0b0824e6 26%)}
+.pxnotes{grid-template-columns:repeat(2,1fr)!important}.pxnote:nth-child(4){background:#e2ffd6!important;transform:rotate(2deg)}
+.pxcap{font:400 18px 'Patrick Hand',cursive;color:#f6d9a8;margin-left:6px}
+.pxgrow{display:block;width:100%;margin:8px 0 4px;padding:10px;border-radius:10px;background:repeating-linear-gradient(45deg,#ffd23f 0 14px,#2e1a08 14px 28px)!important;color:#fff!important;font-weight:700;font-size:13px;text-shadow:0 1px 2px #000,0 0 6px #000}
+.pxempty{display:flex;align-items:center;justify-content:center;min-height:120px;border-radius:20px;border:2px dashed #f6d9a855;color:#f6d9a888;font:400 15px 'Patrick Hand',cursive}
+.pxhpb{display:block;width:70%;height:4px;border-radius:2px;background:#0005;margin-top:3px;overflow:hidden}.pxhpb i{display:block;height:100%;background:#ff8a3d}
+.pxcard{position:relative}
+#pdx.spring{background:radial-gradient(120% 70% at 50% 0%,#2a6b7a,#10303f 60%,#0b1a24)}
+.pxcure{display:grid;grid-template-columns:64px 1fr;gap:4px 10px;align-items:center;padding:8px 10px;margin:8px 0;border-radius:18px;background:#ffffff12}
+.pxcure b{display:block;font-size:14px}.pxcure small{font-size:12px;color:#bfe9f5}.pxcure em{display:block;height:5px;border-radius:3px;background:#0006;margin-top:4px;overflow:hidden}.pxcure em i{display:block;height:100%;background:#3ddc84}
+.pxcure .pxcb,.pxcure .pxcd{grid-column:1/3;display:flex;gap:6px}.pxcure .pxcd{justify-content:center;font:400 20px 'Patrick Hand',cursive;color:#bff4ff}
+.pxbuy2{flex:1;padding:8px;border-radius:12px;background:#3fa9d6!important;color:#062a38!important;text-align:center}.pxbuy2[data-k=fast]{background:#ffd23f!important}.pxbuy2 b{display:block;font-size:13px}.pxbuy2 small{color:#062a38!important;font-size:11px}.pxbuy2:disabled{opacity:.4}
+.pxcure.on{background:#3fa9d622;box-shadow:inset 0 0 0 2px #3fa9d6}
+#pdx.black{background:radial-gradient(90% 60% at 50% 10%,#3a1030,#12060f 60%,#050307)}#pdx.black::after{opacity:1}
+#pdx.black .pxh2{color:#ff8fa3;text-shadow:0 0 18px #ff004466}.pxbq{font:400 18px/1.25 'Patrick Hand',cursive;color:#d9c2ff;border-left:3px solid #7b2cbf;padding-left:10px}
+#pdx.black .pxbuy{background:#1d0f24!important;border:1px solid #5a2a6a!important}#pdx.black .pxbuy small{color:#b8a0c8}
+#pdx.black .pxcard{background:#ffffff08!important;border:1px solid #ffffff14!important}.pxcard .tg.bk{background:#ffd23f;color:#2a1000}
+.pxs.bk{background:#2a1238!important;color:#e0b0ff!important}
+.lnk2{display:block;margin:10px auto 0;color:#cfc8ff;font-size:13px;text-decoration:underline}
+.pxmq{display:block;width:100%;text-align:left;background:#00000010!important;border-left:4px solid var(--ec)!important;border-radius:12px;padding:8px 10px 8px 34px;position:relative;opacity:.55;color:inherit}
+.pxmq.on{opacity:1;background:#ffffff!important;box-shadow:0 2px 0 #b08a5a}.pxmq>.pxei{position:absolute;left:9px;top:10px}.pxmq b{display:block;font-size:13px}.pxmq small{font-size:11px;color:#7a6248}
+.pxmq.on::after{content:'attiva';position:absolute;right:10px;top:9px;font-size:10px;font-weight:800;color:#2f9e5a}
+.pxcardx .pxmvl span.lk{background:#00000008}.pxscr{font-style:normal;font-size:9px;font-weight:800;background:#7b2cbf;color:#fff;border-radius:6px;padding:1px 5px;vertical-align:2px}
+.pxsc2{display:block;width:100%;text-align:left;padding:10px 10px 10px 34px;position:relative;border-radius:12px;background:#ffffff!important;border-left:4px solid var(--ec)!important;margin-bottom:6px;color:#3b2a1a}.pxsc2>.pxei{position:absolute;left:9px;top:11px}.pxsc2 b{display:block}.pxsc2 small{color:#7a6248}
+.pxxp.hp i{background:linear-gradient(90deg,#ff6b6b,#3ddc84)}
 </style>
 </head>
 <body>
@@ -3067,7 +3091,6 @@ const PXSP=[],PXFAM=[];
 // mutazioni individuali (stile genetica)
 const PXMUT=[{id:'occhio3',n:'Terzo occhio',d:'+10% critici',fx:{crit:0.1}},{id:'gigante',n:'Gigante',d:'+15% vita',fx:{hp:0.15}},{id:'nano',n:'Mini',d:'+12% velocità',fx:{spd:0.12}},{id:'corna',n:'Corna extra',d:'+10% attacco',fx:{atk:0.1}},{id:'corazza',n:'Corazza',d:'+12% difesa',fx:{def:0.12}},{id:'ali',n:'Alucce',d:'+8% velocità',fx:{spd:0.08}},{id:'aura',n:'Aura',d:'+1 PA iniziale',fx:{ap:1}},{id:'cristalli',n:'Cristalli',d:'+8% difesa',fx:{def:0.08}},{id:'funghi',n:'Funghetti',d:'si cura un po\' a ogni turno',fx:{regen:0.04}},{id:'lingua',n:'Linguaccia',d:'+5% attacco e velocità',fx:{atk:0.05,spd:0.05}},{id:'stelline',n:'Stelline',d:'colpi perfetti più facili',fx:{qte:0.25}},{id:'cicatrice',n:'Vecchia cicatrice',d:'+8% attacco',fx:{atk:0.08}},{id:'eterocromia',n:'Occhi diversi',d:'+6% critici',fx:{crit:0.06}},{id:'gemma',n:'Gemma in fronte',d:'+10% danni speciali',fx:{atk:0.06,def:0.04}},{id:'peli',n:'Ciuffo',d:'+5% vita',fx:{hp:0.05}},{id:'denti',n:'Dentoni',d:'+8% attacco',fx:{atk:0.08}},{id:'baffoni',n:'Baffoni',d:'+5% schivata',fx:{dodge:0.05}},{id:'antenne',n:'Antenne',d:'vede gli attacchi prima',fx:{qte:0.2}},{id:'macchia',n:'Macchia rara',d:'solo estetica, molto rara',fx:{}},{id:'arcobaleno',n:'Arcobaleno',d:'colore che cambia',fx:{spd:0.04}}];
 // voce sintetizzata dalla specie
-function pxCry(sp,shiny){try{const R=PXR(0xC0+sp.id*131),b=110+R()*620,ty=PXP(R,['sine','square','sawtooth','triangle']),n=1+Math.floor(R()*3),sl=(R()-0.4)*b*1.4;for(let i=0;i<n;i++){const f=b*(1+(R()-0.5)*0.5)*(sp.stage?0.85-sp.stage*0.1:1);tone(f,0.09+R()*0.14,ty,0.05,f+sl*(R()<0.5?1:-0.6),i*0.11)}if(shiny)tone(1800,0.25,'sine',0.03,2600,n*0.11)}catch(e){}}
 // ===== PALLEDEX: disegno =====
 const PXINK='#16133f';
 function hsl(h,s,l,a){return a===undefined?`hsl(${h},${s}%,${Math.max(0,Math.min(100,l))}%)`:`hsla(${h},${s}%,${Math.max(0,Math.min(100,l))}%,${a})`}
@@ -3199,7 +3222,7 @@ function pxDraw(c,x,y,r,sp,ind,t,o){o=o||{};ind=ind||{};const L=pxLk(sp,ind),C=p
  c.restore()}
 // ===== PALLEDEX: stato, palle, zone =====
 let PD=null;const PDK='pvp-pdx',PXH=3600e3;
-function pdLoad(){if(PD)return PD;try{PD=JSON.parse(localStorage.getItem(PDK)||'null')}catch(e){}if(!PD||PD.v!==1)PD={v:1,balls:[],team:[],eggs:[],seen:{},got:{},shg:{},grave:[],coins:40,jars:6,lastRun:0,run:null,starter:null,uid:1,seed:(Math.random()*4294967296)>>>0,runs:0,zone:0,best:0,wins:0};return PD}
+function pdLoad(){if(PD)return PD;try{PD=JSON.parse(localStorage.getItem(PDK)||'null')}catch(e){}if(!PD||PD.v!==1)PD={v:1,balls:[],team:[],eggs:[],seen:{},got:{},shg:{},grave:[],coins:40,jars:6,lastRun:0,run:null,starter:null,uid:1,seed:(Math.random()*4294967296)>>>0,runs:0,zone:0,best:0,wins:0};PD.cap=PD.cap||Math.max(PXCAP0,PD.balls.length);PD.scr=PD.scr||[];return PD}
 function pdSave(){try{localStorage.setItem(PDK,JSON.stringify(PD))}catch(e){}}
 function pdDev(){try{return localStorage.getItem('pvp-pdx-dev')==='1'}catch(e){return false}}
 const PXZ=[
@@ -3218,8 +3241,8 @@ function pxInd(b){return{hj:b.hj,shiny:b.sh,mut:b.mut,deaths:b.d,lk:b.lk}}
 function pxMf(b,k){let v=0;for(const id of b.mut||[]){const m=PXMUT.find(x=>x.id===id);if(m&&m.fx[k])v+=m.fx[k]}return v}
 function pxStats(b){const s=PXSP[b.s].bs,L=b.lv,iv=b.iv;const f=(k,i)=>Math.floor(((s[k]*2+iv[i])*L/100+6)*(1+pxMf(b,k)));
  return{hp:Math.floor(((s.hp*2+iv[0])*L/100+L+14)*(1+pxMf(b,'hp'))),atk:f('atk',1),def:f('def',2),spd:f('spd',3)}}
-function pxMoves(b){const sp=PXSP[b.s],L=sp.learn.filter(l=>l.lv<=b.lv).map(l=>l.m);return L.length<=4?L:[L[0]].concat(L.slice(-3))}
-function pxNeed(lv){return Math.round(6*Math.pow(lv,1.55)+10)}
+function pxMoves(b){const K=pxKnown(b);if(b.eq){const M=b.eq.map(n=>K.find(m=>m.n===n)).filter(Boolean);if(M.length&&M.some(m=>m.ap<=1))return M.slice(0,4)}return K.length<=4?K:[K[0]].concat(K.slice(-3))}
+function pxNeed(lv){return Math.round(10*Math.pow(lv,1.8)+20)}
 function pxNext(sp){return PXSP.find(x=>x.fam===sp.fam&&x.stage===sp.stage+1)}
 function pxName(b){return b.nk||PXSP[b.s].n}
 function pxBall(u){return PD.balls.find(b=>b.u===u)}
@@ -3339,7 +3362,7 @@ function pxDrawB(){const B=PB;if(!B)return;const cv=B.cv,c=cv.getContext('2d'),d
   if(f.dead)continue;
   // barra vita
   const bw=Math.max(84,p.r*2.3),bx=p.x-bw/2,by=f.side?p.y-p.r*1.55-10:p.y+p.r*1.45;c.fillStyle='rgba(10,8,30,.75)';pxRR(c,bx-3,by-15,bw+6,f.side?24:30,7);c.fill();
-  const els=pxElsOf(f.sp);els.forEach((e,k)=>pxElIco(c,bx+5+k*13,by-8,5.5,e));c.font='bold 10px system-ui,sans-serif';c.fillStyle='#fff';c.textAlign='left';c.fillText(pxName(f.b).slice(0,els.length>1?8:10),bx+els.length*13+1,by-4);c.textAlign='right';c.fillStyle='#cfc8ff';c.fillText('Lv '+f.b.lv,bx+bw,by-4);
+  const els=pxElsOf(f.sp);els.forEach((e,k)=>pxElIco(c,bx+5+k*13,by-8,5.5,e));c.font='bold 10px system-ui,sans-serif';c.fillStyle='#fff';c.textAlign='left';c.fillText(pxName(f.b).slice(0,els.length>1?8:10),bx+els.length*13+1,by-4);if(f.side===1&&PD.got[f.b.s]){pxJar(c,bx+bw+1,by-15,4.2,0.25,0,0);c.fillStyle='#3ddc84';c.beginPath();c.arc(bx+bw+5,by-11,3,0,7);c.fill()}c.textAlign='right';c.fillStyle='#cfc8ff';c.fillText('Lv '+f.b.lv,bx+bw,by-4);
   const fr=Math.max(0,f.hp/f.max);f.hv=f.hv==null?fr:f.hv+(fr-f.hv)*0.12;c.fillStyle='#2a2550';c.fillRect(bx,by,bw,5);c.fillStyle='#ff6b8b';c.fillRect(bx,by,bw*f.hv,5);c.fillStyle=fr>0.5?'#3ddc84':fr>0.25?'#ffd23f':'#ff4b3e';c.fillRect(bx,by,bw*fr,5);
   if(f.side===0){for(let k=0;k<6;k++){c.fillStyle=k<f.ap?(f.ap>=5?'#ff5ec4':'#7fe7ff'):'rgba(255,255,255,.15)';c.beginPath();c.arc(bx+4+k*9,by+12,3.2,0,7);c.fill()}
    for(let k=0;k<3;k++){c.fillStyle=k<3-f.b.d?'#ff4b6e':'rgba(255,255,255,.18)';pxHeart(c,bx+bw-4-k*9,by+12,3.4)}}
@@ -3421,19 +3444,19 @@ async function pxEnemy(e){const B=PB;const al=B.f.filter(f=>f.side===0&&!f.dead)
  if(allParry&&!e.dead){const c=tg.find(t=>!t.dead);if(c){await pxSleep(200);pxBanner('CONTRATTACCO','#ffd23f',0.8);const pe=pxPos(e);c.an={k:'lunge',t0:B.t,dur:0.3,tx:pe.x,ty:pe.y};await pxSleep(150);const bm=pxMoves(c.b)[0];const r=pxDmg(c,e,bm,1.3);let dd=r.d;const spare=B.o.wild&&dd>=e.hp;if(spare)dd=Math.max(0,e.hp-1);const d=pxHurt(e,dd,c);pxNum(e,d+'!','#ffd23f',true);if(spare)pxNum(e,'RISPARMIATA','#7fe7ff');pxBurst(pe.x,pe.y,'#ffd23f',18,1);B.shake=10;pxSfx('crit');await pxSleep(400);await pxKO(e)}}}
 // --- menu del giocatore ---
 function pxMenu(a){const B=PB;return new Promise(res=>{const A=window.__PXAUTO;const mvs=pxMoves(a.b),ult=a.sp.ult;const wild=B.o.wild,enl=B.f.filter(f=>f.side===1&&!f.dead);
- if(A){let ch;if(a.ap>=5&&Math.random()<0.8)ch={mv:ult};else{const aff=mvs.filter(m=>m.ap<=a.ap);ch={mv:PXP(Math.random,aff)}}if(A.catch&&wild&&PD.jars>0&&enl.length===1&&enl[0].hp<enl[0].max*0.5&&Math.random()<0.6)ch={jar:1};return setTimeout(()=>res(ch),1)}
+ if(A){let ch;if(a.ap>=5&&Math.random()<0.8)ch={mv:ult};else{const aff=mvs.filter(m=>m.ap<=a.ap);ch={mv:PXP(Math.random,aff)}}if(A.catch&&wild&&PD.jars>0&&!pxFull()&&enl.length===1&&enl[0].hp<enl[0].max*0.5&&Math.random()<0.6)ch={jar:1};return setTimeout(()=>res(ch),1)}
  const ui=B.ui;const cost=m=>m.ap?`<i>${m.ap} PA</i>`:'<i class=g>+1 PA</i>';
  ui.innerHTML=`<div class=pxwho><b>${pxElsOf(a.sp).map(e=>pxEI(e,18)).join('')} ${esc(pxName(a.b))}</b><span>${a.ap} PA</span></div><div class=pxmv>${mvs.map((m,i)=>`<button class="pxm" data-i=${i} ${m.ap>a.ap?'disabled':''} style="--ec:${pxElCol(m.el)}">${pxEI(m.el,18)}<b>${esc(m.n)}</b><small>${pxMvDesc(m).replace(/ · [a-z]+$/,'')}${(m.el===a.sp.el||m.el===a.sp.el2)&&m.pow&&!m.heal?' · +20%':''}</small>${cost(m)}${pxEffHtml(m,enl)}</button>`).join('')}</div>
  <button class="pxm ult ${a.ap>=5?'on':''}" data-u=1 ${a.ap>=5?'':'disabled'} style="--ec:${pxElCol(ult.el)}">${pxEI(ult.el,18)}<b>ULTRA: ${esc(ult.n)}</b><small>${a.ap>=5?'Pronta! Quattro tocchi a ritmo':'Si carica a 5 PA'}</small><i>5 PA</i>${pxEffHtml(ult,enl)}</button>
- <div class=pxrow><button class=pxs data-t=1>Tipi</button>${wild?`<button class="pxs" data-j=1 ${PD.jars>0?'':'disabled'}>Barattolo <b>${PD.jars}</b></button>`:''}${B.o.flee?'<button class="pxs" data-f=1>Scappa</button>':''}</div>`;
- ui.onclick=ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;pxSfx('tap');if(b.dataset.t)return pxTypeChart();ui.innerHTML='';ui.onclick=null;if(b.dataset.i!=null)res({mv:mvs[+b.dataset.i]});else if(b.dataset.u)res({mv:ult});else if(b.dataset.j)res({jar:1});else res({flee:1})}})}
+ <div class=pxrow><button class=pxs data-t=1>Tipi</button>${wild?(pxFull()?'<button class=pxs disabled>Nido pieno</button>':`<button class="pxs" data-j=1 ${PD.jars>0?'':'disabled'}>Barattolo <b>${PD.jars}</b></button>${PD.bjar?`<button class="pxs bk" data-j=2>Nero <b>${PD.bjar}</b></button>`:''}`):''}${B.o.flee?'<button class="pxs" data-f=1>Scappa</button>':''}</div>`;
+ ui.onclick=ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;pxSfx('tap');if(b.dataset.t)return pxTypeChart();ui.innerHTML='';ui.onclick=null;if(b.dataset.i!=null)res({mv:mvs[+b.dataset.i]});else if(b.dataset.u)res({mv:ult});else if(b.dataset.j)res({jar:+b.dataset.j});else res({flee:1})}})}
 function pxMvDesc(m){if(m.heal)return'Cura un alleato';if(m.shield)return'Scudo';if(m.charge)return'Prossimo colpo x1,8';let s=`Pot. ${m.pow}`;if(m.hits>1)s+=` ×${m.hits}`;if(m.aoe)s+=', tutti';if(m.drain)s+=', drena';if(m.dot)s+=', veleno';if(m.stun)s+=', stordisce';return s+' · '+m.el}
 function pxPick(a,mv){const B=PB,en=B.f.filter(f=>f.side===1&&!f.dead);if(mv.aoe||en.length<2||window.__PXAUTO)return Promise.resolve(mv.aoe?en:[en[Math.floor(Math.random()*en.length)]]);
  return new Promise(res=>{B.hint='Tocca il bersaglio';B.pmv=mv;B.ui.innerHTML='<button class=pxs data-b=1>Indietro</button>';B.ui.onclick=ev=>{if(ev.target.closest('[data-b]')){B.pick=null;B.pmv=null;B.hint='';B.ui.onclick=null;res(null)}};
   B.pick=(x,y)=>{let best=null,bd=1e9;for(const f of en){const p=pxPos(f),d=Math.hypot(p.x-x,p.y-y);if(d<bd&&d<p.r*2.2){bd=d;best=f}}if(best){B.pick=null;B.pmv=null;B.hint='';B.ui.innerHTML='';B.ui.onclick=null;pxSfx('tap');res([best])}}})}
 // --- barattolo ---
-async function pxCatch(a,tg){const B=PB;PD.jars--;const p=pxPos(tg),pa=pxPos(a);B.jar={x0:pa.x,y0:pa.y,x1:p.x,y1:p.y+p.r*0.4,t0:B.t,dur:0.6};await pxSleep(600);pxSfx('hit');B.flashC={c:'rgba(255,255,255,.6)',t0:B.t,d:0.2};tg.an={k:'suck',t0:B.t,dur:0.4,keep:1};await pxSleep(500);tg.hidden=true;
- const rb=[0.9,0.7,0.5,0.3,0.12][tg.sp.rar],hpf=tg.hp/tg.max;let P=Math.min(0.97,rb*(1-0.72*hpf)+0.06)*(tg.stun?1.3:1)*(tg.boss?0.4:1);const per=Math.pow(P,1/3);
+async function pxCatch(a,tg,black){const B=PB;if(black)PD.bjar--;else PD.jars--;const p=pxPos(tg),pa=pxPos(a);B.jar={x0:pa.x,y0:pa.y,x1:p.x,y1:p.y+p.r*0.4,t0:B.t,dur:0.6};await pxSleep(600);pxSfx('hit');B.flashC={c:'rgba(255,255,255,.6)',t0:B.t,d:0.2};tg.an={k:'suck',t0:B.t,dur:0.4,keep:1};await pxSleep(500);tg.hidden=true;
+ const rb=[0.9,0.7,0.5,0.3,0.12][tg.sp.rar],hpf=tg.hp/tg.max;let P=Math.min(0.97,rb*(1-0.72*hpf)+0.06)*(tg.stun?1.3:1)*(tg.boss?0.4:1)*(black?1.8:1);P=Math.min(0.97,P);const per=Math.pow(P,1/3);
  for(let k=0;k<3;k++){await pxSleep(window.__PXAUTO?1:650);B.jar.sh=B.t;pxSfx('shake');if(Math.random()>per){await pxSleep(300);B.jar.broke=B.t;pxSfx('break');tg.hidden=false;tg.an={k:'hop',t0:B.t,dur:0.5};pxBanner('È scappata!','#ff8fa3',1);await pxSleep(900);B.jar=null;return false}}
  await pxSleep(400);B.jar.glow=1;pxSfx('catch');pxBurst(p.x,p.y,'#ffd23f',30,1.2);const nw=!PD.got[tg.b.s];pxBanner('PRESA!','#ffd23f',1.6,nw?'Nuova nel Palledex!':pxName(tg.b));tg.dead=true;tg.caught=true;tg.gone=true;B.caught.push(tg.b);await pxSleep(1500);B.jar=null;return true}
 // --- partita ---
@@ -3459,7 +3482,7 @@ async function pxBattle(o){const root=pxRoot();root.className='fight';root.inner
    f.ap=Math.min(6,f.ap+(f.turns>1?1:0)+(f.turns===1?1:0));
    if(f.side===1){await pxSleep(350);await pxEnemy(f)}
    else{for(;;){const ch=await pxMenu(f);if(ch.flee){pxBanner('Via di qui!','#7fe7ff',0.9);await pxSleep(800);res={fled:true};break}
-     if(ch.jar){const en=B.f.filter(x=>x.side===1&&!x.dead);const tg=en.length>1?await pxPick(f,{}):[en[0]];if(!tg)continue;await pxCatch(f,tg[0]);break}
+     if(ch.jar){const en=B.f.filter(x=>x.side===1&&!x.dead);const tg=en.length>1?await pxPick(f,{}):[en[0]];if(!tg)continue;await pxCatch(f,tg[0],ch.jar===2);break}
      const mv=ch.mv;const tg=(mv.heal||mv.shield||mv.charge)?[f]:await pxPick(f,mv);if(!tg)continue;f.ap=Math.min(6,f.ap-mv.ap+(mv.ap===0?1:0));await pxUse(f,mv,tg);break}}
    if(!res)res=pxEnd()}}
  if(!res)res={lose:true};try{mus.tense=false}catch(_){}B.cur=null;B.tl=[];B.ui.innerHTML='';
@@ -3484,12 +3507,12 @@ function pxZoneIntro(z,done){try{setMusic('pdxRun')}catch(_){}const Z=PXZ[z];pxS
  pxText(c,'SPEDIZIONE',W/2,H*0.2-(1-e)*60,Math.min(30,W/12),'#fff',-0.05,e);pxText(c,Z.n,W/2,H*0.29,Math.min(46,W/8),'#ffd23f',-0.05,Math.min(1,Math.max(0,(t-0.3)*3)));pxSub(c,Z.d,W/2,H*0.36,Math.min(1,Math.max(0,(t-0.6)*3)));
  if(t>2.2){c.fillStyle=`rgba(10,6,30,${Math.min(1,(t-2.2)*3)})`;c.fillRect(0,0,W,H)}},{auto:2.6,tap:S=>S.t>0.6}).then(done)}
 // --- uovo trovato ---
-function pxGetEgg(e){try{setMusic('pdxWonder')}catch(_){}const full=PD.eggs.length>=4;if(!full)PD.eggs.push(e);else{PD.coins+=10+e.rar*15}pdSave();pxSfx(e.rar>=2?'rare':'coin');const sp=PXSP[e.s];
+function pxGetEgg(e){try{setMusic('pdxWonder')}catch(_){}const full=PD.eggs.length>=4;if(!full)PD.eggs.push(e);else{PD.coins+=4+e.rar*6}pdSave();pxSfx(e.rar>=2?'rare':'coin');const sp=PXSP[e.s];
  return pxScene((c,W,H,t)=>{c.fillStyle='#120d33';c.fillRect(0,0,W,H);const q=Math.min(1,t*2);if(e.rar>=2)pxRays(c,W/2,H*0.45,W,PXRC[e.rar]+'33',t,12);
   pxDrawEgg(c,W/2,H*0.45-(1-q)*H*0.3,Math.min(W,H)*0.16,e,t,0);pxText(c,full?'Incubatrice piena':'Un uovo!',W/2,H*0.2,Math.min(38,W/9),'#fff',-0.04,q);
-  pxSub(c,full?`Lo vendi per ${10+e.rar*15} monete.`:['Tiepido','Caldo','Pulsa forte','Vibra','Brilla nel buio'][e.rar]+` · si schiude in ${PXEGT[e.rar]>=60?Math.round(PXEGT[e.rar]/60)+' ore':PXEGT[e.rar]+' minuti'}`,W/2,H*0.7,q);pxSub(c,'Tocca per continuare',W/2,H*0.85,0.5+0.4*Math.sin(t*4))},{tap:S=>S.t>0.5})}
+  pxSub(c,full?`Lo vendi per ${4+e.rar*6} monete.`:['Tiepido','Caldo','Pulsa forte','Vibra','Brilla nel buio'][e.rar]+` · si schiude in ${PXEGT[e.rar]>=60?Math.round(PXEGT[e.rar]/60)+' ore':PXEGT[e.rar]+' minuti'}`,W/2,H*0.7,q);pxSub(c,'Tocca per continuare',W/2,H*0.85,0.5+0.4*Math.sin(t*4))},{tap:S=>S.t>0.5})}
 // --- schiusa ---
-async function pxHatch(e){try{setMusic('pdxWonder')}catch(_){}const sp=PXSP[e.s],R=PXR(e.seed),b=pxRoll(R,sp.id,5,{mc:0.4,iv:5,shc:1/256});if(e.lk)b.lk=e.lk;if(e.mut)b.mut=[...new Set(b.mut.concat(e.mut))].slice(0,3);if(e.iv)b.iv=e.iv.map(v=>Math.max(0,Math.min(15,v)));if(e.par)b.par=e.par;const nw=!PD.got[sp.id];let crack=0,pop=-1;
+async function pxHatch(e){if(pxFull())return pxToast(`Il nido è pieno (${PD.balls.length}/${pxCap()}): fai spazio prima di schiudere.`);try{setMusic('pdxWonder')}catch(_){}const sp=PXSP[e.s],R=PXR(e.seed),b=pxRoll(R,sp.id,5,{mc:0.4,iv:5,shc:1/256});if(e.lk)b.lk=e.lk;if(e.mut)b.mut=[...new Set(b.mut.concat(e.mut))].slice(0,3);if(e.iv)b.iv=e.iv.map(v=>Math.max(0,Math.min(15,v)));if(e.par)b.par=e.par;const nw=!PD.got[sp.id];let crack=0,pop=-1;
  await pxScene((c,W,H,t,S)=>{const cx=W/2,cy=H*0.46,rr=Math.min(W,H)*0.17;c.fillStyle='#120d33';c.fillRect(0,0,W,H);const g=c.createRadialGradient(cx,cy,0,cx,cy,W*0.7);g.addColorStop(0,pop>=0?PXRC[sp.rar]+'66':'#2a2160');g.addColorStop(1,'#120d33');c.fillStyle=g;c.fillRect(0,0,W,H);
   if(pop<0){pxDrawEgg(c,cx,cy,rr,e,t,crack);pxText(c,'Sta per schiudersi',W/2,H*0.17,Math.min(32,W/10),'#fff',-0.04);pxSub(c,'Tocca l\'uovo',W/2,H*0.76,0.5+0.4*Math.sin(t*5))}
   else{const k=t-pop;if(k<0.25){c.fillStyle=`rgba(255,255,255,${1-k*4})`;c.fillRect(0,0,W,H)}pxRays(c,cx,cy,W,(b.sh?'#ffd23f':PXRC[sp.rar])+'40',t,16);const s=k<0.5?1.25*Math.sin(Math.min(1,k/0.5)*Math.PI/2)+(k<0.5?0:0):1+0.25*Math.exp(-(k-0.5)*6)*Math.cos((k-0.5)*20);
@@ -3546,7 +3569,7 @@ function pxUiLoop(){cancelAnimationFrame(pxUiRaf);const t0=performance.now();con
 function pxPaint(cv){const d=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth||+cv.getAttribute('width')||64,h=cv.clientHeight||w;if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);const t=cv.classList.contains('anim')?pxUiT+(+cv.dataset.o||0):0.3;if(cv.dataset.camp){cv._hs=pxCamp(c,w,h,pxUiT);return}
  if(cv.dataset.egg){const e=PD.eggs.find(x=>x.id==cv.dataset.egg);if(e)pxDrawEgg(c,w/2,h*0.5,Math.min(w,h)*0.34,e,t,0);return}
  let sp,ind={};if(cv.dataset.u){const b=pxBall(+cv.dataset.u);if(!b)return;sp=PXSP[b.s];ind=pxInd(b)}else{sp=PXSP[+cv.dataset.s];if(cv.dataset.sh)ind={shiny:1}}
- const R=Math.min(w,h)*(+cv.dataset.k||0.3);if(cv.dataset.sil){const bk=document.getElementById('pdx').classList.contains('book');pxSil(c,w/2,h*0.52,R,sp,ind,t,bk?'#5a4630':'#4a4290',bk?0.45:0.9)}else pxDraw(c,w/2,h*0.52,R,sp,ind,t,{})}
+ const R=Math.min(w,h)*(+cv.dataset.k||0.3);if(cv.dataset.scared){pxDraw(c,w/2+Math.sin(t*47)*1.6,h*0.52,R,sp,ind,t,{hurt:1});return}if(cv.dataset.sil){const bk=document.getElementById('pdx').classList.contains('book');pxSil(c,w/2,h*0.52,R,sp,ind,t,bk?'#5a4630':'#4a4290',bk?0.45:0.9)}else pxDraw(c,w/2,h*0.52,R,sp,ind,t,{})}
 function pxPaintAll(root){root.querySelectorAll('canvas').forEach(pxPaint)}
 let pxTh='';function pxTheme(k){pxTh=k}
 function pxScreen(html,cls){cls=cls||pxTh;pxTh='';const r=pxRoot();cancelAnimationFrame(pxRaf);r.className=cls||'';try{setMusic({run:'pdxRun',shop:'shop',grave:'pdxSad'}[cls]||'pdxHub')}catch(e){}r.innerHTML=`<div class=pxtop><button class=pxback id=pxBack>‹</button><b class=pxlogo>PALLEDEX</b><span class=pxcur><i class=cn>●</i>${PD.coins}<i class=jr>◆</i>${PD.jars}</span></div><div class=pxbody>${html}</div>`;r.scrollTop=0;pxPaintAll(r);pxUiLoop();return r}
@@ -3568,21 +3591,26 @@ function pxStarterScreen(){const S=pxStarters();let sel=0;
   $('pxTake').onclick=()=>{const R=PXR(PD.seed^0xF00D);const b=pxAdd(pxRoll(R,sp.id,5,{mc:0.35,iv:6}),'starter');PD.starter=sp.id;PD.team=[b.u];PD.jars=6;pdSave();pxSfx('rare');pxHub();setTimeout(()=>pxToast(`${sp.n} si fida di te. La prima spedizione è pronta.`),300)}};draw()}
 function pxBlurb(sp){const R=PXR(sp.id*31+7);const a=['Dorme arrotolata','Si arrabbia se la chiami per nome','Colleziona sassolini lucidi','Canta quando piove','Non sa stare ferma','Ha paura del buio','Ride per niente','Segue chi ha merende','Scava buche perfette','Rimbalza anche da ferma','Guarda il cielo per ore','Morde per affetto'],b=['nelle notti di luna','vicino all\'acqua','sotto le foglie','sulle rocce calde','nei vecchi alberi','tra i cristalli','dentro i vulcani spenti','sopra le nuvole basse'];return`${PXP(R,a)} ${PXP(R,b)}. ${PXRAR[sp.rar]}${sp.leg?', una delle sedici leggende':''}.`}
 // ---------- nido ----------
-function pxNest(pick){pxTheme('nest');const L=PD.balls.slice().sort((a,b)=>(PD.team.includes(b.u)-PD.team.includes(a.u))||(b.lv-a.lv));
- const r=pxScreen(`<h2 class=pxh2>Nido</h2><p class=pxmut>${pick?'Tocca una palla per metterla o toglierla dalla squadra (massimo tre).':'Tutte le tue palle. Tocca per i dettagli.'}</p>
- <div class=pxnest>${L.map(b=>{const sp=PXSP[b.s];return`<button class="pxcard ${PD.team.includes(b.u)?'team':''} r${sp.rar}" data-u=${b.u}>${pxCv({u:b.u,w:80,k:0.3})}<b>${b.sh?'★ ':''}${esc(pxName(b))}</b><small>Lv ${b.lv} ${pxHearts(b)}</small>${PD.team.includes(b.u)?'<i class=tg>squadra</i>':PD.bre&&PD.bre.t0&&(PD.bre.a===b.u||PD.bre.b===b.u)?'<i class="tg lv">pensione</i>':''}</button>`}).join('')}</div>`);
+function pxNest(pick){pxTheme('nest');pxTick2();const L=PD.balls.slice().sort((a,b)=>(PD.team.includes(b.u)-PD.team.includes(a.u))||(b.lv-a.lv)),bl=pxBuildLeft(),nx=pxCapNext();
+ const r=pxScreen(`<h2 class=pxh2>Nido <small class=pxcap>${PD.balls.length}/${pxCap()}</small></h2><p class=pxmut>Tocca una palla per vederla, cambiarle le mosse o metterla in squadra.</p>
+ <button class=pxgrow id=pxGrow>${PD.bld?`Lavori in corso: <b id=pxBl2>${pxFmt(bl)}</b>`:pxCap()>=PXCAPMAX?'Nido al massimo':`Amplia il nido (+2 posti) · <b>${nx.cost} ●</b> · ${nx.min} min`}</button>
+ <div class=pxnest>${L.map(b=>{const sp=PXSP[b.s];return`<button class="pxcard ${PD.team.includes(b.u)?'team':''} r${sp.rar}" data-u=${b.u}>${pxCv({u:b.u,w:80,k:0.3})}<b>${b.sh?'★ ':''}${esc(pxName(b))}</b><small>Lv ${b.lv} ${pxHearts(b)}</small>${PD.team.includes(b.u)?'<i class=tg>squadra</i>':pxBusy(b)?`<i class="tg lv">${pxBusy(b)}</i>`:''}${pxHp(b)<pxStats(b).hp?`<em class=pxhpb><i style="width:${Math.round(pxHp(b)/pxStats(b).hp*100)}%"></i></em>`:''}</button>`}).join('')}${Array.from({length:Math.max(0,pxCap()-PD.balls.length)},()=>'<span class=pxempty>posto libero</span>').join('')}</div>`);
+ $('pxGrow').onclick=()=>{pxSfx('tap');pxGrow()};
  $('pxBack').onclick=()=>{pxSfx('tap');pxHub()};
- r.querySelectorAll('.pxcard').forEach(c=>c.onclick=()=>{const u=+c.dataset.u;pxSfx('tap');if(pick&&!PD.run){if(PD.bre&&PD.bre.t0&&(PD.bre.a===u||PD.bre.b===u))return pxToast('È in pensione.');if(PD.team.includes(u)){if(PD.team.length>1)PD.team=PD.team.filter(x=>x!==u)}else{if(PD.team.length>=3)PD.team.shift();PD.team.push(u)}pdSave();pxNest(true)}else pxDetail(u,()=>pxNest(pick))})}
-function pxDetail(u,back){pxTheme('paper');const b=pxBall(u),sp=PXSP[b.s],st=pxStats(b),nx=pxNext(sp);
+ r.querySelectorAll('.pxcard').forEach(c=>c.onclick=()=>{const u=+c.dataset.u;pxSfx('tap');pxDetail(u,()=>pxNest())});
+ clearInterval(pxTick);if(PD.bld)pxTick=setInterval(()=>{const el=$('pxBl2');if(!el){clearInterval(pxTick);return}const l=pxBuildLeft();if(l)el.textContent=pxFmt(l);else pxNest()},1000)}
+function pxDetail(u,back){pxTheme('paper');const b=pxBall(u),sp=PXSP[b.s],st=pxStats(b),nx=pxNext(sp),K=pxKnown(b),EQ=pxMoves(b).map(m=>m.n),hp=PD.run&&PD.run.team.includes(u)?(PD.run.dead.includes(u)?0:PD.run.hp[u]!=null?PD.run.hp[u]:pxHp(b)):pxHp(b),busy=pxBusy(b);
  const r=pxScreen(`<div class="pxdet pxcardx r${sp.rar}"><div class=pxdbig>${pxCv({u,anim:1,w:220,k:0.33})}</div><h2>${b.sh?'★ ':''}${esc(pxName(b))}</h2><p class=pxmut>#${String(sp.id+1).padStart(3,'0')} · ${PXRAR[sp.rar]}${b.sh?' · Lucente':''} · Lv ${b.lv}</p><div class=pxelr>${pxEls(sp)}</div>
  <div class=pxhrt>${pxHearts(b)}<small>${b.d?(3-b.d)+(3-b.d===1?' cuore rimasto':' cuori rimasti'):'Mai andata KO'}</small></div>
- <div class=pxxp><i style="width:${Math.round(b.xp/pxNeed(b.lv)*100)}%"></i><small>${b.xp}/${pxNeed(b.lv)} esperienza</small></div>
+ <div class="pxxp hp"><i style="width:${Math.round(Math.max(0,hp)/st.hp*100)}%"></i><small>${hp<=0?'A terra':'Vita '+Math.round(hp)+'/'+st.hp}${b.heal?' · in cura':''}</small></div><div class=pxxp><i style="width:${Math.round(b.xp/pxNeed(b.lv)*100)}%"></i><small>${b.xp}/${pxNeed(b.lv)} esperienza</small></div>
  <div class=pxstats>${[['Vita',st.hp],['Attacco',st.atk],['Difesa',st.def],['Velocità',st.spd]].map(([k,v])=>`<span><small>${k}</small><b>${v}</b></span>`).join('')}</div>
  ${b.mut.length?`<h3 class=pxh3>Mutazioni</h3><div class=pxmuts>${b.mut.map(id=>{const m=PXMUT.find(x=>x.id===id);return`<span><b>${esc(m.n)}</b><small>${esc(m.d)}</small></span>`}).join('')}</div>`:''}
- <h3 class=pxh3>Mosse</h3><div class=pxmvl>${sp.learn.map(l=>`<span class="${l.lv>b.lv?'lk':''}" style="--ec:${pxElCol(l.m.el)}"><b>${esc(l.m.n)}</b><small>${l.lv>b.lv?'Al livello '+l.lv:pxMvDesc(l.m)} · ${l.m.ap?l.m.ap+' PA':'+1 PA'}</small></span>`).join('')}<span class=ul style="--ec:${pxElCol(sp.ult.el)}"><b>Ultra: ${esc(sp.ult.n)}</b><small>${pxMvDesc(sp.ult)} · 5 PA</small></span></div>
+ <h3 class=pxh3>Mosse <small>${EQ.length}/4 attive · tocca per cambiare</small></h3><div class=pxmvl>${K.map(m=>`<button class="pxmq ${EQ.includes(m.n)?'on':''}" data-m="${esc(m.n)}" style="--ec:${pxElCol(m.el)}">${pxEI(m.el,16)}<b>${esc(m.n)}${m.sc?' <i class=pxscr>pergamena</i>':''}</b><small>${pxMvDesc(m)} · ${m.ap?m.ap+' PA':'+1 PA'}</small></button>`).join('')}${sp.learn.filter(l=>l.lv>b.lv).map(l=>`<span class=lk style="--ec:${pxElCol(l.m.el)}">${pxEI(l.m.el,16)}<b>${esc(l.m.n)}</b><small>Al livello ${l.lv}</small></span>`).join('')}<span class=ul style="--ec:${pxElCol(sp.ult.el)}"><b>Ultra: ${esc(sp.ult.n)}</b><small>${pxMvDesc(sp.ult)} · 5 PA</small></span></div>
  ${b.par?`<p class=pxpar>Figlia di ${esc(b.par[0])} e ${esc(b.par[1])}</p>`:''}<p class=pxmut>${nx?`Si evolve al livello ${sp.evo}.`:'Forma finale.'} ${pxBlurb(sp)}</p>
- <div class=pxrow2><button class=pxs id=pxCry>Ascolta il verso</button>${PD.run?'':`<button class=pxs id=pxTeam>${PD.team.includes(u)?'Togli dalla squadra':'Metti in squadra'}</button>`}</div></div>`);
- $('pxBack').onclick=()=>{pxSfx('tap');back()};$('pxCry').onclick=()=>pxCry(sp,b.sh);if($('pxTeam'))$('pxTeam').onclick=()=>{if(PD.bre&&PD.bre.t0&&(PD.bre.a===u||PD.bre.b===u))return pxToast('È in pensione.');if(PD.team.includes(u)){if(PD.team.length>1)PD.team=PD.team.filter(x=>x!==u)}else{if(PD.team.length>=3)PD.team.shift();PD.team.push(u)}pdSave();pxSfx('tap');pxDetail(u,back)};pxCry(sp,b.sh)}
+ <div class=pxrow2><button class=pxs id=pxCry>Ascolta il verso</button>${PD.run?'':`<button class=pxs id=pxTeam ${busy&&!PD.team.includes(u)?'disabled':''}>${PD.team.includes(u)?'Togli dalla squadra':busy?'Non disponibile: '+busy:'Metti in squadra'}</button><button class=pxs id=pxTeach>Insegna una mossa${PD.scr.length?' ('+PD.scr.length+')':''}</button>`}</div></div>`);
+ r.querySelectorAll('.pxmq').forEach(el=>el.onclick=()=>{let eq=pxMoves(b).map(m=>m.n);const n=el.dataset.m;if(eq.includes(n)){if(eq.length<=1)return pxToast('Serve almeno una mossa.');eq=eq.filter(x=>x!==n)}else{if(eq.length>=4)return pxToast('Massimo quattro mosse: togline una prima.');eq.push(n)}const M=eq.map(x=>K.find(m=>m.n===x));if(!M.some(m=>m.ap<=1))return pxToast('Tieni almeno una mossa da 0 o 1 PA.');b.eq=eq;pdSave();pxSfx('tap');pxDetail(u,back)});
+ if($('pxTeach'))$('pxTeach').onclick=()=>{pxSfx('tap');pxTeach(u,()=>pxDetail(u,back))};
+ $('pxBack').onclick=()=>{pxSfx('tap');back()};$('pxCry').onclick=()=>pxCry(sp,b.sh);if($('pxTeam'))$('pxTeam').onclick=()=>{if(!PD.team.includes(u)&&pxBusy(b))return pxToast('Non disponibile: '+pxBusy(b));if(PD.team.includes(u)){if(PD.team.length>1)PD.team=PD.team.filter(x=>x!==u)}else{if(PD.team.length>=3)PD.team.shift();PD.team.push(u)}pdSave();pxSfx('tap');pxDetail(u,back)};pxCry(sp,b.sh)}
 // ---------- palledex ----------
 function pxDex(){pxTheme('book');const n=PXSP.length;const r=pxScreen(`<h2 class=pxh2>Palledex</h2><button class=pxs id=pxTC style="float:right;margin-top:-40px">Tipi</button><p class=pxmut>${Object.keys(PD.got).length} prese, ${Object.keys(PD.seen).length} viste su ${n}. Lucenti: ${Object.keys(PD.shg).length}.</p><div class=pxdex>${PXSP.map(sp=>{const g=PD.got[sp.id],s=PD.seen[sp.id];return`<button class="pxdx ${g?'g':s?'s':''} r${sp.rar}" data-s=${sp.id}>${g||s?pxCv({s:sp.id,w:58,k:0.3,sil:!g}):'<span class=q>?</span>'}<small>${String(sp.id+1).padStart(3,'0')}</small>${PD.shg[sp.id]?'<i>★</i>':''}</button>`}).join('')}</div>`);
  $('pxTC').onclick=()=>{pxSfx('tap');pxTypeChart()};$('pxBack').onclick=()=>{pxSfx('tap');pxHub()};r.querySelectorAll('.pxdx').forEach(b=>b.onclick=()=>{const id=+b.dataset.s;if(!PD.seen[id])return pxToast('Ancora sconosciuta. Continua a esplorare.');pxSfx('tap');pxDexDet(id)})}
@@ -3592,8 +3620,8 @@ function pxDexDet(id){pxTheme('book');const sp=PXSP[id],g=PD.got[id],fam=PXSP.fi
  <p class=pxst2>${g?pxBlurb(sp):'Vista, ma non ancora presa.'}</p>${g?`<button class=pxs id=pxCry>Ascolta il verso</button>`:''}</div>`);
  $('pxBack').onclick=()=>{pxSfx('tap');pxDex()};if($('pxCry'))$('pxCry').onclick=()=>pxCry(sp,PD.shg[id]);if(g)pxCry(sp)}
 // ---------- spedizione ----------
-function pxStartRun(){const team=PD.team.filter(u=>pxBall(u));if(!team.length)return;PD.lastRun=Date.now();PD.runs++;const seed=(Math.random()*4294967296)>>>0;
- PD.run={z:PD.zone,step:0,n:7,team,hp:{},dead:[],seed,ch:null,log:{caught:[],eggs:0,coins:0,wins:0,lv:0}};pdSave();pxZoneIntro(PD.run.z,()=>pxRunScreen())}
+function pxStartRun(){pxTick2();const team=PD.team.filter(u=>pxBall(u)&&!pxBusy(pxBall(u)));if(!team.length)return pxToast('Nessuna palla in forze nella squadra: passa dalla sorgente o cambia squadra.');PD.lastRun=Date.now();PD.runs++;const seed=(Math.random()*4294967296)>>>0;
+ const hp0={};for(const u of team)hp0[u]=pxHp(pxBall(u));PD.run={z:PD.zone,step:0,n:7,team,hp:hp0,dead:[],seed,ch:null,log:{caught:[],eggs:0,coins:0,wins:0,lv:0}};pdSave();pxZoneIntro(PD.run.z,()=>pxRunScreen())}
 function pxRunR(k){return PXR((PD.run.seed^(k*0x9E3779B1))>>>0)}
 function pxChoices(){const run=PD.run;if(run.ch)return run.ch;const R=pxRunR(run.step+1);let ch;
  if(run.step>=run.n)ch=['boss'];else{const w={erba:30,lotta:26,uovo:10,fonte:11,merc:8,elite:9,tesoro:6};const pk=()=>{let x=R()*Object.values(w).reduce((a,b)=>a+b,0);for(const k in w){x-=w[k];if(x<0)return k}return'erba'};let a=pk(),b=pk();for(let i=0;i<9&&b===a;i++)b=pk();if(run.step===0){a='erba';if(b==='erba')b='lotta'}if(!['erba','lotta','elite'].includes(a)&&!['erba','lotta','elite'].includes(b))a='erba';ch=[a,b]}
@@ -3601,18 +3629,18 @@ function pxChoices(){const run=PD.run;if(run.ch)return run.ch;const R=pxRunR(run
 function pxAlive(){const run=PD.run;return run.team.filter(u=>pxBall(u)&&!run.dead.includes(u))}
 function pxRunScreen(){pxTheme('run');const run=PD.run;if(!run)return pxHub();const Z=PXZ[run.z],ch=pxChoices();
  const r=pxScreen(`<div class=pxrun style="--s1:${Z.sky[0]};--s2:${Z.sky[1]};--g1:${Z.gr[0]};--g2:${Z.gr[1]}"><h2>${esc(Z.n)}</h2><div class=pxpath>${Array.from({length:run.n+1},(_,i)=>`<i class="${i<run.step?'d':i===run.step?'c':''} ${i===run.n?'b':''}"></i>`).join('')}</div>
- <div class=pxrt>${run.team.map(u=>{const b=pxBall(u);if(!b)return'';const st=pxStats(b),hp=run.hp[u]!=null?run.hp[u]:st.hp,dead=run.dead.includes(u);return`<span class="${dead?'dead':''}">${pxCv({u,anim:!dead,w:62,k:0.3})}<b>${esc(pxName(b))}</b><small>Lv ${b.lv} ${pxHearts(b)}</small><em><i style="width:${dead?0:Math.round(hp/st.hp*100)}%"></i></em><small>${dead?'A terra':Math.max(0,Math.round(hp))+'/'+st.hp}</small></span>`}).join('')}</div>
+ <div class=pxrt>${run.team.map(u=>{const b=pxBall(u);if(!b)return'';const st=pxStats(b),hp=run.hp[u]!=null?run.hp[u]:st.hp,dead=run.dead.includes(u);return`<span class="${dead?'dead':''}" data-u=${u}>${pxCv({u,anim:!dead,w:62,k:0.3})}<b>${esc(pxName(b))}</b><small>Lv ${b.lv} ${pxHearts(b)}</small><em><i style="width:${dead?0:Math.round(hp/st.hp*100)}%"></i></em><small>${dead?'A terra':Math.max(0,Math.round(hp))+'/'+st.hp}</small></span>`}).join('')}</div>
  <p class=pxq>${run.step>=run.n?'Il custode ti aspetta.':'Dove vai?'}</p><div class=pxch>${ch.map((k,i)=>`<button class="pxnode n-${k}" data-i=${i}><span class=ic>${PXNODE[k].ic}</span><b>${PXNODE[k].n}</b><small>${PXNODE[k].d}</small></button>`).join('')}</div>
  <p class="pxmut pxloot">Bottino: ${run.log.caught.length} prese, ${run.log.eggs} uova, ${run.log.coins} monete</p><button class=lnk id=pxQuit>Torna a casa (fine spedizione)</button></div>`);
- $('pxBack').onclick=()=>{pxSfx('tap');pxHub()};r.querySelectorAll('.pxnode').forEach(b=>b.onclick=()=>{pxSfx('tap');pxNode(ch[+b.dataset.i])});
+ r.querySelectorAll('.pxrt>[data-u]').forEach(el=>el.onclick=()=>{pxSfx('tap');pxDetail(+el.dataset.u,pxRunScreen)});$('pxBack').onclick=()=>{pxSfx('tap');pxHub()};r.querySelectorAll('.pxnode').forEach(b=>b.onclick=()=>{pxSfx('tap');pxNode(ch[+b.dataset.i])});
  $('pxQuit').onclick=()=>{if($('pxQuit').dataset.ok)pxEndRun(false,true);else{$('pxQuit').dataset.ok=1;$('pxQuit').textContent='Tocca di nuovo: la spedizione finisce qui'}}}
 function pxLvAt(){const run=PD.run,Z=PXZ[run.z];return Math.round(Z.lv[0]+(Z.lv[1]-Z.lv[0])*run.step/run.n)}
 async function pxNode(k){const run=PD.run,R=pxRunR(run.step*31+7),lv=pxLvAt(),z=run.z;run.ch=null;
  const adv=()=>{run.step++;pdSave();if(run.step>run.n)pxEndRun(true);else pxRunScreen()};
  if(k==='uovo'){const e=pxEgg(R,z,0);await pxGetEgg(e);run.log.eggs++;return adv()}
  if(k==='fonte'){for(const u of pxAlive()){const st=pxStats(pxBall(u));run.hp[u]=Math.min(st.hp,(run.hp[u]!=null?run.hp[u]:st.hp)+Math.round(st.hp*0.6))}pxSfx('heal');await pxMsg('Sorgente','La squadra beve e recupera vita. Chi è a terra però resta a terra.');return adv()}
- if(k==='tesoro'){const c=15+Math.floor(R()*25),j=1+Math.floor(R()*2);PD.coins+=c;PD.jars+=j;run.log.coins+=c;pxSfx('coin');await pxMsg('Forziere',`${c} monete e ${j} barattoli.`);return adv()}
- if(k==='merc')return pxShop(adv);
+ if(k==='tesoro'){const c=6+Math.floor(R()*9),j=R()<0.6?1:0,sc=R()<0.35?pxScroll(R,z):null;PD.coins+=c;PD.jars+=j;if(sc)PD.scr.push(sc);run.log.coins+=c;pxSfx('coin');await pxMsg('Forziere',`${c} monete${j?' e un barattolo':''}.${sc?` E una pergamena: <b>${esc(sc.n)}</b> (${sc.el}).`:''}`);return adv()}
+ if(k==='merc'){const R2=pxRunR(run.step*7+3);run.offer=[pxScroll(R2,z),pxScroll(R2,z)];return pxShop(()=>{run.offer=null;adv()})}
  const kind=k==='elite'?'elite':k==='boss'?'boss':'wild';let en=[];
  if(k==='erba')en=[pxWild(R,z,lv+Math.floor(R()*2),{w:[48,28,15,7,2],shc:1/400})];
  else if(k==='lotta'){const n=2+(R()<0.3?1:0);for(let i=0;i<n;i++)en.push(pxWild(R,z,Math.max(2,lv-1-Math.floor(R()*2))))}
@@ -3623,32 +3651,32 @@ async function pxNode(k){const run=PD.run,R=pxRunR(run.step*31+7),lv=pxLvAt(),z=
  // catture
  for(const b of res.caught){const nb=pxAdd(b,'catch');run.log.caught.push(nb.u);const st=pxStats(nb);run.hp[nb.u]=Math.round(st.hp*0.5);if(pxAlive().length<3&&run.team.length<6)run.team.push(nb.u)}
  // esperienza e monete
- let xpT=0,coins=0;for(const e of res.koE.concat(res.caught)){xpT+=Math.round(pxNeed(e.lv)*0.42*(1+PXSP[e.s].rar*0.3)*(kind==='elite'?1.5:kind==='boss'?3:1));coins+=2+Math.round(e.lv/2)}
- if(res.win){run.log.wins++;for(const u of pxAlive()){const b=pxBall(u);if(b)b.w=(b.w||0)+1}coins+=kind==='boss'?40:kind==='elite'?15:0}PD.coins+=coins;run.log.coins+=coins;
- const ups=[],evos=[];for(const u of pxAlive()){const b=pxBall(u);b.xp+=xpT;let up=0;while(b.xp>=pxNeed(b.lv)&&b.lv<60){b.xp-=pxNeed(b.lv);b.lv++;up++;run.log.lv++}if(up){ups.push([b,up]);const sp=PXSP[b.s];const st=pxStats(b);run.hp[u]=Math.min(st.hp,(run.hp[u]||0)+up*3);if(sp.evo&&b.lv>=sp.evo&&pxNext(sp))evos.push(b)}}
+ let xpT=0,coins=0;for(const e of res.koE.concat(res.caught)){xpT+=Math.round(6*e.lv*(1+PXSP[e.s].rar*0.3)*(kind==='elite'?1.6:kind==='boss'?3:1));coins+=1+Math.floor(e.lv/5)}{const na=Math.max(1,pxAlive().length);xpT=Math.round(xpT*[1,1,0.75,0.6][Math.min(3,na)])}
+ if(res.win){run.log.wins++;for(const u of pxAlive()){const st=pxStats(pxBall(u));if(run.hp[u]!=null)run.hp[u]=Math.min(st.hp,run.hp[u]+Math.round(st.hp*0.12))}for(const u of pxAlive()){const b=pxBall(u);if(b)b.w=(b.w||0)+1}coins+=kind==='boss'?25:kind==='elite'?8:0}PD.coins+=coins;run.log.coins+=coins;
+ const ups=[],evos=[];for(const u of pxAlive()){const b=pxBall(u);b.xp+=xpT;let up=0;while(b.xp>=pxNeed(b.lv)&&b.lv<60){const before=pxKnown(b).length;b.xp-=pxNeed(b.lv);b.lv++;up++;run.log.lv++;const K=pxKnown(b);if(K.length>before&&b.eq){const nm=K[K.length-1].n;if(b.eq.length<4&&!b.eq.includes(nm))b.eq.push(nm)}}if(up){ups.push([b,up]);const sp=PXSP[b.s];const st=pxStats(b);run.hp[u]=Math.min(st.hp,(run.hp[u]||0)+up*3);if(sp.evo&&b.lv>=sp.evo&&pxNext(sp))evos.push(b)}}
  pdSave();
  // funerali
  for(const u of res.koA){const b=pxBall(u);if(b&&b.d>=3)await pxFuneral(b)}
  for(const b of evos)await pxEvolve(b);
  if(ups.length||coins||res.caught.length)await pxAfter(ups,coins,xpT,res);
- if(kind==='elite'&&res.win){const e=pxEgg(R,z,2);await pxGetEgg(e);run.log.eggs++}
- if(kind==='boss'&&res.win){if(PD.best<=z&&z<PXZ.length-1){PD.best=z+1;PD.zone=z+1}const e=pxEgg(R,z,2);await pxGetEgg(e);run.log.eggs++;pdSave()}
+ if(kind==='elite'&&res.win){const e=pxEgg(R,z,2);await pxGetEgg(e);run.log.eggs++;if(R()<0.4){const sc=pxScroll(R,z);PD.scr.push(sc);await pxMsg('Pergamena',`La palla alfa lascia cadere <b>${esc(sc.n)}</b> (${sc.el}). Insegnala dalla scheda di una palla.`)}}
+ if(kind==='boss'&&res.win){if(PD.best<=z&&z<PXZ.length-1){PD.best=z+1;PD.zone=z+1}const e=pxEgg(R,z,2);await pxGetEgg(e);run.log.eggs++;const sc=pxScroll(R,z+1);PD.scr.push(sc);await pxMsg('Pergamena del custode',`<b>${esc(sc.n)}</b> (${sc.el}). Insegnala dalla scheda di una palla.`);pdSave()}
  if(res.lose||!pxAlive().length)return pxEndRun(false);adv()}
 function pxMsg(h,p,btn){return new Promise(res=>{const r=pxRoot(),d=document.createElement('div');d.className='pxmodal';d.innerHTML=`<div><h3>${esc(h)}</h3><p>${p}</p><button class="pxcta go"><b>${esc(btn||'Avanti')}</b></button></div>`;r.appendChild(d);if(window.__PXAUTO){d.remove();return res()}d.querySelector('button').onclick=()=>{pxSfx('tap');d.remove();res()}})}
 function pxAfter(ups,coins,xp,res){const lines=ups.map(([b,n])=>`<li>${pxCv({u:b.u,w:40,k:0.3})}<span><b>${esc(pxName(b))}</b> sale al livello ${b.lv}${n>1?' (+'+n+')':''}</span></li>`).join('');if(ups.length)pxSfx('lvl');
  return pxMsg(res.win?'Vittoria':'Fine scontro',`<ul class=pxups>${lines}</ul><span class=pxmut>+${xp} esperienza a testa · +${coins} monete${res.caught.length?' · '+res.caught.length+' presa':''}</span>`).then(()=>{})}
 function pxShop(adv){pxTheme('shop');const r=pxScreen(`<h2 class=pxh2>Mercante</h2><p class=pxmut>«Barattoli freschi, caramelle e roba che non ti serve.»</p><div class=pxshop>
- <button class=pxbuy data-k=jar><b>Barattolo</b><small>Per catturare</small><i>12</i></button><button class=pxbuy data-k=jar3><b>Tre barattoli</b><small>Sconto</small><i>30</i></button><button class=pxbuy data-k=pot><b>Pozione</b><small>Tutta la squadra +50% vita</small><i>15</i></button><button class=pxbuy data-k=candy><b>Caramella rara</b><small>Un livello alla palla più debole</small><i>28</i></button></div><button class="pxcta go" id=pxLeave><b>Prosegui</b></button>`);
- const P={jar:12,jar3:30,pot:15,candy:28};$('pxBack').onclick=()=>{pxSfx('tap');pxHub()};$('pxLeave').onclick=()=>{pxSfx('tap');adv()};
+ <button class=pxbuy data-k=jar><b>Barattolo</b><small>Per catturare</small><i>12</i></button><button class=pxbuy data-k=jar3><b>Tre barattoli</b><small>Sconto</small><i>32</i></button><button class=pxbuy data-k=pot><b>Pozione</b><small>Tutta la squadra +50% vita</small><i>25</i></button><button class=pxbuy data-k=candy><b>Caramella rara</b><small>Un livello alla palla più debole</small><i>70</i></button>${(PD.run.offer||[]).map((m,i)=>`<button class=pxbuy data-k=sc${i}><b>${pxEI(m.el,16)} Pergamena: ${esc(m.n)}</b><small>${pxMvDesc(m)}</small><i>${pxScrPrice(m)}</i></button>`).join('')}</div><button class="pxcta go" id=pxLeave><b>Prosegui</b></button>`);
+ const P={jar:12,jar3:32,pot:25,candy:70};(PD.run.offer||[]).forEach((m,i)=>P['sc'+i]=pxScrPrice(m));$('pxBack').onclick=()=>{pxSfx('tap');pxHub()};$('pxLeave').onclick=()=>{pxSfx('tap');adv()};
  r.querySelectorAll('.pxbuy').forEach(b=>{b.disabled=PD.coins<P[b.dataset.k];b.onclick=()=>{const k=b.dataset.k;if(PD.coins<P[k])return;PD.coins-=P[k];pxSfx('coin');const run=PD.run;if(k==='jar')PD.jars++;if(k==='jar3')PD.jars+=3;if(k==='pot')for(const u of pxAlive()){const st=pxStats(pxBall(u));run.hp[u]=Math.min(st.hp,(run.hp[u]!=null?run.hp[u]:st.hp)+Math.round(st.hp*0.5))}
-  if(k==='candy'){const b2=pxAlive().map(pxBall).sort((a,b)=>a.lv-b.lv)[0];if(b2){b2.lv++;b2.xp=0;pxToast(pxName(b2)+' sale al livello '+b2.lv)}}pdSave();pxShop(adv)}})}
-function pxHShop(){pxTheme('shop');const P={jar:12,jar5:50,egg:90};const r=pxScreen(`<h2 class=pxh2>Bottega</h2><p class=pxmut>Spendi le monete delle spedizioni.</p><div class=pxshop><button class=pxbuy data-k=jar><b>Barattolo</b><small>Per catturare</small><i>12</i></button><button class=pxbuy data-k=jar5><b>Cinque barattoli</b><small>Ne paghi poco più di quattro</small><i>50</i></button><button class=pxbuy data-k=egg><b>Uovo misterioso</b><small>Almeno non comune. Serve un posto in incubatrice</small><i>90</i></button></div>`);
- $('pxBack').onclick=()=>{pxSfx('tap');pxHub()};r.querySelectorAll('.pxbuy').forEach(b=>{const k=b.dataset.k;b.disabled=PD.coins<P[k]||(k==='egg'&&PD.eggs.length>=4);b.onclick=async()=>{if(b.disabled)return;PD.coins-=P[k];pxSfx('coin');if(k==='jar')PD.jars++;if(k==='jar5')PD.jars+=5;pdSave();if(k==='egg'){await pxGetEgg(pxEgg(PXR(Date.now()&0xfffffff),PD.best,1))}pxHShop()}})}
-function pxEndRun(win,quit){const run=PD.run;if(!run)return pxHub();PD.run=null;pdSave();
+  if(k==='candy'){const b2=pxAlive().map(pxBall).sort((a,b)=>a.lv-b.lv)[0];if(b2){b2.lv++;b2.xp=0;pxToast(pxName(b2)+' sale al livello '+b2.lv)}}if(k.startsWith('sc')){const i=+k.slice(2);PD.scr.push(run.offer[i]);run.offer.splice(i,1);pxToast('Pergamena nello zaino: insegnala dalla scheda di una palla.')}pdSave();pxShop(adv)}})}
+function pxHShop(){pxTheme('shop');const day=new Date().toDateString(),sc=pxScroll(PXR(hashStr(day)>>>0),PD.best),P={jar:12,jar5:52,egg:120,sc:pxScrPrice(sc)+10};const got=PD.scd===day;const r=pxScreen(`<h2 class=pxh2>Bottega</h2><p class=pxmut>Spendi le monete delle spedizioni.</p><div class=pxshop><button class=pxbuy data-k=jar><b>Barattolo</b><small>Per catturare</small><i>12</i></button><button class=pxbuy data-k=jar5><b>Cinque barattoli</b><small>Ne paghi poco più di quattro</small><i>52</i></button><button class=pxbuy data-k=sc ${got?'disabled':''}><b>${pxEI(sc.el,16)} Pergamena del giorno: ${esc(sc.n)}</b><small>${got?'Già comprata, domani ne arriva un\'altra':pxMvDesc(sc)}</small><i>${P.sc}</i></button><button class=pxbuy data-k=egg><b>Uovo misterioso</b><small>Almeno non comune. Serve un posto in incubatrice</small><i>120</i></button></div>`);
+ $('pxBack').onclick=()=>{pxSfx('tap');pxHub()};r.querySelectorAll('.pxbuy').forEach(b=>{const k=b.dataset.k;b.disabled=PD.coins<P[k]||(k==='egg'&&PD.eggs.length>=4)||(k==='sc'&&got);b.onclick=async()=>{if(b.disabled)return;PD.coins-=P[k];pxSfx('coin');if(k==='jar')PD.jars++;if(k==='jar5')PD.jars+=5;if(k==='sc'){PD.scr.push(sc);PD.scd=day;pxToast('Pergamena nello zaino.')}pdSave();if(k==='egg'){await pxGetEgg(pxEgg(PXR(Date.now()&0xfffffff),PD.best,1))}pxHShop()}})}
+function pxEndRun(win,quit){const run=PD.run;if(!run)return pxHub();for(const u of run.team){const b=pxBall(u);if(!b)continue;b.hp=run.dead.includes(u)?0:run.hp[u]!=null?Math.max(1,Math.round(run.hp[u])):b.hp;if(b.hp!=null&&b.hp>=pxStats(b).hp)b.hp=null}PD.run=null;pdSave();
  const caught=run.log.caught.map(pxBall).filter(Boolean);
  const r=pxScreen(`<div class=pxend><h2>${win?'Custode battuto!':quit?'Si torna a casa':'Spedizione finita'}</h2><p class=pxmut>${esc(PXZ[run.z].n)} · ${run.log.wins} lotte vinte · ${run.log.lv} livelli guadagnati · ${run.log.coins} monete · ${run.log.eggs} uova</p>
  ${caught.length?`<h3 class=pxh3>Nuove nel nido</h3><div class=pxnest>${caught.map(b=>`<div class="pxcard r${PXSP[b.s].rar}">${pxCv({u:b.u,anim:1,w:80,k:0.3})}<b>${b.sh?'★ ':''}${esc(pxName(b))}</b><small>${PXRAR[PXSP[b.s].rar]}</small></div>`).join('')}</div>`:'<p class=pxmut>Nessuna cattura questa volta.</p>'}
- ${win&&PD.best>run.z?`<p class=pxnew>Nuova zona aperta: <b>${esc(PXZ[PD.best].n)}</b></p>`:''}<p class=pxmut>La squadra torna in forze. Prossima spedizione tra ${pxFmt(Math.max(0,PD.lastRun+PXH-Date.now()))}.</p><button class="pxcta go" id=pxHome><b>Al nido</b></button></div>`);
+ ${win&&PD.best>run.z?`<p class=pxnew>Nuova zona aperta: <b>${esc(PXZ[PD.best].n)}</b></p>`:''}<p class=pxmut>${run.team.some(u=>pxBall(u)&&pxBall(u).hp!=null)?'La squadra torna ammaccata: le ferite si curano alla sorgente del campo, a pagamento.':'La squadra torna in forma.'} Prossima spedizione tra ${pxFmt(Math.max(0,PD.lastRun+PXH-Date.now()))}.</p><button class="pxcta go" id=pxHome><b>Al nido</b></button></div>`);
  $('pxBack').onclick=$('pxHome').onclick=()=>{pxSfx('tap');pxHub()};if(win)pxSfx('rare')}
 
 // ===== PALLEDEX: accampamento =====
@@ -3708,30 +3736,41 @@ function pxCamp(c,W,H,t){const T=PXSKY[pxSkyT()],hz=H*0.42,hs=[],night=T.amb>0.4
   c.fillStyle='#6b4423';c.save();c.translate(x,y);c.rotate(0.4);c.fillRect(-s*0.6,-s*0.08,s*1.2,s*0.16);c.rotate(-0.8);c.fillRect(-s*0.6,-s*0.08,s*1.2,s*0.16);c.restore();
   for(let i=0;i<3;i++){const f=Math.sin(t*9+i*2)*s*0.08;c.fillStyle=['#ff4b3e','#ff9f1c','#ffe066'][i];c.beginPath();c.moveTo(x-s*(0.42-i*0.12),y);c.quadraticCurveTo(x-s*0.3+f,y-s*(0.7-i*0.05),x+f*2,y-s*(1.25-i*0.25));c.quadraticCurveTo(x+s*0.3+f,y-s*(0.7-i*0.05),x+s*(0.42-i*0.12),y);c.fill()}
   for(let i=0;i<4;i++){const q=(t*0.6+i*0.25)%1;c.fillStyle=`rgba(255,200,80,${1-q})`;c.fillRect(x+Math.sin(t*2+i*3)*s*0.4,y-s*(1+q*2.2),2,2)}
-  const pos=[[-1.45,0.2],[1.45,0.2],[0,1.05]];PD.team.slice(0,3).forEach((u,i)=>{const b=pxBall(u);if(!b)return;const [dx,dy]=pos[i],bx=x+dx*s,by=y+dy*s*0.9-Math.abs(Math.sin(t*2.2+i*1.3))*s*0.12;pxDraw(c,bx,by,s*0.46,PXSP[b.s],pxInd(b),t+i*2,{flip:dx>0});hs.push({k:'team',u,x:bx,y:by,r:s*0.6})})}
+  const pos=[[-1.45,0.2],[1.45,0.2],[0,1.05]];PD.team.slice(0,3).forEach((u,i)=>{const b=pxBall(u);if(!b||pxBusy(b))return;const [dx,dy]=pos[i],bx=x+dx*s,by=y+dy*s*0.9-Math.abs(Math.sin(t*2.2+i*1.3))*s*0.12;pxDraw(c,bx,by,s*0.46,PXSP[b.s],pxInd(b),t+i*2,{flip:dx>0});hs.push({k:'team',u,x:bx,y:by,r:s*0.6})})}
  // libro del palledex su un ceppo
  {const x=W*0.11,y=H*0.9,s=H*0.075;c.fillStyle='#8a5a2b';c.beginPath();c.ellipse(x,y,s*0.75,s*0.25,0,0,7);c.fill();c.fillRect(x-s*0.75,y-s*0.3,s*1.5,s*0.3);c.fillStyle='#c9a26a';c.beginPath();c.ellipse(x,y-s*0.3,s*0.75,s*0.25,0,0,7);c.fill();c.strokeStyle='#8a5a2b';c.lineWidth=1;c.beginPath();c.ellipse(x,y-s*0.3,s*0.4,s*0.12,0,0,7);c.stroke();
   c.save();c.translate(x,y-s*0.45);c.rotate(-0.1);c.fillStyle='#b5233b';pxRR(c,-s*0.55,-s*0.35,s*1.1,s*0.42,3);c.fill();c.fillStyle='#f6ecd2';c.fillRect(-s*0.5,-s*0.05,s*1.0,s*0.1);c.fillStyle='#ffd23f';c.beginPath();c.arc(0,-s*0.15,s*0.09,0,7);c.fill();c.restore();
   hs.push({k:'dex',x,y:y-s*0.5,r:s*0.9,lbl:'Palledex',ly:y+s*0.4})}
+ // mercato nero: carrozzone al limitare del bosco
+ {const x=W*0.955,y=hz+H*0.2,s=H*0.11;c.fillStyle='#1a1226';pxRR(c,x-s*0.9,y-s*0.75,s*1.5,s*0.75,s*0.2);c.fill();c.fillStyle='#2a1c36';c.beginPath();c.moveTo(x-s*1.0,y-s*0.72);c.quadraticCurveTo(x-s*0.15,y-s*1.25,x+s*0.7,y-s*0.72);c.fill();
+  c.fillStyle='#0d0a14';c.beginPath();c.arc(x-s*0.55,y,s*0.17,0,7);c.arc(x+s*0.3,y,s*0.17,0,7);c.fill();const lg=c.createRadialGradient(x-s*0.95,y-s*0.6,0,x-s*0.95,y-s*0.6,s*0.8);lg.addColorStop(0,'rgba(180,90,255,.55)');lg.addColorStop(1,'rgba(180,90,255,0)');c.fillStyle=lg;c.fillRect(x-s*1.8,y-s*1.4,s*1.6,s*1.6);c.fillStyle='#c77dff';c.beginPath();c.arc(x-s*0.95,y-s*0.6,s*0.08,0,7);c.fill();
+  if(Math.sin(t*0.9)>-0.7){c.fillStyle='#ffd23f';c.beginPath();c.ellipse(x-s*0.25,y-s*0.42,s*0.06,s*0.035,0,0,7);c.ellipse(x-s*0.05,y-s*0.42,s*0.06,s*0.035,0,0,7);c.fill()}
+  hs.push({k:'black',x:x-s*0.3,y:y-s*0.4,r:s*0.95,lbl:'Mercato nero',ly:y+12,lx:x-s*0.55})}
+ // sorgente curativa
+ {const x=W*0.87,y=H*0.92,s=H*0.075;c.fillStyle='#7a7590';for(let i=0;i<7;i++){const a=i/7*6.283;c.beginPath();c.ellipse(x+Math.cos(a)*s*1.05,y+Math.sin(a)*s*0.42,s*0.2,s*0.13,0,0,7);c.fill()}
+  const wg=c.createRadialGradient(x,y,0,x,y,s);wg.addColorStop(0,'#bff4ff');wg.addColorStop(1,'#3fa9d6');c.fillStyle=wg;c.beginPath();c.ellipse(x,y,s*0.95,s*0.36,0,0,7);c.fill();
+  for(let i=0;i<3;i++){const q=(t*0.5+i/3)%1;c.strokeStyle=`rgba(255,255,255,${0.6*(1-q)})`;c.lineWidth=1;c.beginPath();c.ellipse(x,y,s*0.2+q*s*0.6,s*0.08+q*s*0.22,0,0,7);c.stroke()}
+  for(let i=0;i<4;i++){const q=(t*0.4+i/4)%1;c.fillStyle=`rgba(160,255,200,${1-q})`;c.fillRect(x-s*0.5+i*s*0.33,y-s*0.2-q*s*1.2,2,2)}
+  const inj=PD.balls.some(b=>!b.heal&&pxHp(b)<pxStats(b).hp);hs.push({k:'cure',x,y:y-s*0.1,r:s*1.1,lbl:'Sorgente',ly:y-s*0.75,hot:inj})}
  // etichette
- for(const h of hs)if(h.lbl)pxPlank(c,h.x,h.ly,h.lbl,{hot:h.hot,fs:10});
+ for(const h of hs)if(h.lbl)pxPlank(c,Math.min(W-34,Math.max(34,h.lx||h.x)),h.ly,h.lbl,{hot:h.hot,fs:10});
  if(T.amb){c.fillStyle=`rgba(10,8,40,${T.amb*0.35})`;c.fillRect(0,0,W,H)}
  return hs}
 function pxBreLeft(){return PD.bre&&PD.bre.t0?Math.max(0,PD.bre.t0+PD.bre.dur-Date.now()):1}
 // ---------- hub ----------
-function pxHub(){pdLoad();clearInterval(pxTick);if(!PD.balls.length){const R=PXR(Date.now()&0xffffff);const b=pxAdd(pxWild(R,0,5,{noLeg:1,w:[1,0,0,0,0]}),'randagia');PD.team=[b.u];pdSave();setTimeout(()=>pxToast(`Una palla randagia si è avvicinata al fuoco: ${pxName(b)}.`),400)}
+function pxHub(){pdLoad();pxTick2();clearInterval(pxTick);if(!PD.balls.length){const R=PXR(Date.now()&0xffffff);const b=pxAdd(pxWild(R,0,5,{noLeg:1,w:[1,0,0,0,0]}),'randagia');PD.team=[b.u];pdSave();setTimeout(()=>pxToast(`Una palla randagia si è avvicinata al fuoco: ${pxName(b)}.`),400)}
  const busy=u=>PD.bre&&(PD.bre.a===u||PD.bre.b===u);PD.team=PD.team.filter(u=>pxBall(u)&&!busy(u)).slice(0,3);if(!PD.team.length)PD.team=PD.balls.filter(b=>!busy(b.u)).slice(0,3).map(b=>b.u);pdSave();
  const left=PD.lastRun+PXH-Date.now(),ready=left<=0||pdDev(),run=PD.run,Z=PXZ[PD.zone],ndex=Object.keys(PD.got).length;
  const r=pxScreen(`<div class=pxcampw><canvas class="anim pxcamp" data-camp=1></canvas><p class=pxcamph>Tocca gli oggetti del campo</p></div>
- ${run?`<button class="pxplank go" id=pxGo><b>Riprendi la spedizione</b><small>${esc(PXZ[run.z].n)}, tappa ${run.step+1} di ${run.n+1}</small></button>`:`<button class="pxplank ${ready?'go':'wait'}" id=pxGo ${ready?'':'disabled'}><b>${ready?'Parti per la spedizione':'La squadra riposa'}</b><small id=pxCd>${ready?esc(Z.n)+' · '+esc(Z.d):'Prossima spedizione tra '+pxFmt(left)}</small></button>
+ ${run?`<button class="pxplank go" id=pxGo><b>Riprendi la spedizione</b><small>${esc(PXZ[run.z].n)}, tappa ${run.step+1} di ${run.n+1}</small></button>`:`<button class="pxplank ${ready?'go':'wait'}" id=pxGo ${ready?'':'disabled'}><b>${ready?(PD.team.some(u=>pxBall(u)&&!pxBusy(pxBall(u)))?'Parti per la spedizione':'Squadra a terra: cura o cambia'):'La squadra riposa'}</b><small id=pxCd>${ready?esc(Z.n)+' · '+esc(Z.d):'Prossima spedizione tra '+pxFmt(left)}</small></button>
  <div class=pxmap><b class=pxmapt>Mappa</b><div class=pxzones>${PXZ.map((z,i)=>`<button class="pxz ${i===PD.zone?'on':''}" data-z=${i} ${i>PD.best?'disabled':''} style="--s1:${z.sky[0]};--s2:${z.sky[1]}"><i></i><b>${i>PD.best?'???':esc(z.n)}</b><small>${i>PD.best?'Batti il custode prima':'Lv '+z.lv[0]+'–'+z.lv[1]}</small></button>`).join('')}</div></div>`}
- <div class=pxnotes><button class=pxnote id=pxN1><b>${ndex}<small>/${PXSP.length}</small></b><span>specie nel Palledex</span></button><button class=pxnote id=pxN2><b>${PD.eggs.length}<small>/4</small></b><span>${PD.eggs.some(e=>!pxEggLeft(e))?'uovo pronto!':'uova al caldo'}</span></button><button class=pxnote id=pxN3><b>${PD.bre?(pxBreLeft()?pxFmt(pxBreLeft()):'♥'):'—'}</b><span>${PD.bre?(pxBreLeft()?'in pensione':'uovo dalla pensione!'):'pensione libera'}</span></button></div>
+ <div class=pxnotes><button class=pxnote id=pxN1><b>${ndex}<small>/${PXSP.length}</small></b><span>specie nel Palledex</span></button><button class=pxnote id=pxN4><b>${PD.balls.length}<small>/${pxCap()}</small></b><span>posti nel nido</span></button><button class=pxnote id=pxN2><b>${PD.eggs.length}<small>/4</small></b><span>${PD.eggs.some(e=>!pxEggLeft(e))?'uovo pronto!':'uova al caldo'}</span></button><button class=pxnote id=pxN3><b>${PD.bre?(pxBreLeft()?pxFmt(pxBreLeft()):'♥'):'—'}</b><span>${PD.bre?(pxBreLeft()?'in pensione':'uovo dalla pensione!'):'pensione libera'}</span></button></div>
  <details class=pxhow><summary>Come funziona</summary><p>Una spedizione all'ora: scegli la strada tappa dopo tappa, cattura palle con i barattoli e batti il custode per aprire la zona successiva.</p><p>In lotta tocca quando l'anello si chiude: attacchi più forti, e in difesa pari (danno ridotto di due terzi) o schivi (circa un terzo in meno). Se pari tutti i colpi contrattacchi, ma senza mai finire una palla selvatica.</p><p>Ogni palla ha tre cuori: se va KO perde un cuore per sempre. Al terzo KO viene sepolta e non torna più.</p><p><button class=pxs id=pxTC>Tabella dei tipi</button></p><p>In pensione due palle fanno un uovo: il piccolo prende pezzi di aspetto da entrambi, così nascono palle che nessun altro ha.</p></details>`,'camp');
  $('pxBack').onclick=pxExit;r.querySelectorAll('.pxz').forEach(b=>b.onclick=()=>{PD.zone=+b.dataset.z;pdSave();pxSfx('tap');pxHub()});
  const go=()=>{if(PD.run)return pxRunScreen();if(PD.lastRun+PXH-Date.now()>0&&!pdDev())return pxToast('La squadra riposa ancora: '+pxFmt(PD.lastRun+PXH-Date.now()));pxStartRun()};
- $('pxGo').onclick=()=>{pxSfx('tap');go()};$('pxN1').onclick=()=>{pxSfx('tap');pxDex()};$('pxN2').onclick=()=>{pxSfx('tap');pxIncub()};$('pxN3').onclick=()=>{pxSfx('tap');pxLove()};$('pxTC').onclick=()=>{pxSfx('tap');pxTypeChart()};
+ $('pxGo').onclick=()=>{pxSfx('tap');go()};$('pxN1').onclick=()=>{pxSfx('tap');pxDex()};$('pxN4').onclick=()=>{pxSfx('tap');pxNest()};$('pxN2').onclick=()=>{pxSfx('tap');pxIncub()};$('pxN3').onclick=()=>{pxSfx('tap');pxLove()};$('pxTC').onclick=()=>{pxSfx('tap');pxTypeChart()};
  const cv=r.querySelector('.pxcamp');cv.onclick=ev=>{const rc=cv.getBoundingClientRect(),x=ev.clientX-rc.left,y=ev.clientY-rc.top;let best=null,bd=1e9;for(const h of cv._hs||[]){const d=Math.hypot(h.x-x,h.y-y);if(d<h.r&&d<bd){bd=d;best=h}}if(!best)return;pxSfx('tap');
-  ({go,nest:()=>pxNest(true),eggs:pxIncub,dex:pxDex,grave:pxGraveScreen,shop:pxHShop,love:pxLove,team:()=>pxDetail(best.u,pxHub)})[best.k]()};
+  ({go,nest:()=>pxNest(),eggs:pxIncub,dex:pxDex,grave:pxGraveScreen,shop:pxHShop,love:pxLove,cure:pxCure,black:pxBlack,team:()=>pxDetail(best.u,pxHub)})[best.k]()};
  pxTick=setInterval(()=>{const cd=$('pxCd');if(!cd&&!document.querySelector('.pxcamp')){clearInterval(pxTick);return}const l=PD.lastRun+PXH-Date.now();if(cd&&!PD.run&&l>0&&!pdDev())cd.textContent='Prossima spedizione tra '+pxFmt(l);else if(cd&&l<=0&&$('pxGo').disabled)pxHub()},1000)}
 // ---------- incubatrice ----------
 function pxIncub(){const r=pxScreen(`<div class=pxpaper><h2 class=pxh2>Incubatrice</h2><p class=pxmut>Le uova si schiudono da sole col tempo, anche a gioco chiuso. Quando sono pronte, toccale.</p>
@@ -3758,9 +3797,90 @@ function pxLove(){const B=PD.bre||{},a=B.a&&pxBall(B.a),b=B.b&&pxBall(B.b),run=P
  if($('pxBx'))$('pxBx').onclick=()=>{if($('pxBx').dataset.ok){PD.bre=null;pdSave();pxLove()}else{$('pxBx').dataset.ok=1;$('pxBx').textContent='Tocca di nuovo per confermare'}};
  if($('pxBget'))$('pxBget').onclick=async()=>{if(PD.eggs.length>=4)return pxToast('Incubatrice piena.');const e=pxBreed();PD.bre=null;pdSave();if(e)await pxGetEgg(e);pxLove()};
  clearInterval(pxTick);pxTick=setInterval(()=>{const el=$('pxBl');if(!el){clearInterval(pxTick);return}const l=pxBreLeft();if(l)el.textContent=pxFmt(l);else pxLove()},1000)}
-function pxPickBall(cb,excl){const run=PD.run,L=PD.balls.filter(b=>!excl.includes(b.u)&&!(run&&run.team.includes(b.u)));
+function pxPickBall(cb,excl){const run=PD.run,L=PD.balls.filter(b=>!excl.includes(b.u)&&!b.heal&&!(run&&run.team.includes(b.u)));
  const r=pxScreen(`<h2 class=pxh2>Chi va in pensione?</h2><div class=pxnest>${L.map(b=>`<button class="pxcard r${PXSP[b.s].rar}" data-u=${b.u}>${pxCv({u:b.u,w:80,k:0.3})}<b>${b.sh?'★ ':''}${esc(pxName(b))}</b><small>Lv ${b.lv} ${pxHearts(b)}</small></button>`).join('')||'<p class=pxmut>Nessuna palla disponibile.</p>'}</div>`,'nest');
  $('pxBack').onclick=()=>{pxSfx('tap');pxLove()};r.querySelectorAll('.pxcard').forEach(c=>c.onclick=()=>{pxSfx('tap');cb(+c.dataset.u)})}
+
+// ===== PALLEDEX: versi =====
+// ogni palla "dice" le sillabe del suo nome con una voce che dipende da tipo, stadio e rarità
+const PXFORM={a:[800,1250],e:[450,1900],i:[320,2400],o:[480,850],u:[340,720]};
+function pxCry(sp,shiny,o){o=o||{};try{if(muted)return;const a=ac();if(!a)return;const R=PXR(0x5EED+sp.id*977),el=sp.el,t0=a.currentTime+0.02;
+ const out=a.createGain();out.gain.value=(o.vol||1)*0.16;let dst=out;out.connect(a.destination);
+ const echo=['ombra','cosmo','gelo','luce'].includes(el)||sp.rar>=3;if(echo){const d=a.createDelay(1),fb=a.createGain(),wet=a.createGain();d.delayTime.value=0.11+R()*0.12;fb.gain.value=0.38;wet.gain.value=0.5;out.connect(d);d.connect(fb).connect(d);d.connect(wet).connect(a.destination)}
+ const syl=(sp.n.toLowerCase().match(/[^aeiou]*[aeiou]+/g)||['a']).slice(0,4);
+ const big=sp.stage+(sp.leg?1.5:0);let f0=(560-big*150)*(0.8+R()*0.45)*(o.pitch||1);if(['roccia','metallo','ombra','fuoco'].includes(el))f0*=0.82;if(['luce','volt','vento','gelo'].includes(el))f0*=1.15;
+ const wave={fuoco:'sawtooth',roccia:'sawtooth',veleno:'sawtooth',metallo:'square',volt:'square',acqua:'sine',ombra:'sine',cosmo:'triangle',gelo:'triangle',luce:'triangle',spora:'triangle',vento:'sine'}[el]||'sawtooth';
+ const shape=Math.floor(R()*4);let t=t0;const fx=o.scared?0.7:1;
+ syl.forEach((sy,i)=>{const last=i===syl.length-1,v=(sy.match(/[aeiou]/)||['a'])[0],on=sy.replace(/[aeiou]+$/,''),dur=(last?0.26+R()*0.16:0.09+R()*0.07)*(o.scared?1.4:1);
+  const c1=shape===0?[1,1.25]:shape===1?[1.3,0.85]:shape===2?[1,0.8+i*0.15]:[0.9+((i%2)*0.35),1.1];let fs=f0*c1[0]*(1+i*0.04)*fx,fe=f0*c1[1]*(last?(R()<0.5?1.35:0.6):1)*fx;
+  // consonante d'attacco
+  if(/[kptcgbd]/.test(on))pxNz(a,dst,t,0.025,3200,0.5);if(/[szx]/.test(on))pxNz(a,dst,t,0.05,6000,0.35);
+  // sorgente + formanti della vocale
+  const os=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),b1=a.createBiquadFilter(),b2=a.createBiquadFilter(),mix=a.createGain();os.type=wave;o2.type=wave==='sine'?'triangle':wave;
+  os.frequency.setValueAtTime(fs,t);os.frequency.exponentialRampToValueAtTime(Math.max(40,fe),t+dur);o2.frequency.setValueAtTime(fs*1.005*(sp.rar>=2?1.5:1),t);o2.frequency.exponentialRampToValueAtTime(Math.max(40,fe*1.005*(sp.rar>=2?1.5:1)),t+dur);
+  const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=/r/.test(on)?28:(el==='veleno'?9:el==='acqua'?14:6);lg.gain.value=fs*(/r/.test(on)?0.08:el==='acqua'?0.12:0.025);lfo.connect(lg);lg.connect(os.frequency);lg.connect(o2.frequency);
+  const F=PXFORM[v],sc=1+big*-0.08+(sp.stage?0:0.18);b1.type=b2.type='bandpass';b1.frequency.value=F[0]*sc;b2.frequency.value=F[1]*sc;b1.Q.value=5;b2.Q.value=7;
+  os.connect(b1);os.connect(b2);o2.connect(b1);o2.connect(b2);const dry=a.createGain();dry.gain.value=wave==='sine'||wave==='triangle'?0.55:0.12;os.connect(dry);
+  b1.connect(mix);b2.connect(mix);dry.connect(mix);mix.gain.value=1.6;mix.connect(g);g.connect(dst);
+  const at=/[mnl]/.test(on)?0.04:0.012;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(1,t+at);g.gain.setValueAtTime(1,t+dur*0.7);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  if(/r/.test(on)&&!o.scared){const tr=a.createOscillator(),tg=a.createGain();tr.frequency.value=24;tg.gain.value=0.5;tr.connect(tg).connect(g.gain);tr.start(t);tr.stop(t+dur)}
+  for(const n of [os,o2,lfo]){n.start(t);n.stop(t+dur+0.03)}
+  if(['fuoco','roccia'].includes(el)&&last)pxNz(a,dst,t,dur*0.8,900,0.35);if(el==='vento')pxNz(a,dst,t,dur,2500,0.25);
+  t+=dur+(last?0:0.03+R()*0.03)});
+ if(['gelo','luce','cosmo'].includes(el)||sp.leg)for(let k=0;k<3;k++)tone(f0*(3+k*1.5)*fx,0.35,'sine',0.02,f0*(3+k*1.5),t-t0-0.15+k*0.05);
+ if(shiny)for(let k=0;k<4;k++)tone(1568*Math.pow(1.26,k),0.18,'sine',0.025,1568*Math.pow(1.26,k)*1.01,t-t0+k*0.06)}catch(e){}}
+function pxNz(a,dst,t,dur,f,v){const n=Math.floor(a.sampleRate*dur),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource(),bf=a.createBiquadFilter(),g=a.createGain();s.buffer=buf;bf.type='bandpass';bf.frequency.value=f;bf.Q.value=1.2;g.gain.value=v;s.connect(bf).connect(g).connect(dst);s.start(t)}
+// ===== PALLEDEX: economia =====
+const PXCAP0=6,PXCAPMAX=30;
+function pxCap(){return PD.cap||PXCAP0}
+function pxCapNext(){const k=Math.round((pxCap()-PXCAP0)/2);return{cost:[40,65,95,130,170,215,265,320,380,450,525,600][k]||600,min:[20,35,50,70,90,120,150,180,210,240,270,300][k]||300}}
+function pxBuildLeft(){return PD.bld?Math.max(0,PD.bld.t0+PD.bld.dur-Date.now()):0}
+function pxTick2(){let ch=false;if(PD.bld&&!pxBuildLeft()){PD.cap=pxCap()+PD.bld.add;PD.bld=null;ch=true;setTimeout(()=>pxToast(`Il nido è più grande: ${pxCap()} posti.`),300)}
+ for(const b of PD.balls)if(b.heal&&Date.now()>=b.heal.t0+b.heal.dur){b.hp=null;b.heal=null;ch=true}if(ch)pdSave()}
+function pxFull(){return PD.balls.length>=pxCap()}
+// vita persistente fra una spedizione e l'altra
+function pxHp(b){const st=pxStats(b);return b.hp==null?st.hp:Math.min(st.hp,b.hp)}
+function pxBusy(b){return b.heal?'in cura':PD.bre&&PD.bre.t0&&(PD.bre.a===b.u||PD.bre.b===b.u)?'in pensione':pxHp(b)<=0?'a terra':''}
+function pxCureCost(b){const st=pxStats(b),miss=1-pxHp(b)/st.hp;if(miss<=0)return null;const ko=pxHp(b)<=0;return{c:Math.ceil(miss*(5+b.lv*1.4)+(ko?6+b.lv:0)),min:Math.ceil(miss*(12+b.lv*2)+(ko?25:0))}}
+function pxCure(){pxTheme('spring');pxTick2();const L=PD.balls.filter(b=>b.heal||pxCureCost(b)).sort((a,b)=>pxHp(a)/pxStats(a).hp-pxHp(b)/pxStats(b).hp);const usable=PD.balls.some(b=>!pxBusy(b)),cheapest=Math.min(...L.filter(b=>!b.heal).map(b=>pxCureCost(b).c),9999);
+ const r=pxScreen(`<div class=pxspr><h2 class=pxh2>Sorgente</h2><p class=pxmut>Le palle non guariscono da sole. L'acqua della sorgente le rimette in sesto, ma costa e ci vuole tempo. Chi è a terra paga anche il risveglio.</p>
+ ${L.length?L.map(b=>{const st=pxStats(b),hp=pxHp(b),cc=pxCureCost(b);return`<div class="pxcure ${b.heal?'on':''}" data-u=${b.u}>${pxCv({u:b.u,anim:1,w:64,k:0.3})}<div><b>${esc(pxName(b))}</b><small>Lv ${b.lv} · ${hp<=0?'a terra':Math.round(hp)+'/'+st.hp}</small><em><i style="width:${Math.round(hp/st.hp*100)}%"></i></em></div>
+  ${b.heal?`<span class=pxcd data-h=${b.u}>${pxFmt(b.heal.t0+b.heal.dur-Date.now())}</span>`:`<span class=pxcb><button class=pxbuy2 data-k=slow ${PD.coins<cc.c?'disabled':''}><b>Cura</b><small>${cc.c} monete · ${cc.min} min</small></button><button class=pxbuy2 data-k=fast ${PD.coins<cc.c*3?'disabled':''}><b>Subito</b><small>${cc.c*3} monete</small></button></span>`}</div>`}).join(''):'<p class=pxmut>Tutte in forma. Torna dopo una spedizione.</p>'}
+ ${!usable&&PD.coins<cheapest&&!PD.balls.some(b=>b.heal)?`<button class="pxplank go" id=pxChar><b>Cura di carità</b><small>Gratis, ma ci vogliono tre ore e cura una palla sola</small></button>`:''}</div>`,'spring');
+ $('pxBack').onclick=()=>{pxSfx('tap');pxHub()};
+ r.querySelectorAll('.pxbuy2').forEach(bt=>bt.onclick=()=>{const b=pxBall(+bt.closest('.pxcure').dataset.u),cc=pxCureCost(b),fast=bt.dataset.k==='fast',cost=fast?cc.c*3:cc.c;if(PD.coins<cost)return;PD.coins-=cost;pxSfx('heal');if(fast){b.hp=null}else b.heal={t0:Date.now(),dur:cc.min*60e3};PD.team=PD.team.filter(u=>u!==b.u||fast);pdSave();pxCure()});
+ if($('pxChar'))$('pxChar').onclick=()=>{const b=L[L.length-1]||L[0];if(!b)return;b.heal={t0:Date.now(),dur:3*3600e3};pdSave();pxSfx('heal');pxCure()};
+ clearInterval(pxTick);pxTick=setInterval(()=>{const el=document.querySelectorAll('[data-h]');if(!el.length){clearInterval(pxTick);return}el.forEach(s=>{const b=pxBall(+s.dataset.h);if(!b||!b.heal){pxCure();return}const l=b.heal.t0+b.heal.dur-Date.now();if(l<=0){pxTick2();pxCure()}else s.textContent=pxFmt(l)})},1000)}
+// ampliare il nido
+function pxGrow(){const n=pxCapNext(),left=pxBuildLeft();if(PD.bld)return pxToast('Lavori in corso: '+pxFmt(left));if(pxCap()>=PXCAPMAX)return pxToast('Il nido è già enorme.');
+ pxMsg2('Ampliare il nido',`Altri due posti per le palle (ora ${PD.balls.length}/${pxCap()}). Servono <b>${n.cost} monete</b> e <b>${n.min} minuti</b> di lavori.`,PD.coins>=n.cost?'Costruisci':null,()=>{PD.coins-=n.cost;PD.bld={t0:Date.now(),dur:n.min*60e3,add:2};pdSave();pxSfx('coin');pxNest()})}
+function pxMsg2(h,p,ok,cb){const r=pxRoot(),d=document.createElement('div');d.className='pxmodal';d.innerHTML=`<div><h3>${esc(h)}</h3><p>${p}</p>${ok?`<button class="pxcta go" data-ok=1><b>${esc(ok)}</b></button>`:'<p class=pxmut>Non hai abbastanza monete.</p>'}<button class=lnk2 data-x=1>Lascia stare</button></div>`;r.appendChild(d);
+ d.onclick=ev=>{const b=ev.target.closest('button');if(ev.target===d||(b&&b.dataset.x)){d.remove();return}if(b&&b.dataset.ok){d.remove();cb()}}}
+// ===== PALLEDEX: poteri (pergamene) =====
+function pxKnown(b){const sp=PXSP[b.s];return sp.learn.filter(l=>l.lv<=b.lv).map(l=>l.m).concat((b.kn||[]).filter(m=>!sp.learn.some(l=>l.m.n===m.n)))}
+function pxScroll(R,z){const Z=PXZ[z]||PXZ[0],el=R()<0.7?PXP(R,Z.els):PXP(R,PXEL).id,ar=PXP(R,PXARCH).k;const m=pxMoveGen(R,el,ar,1+Math.floor(z/2)+(R()<0.2?1:0));m.sc=1;return m}
+function pxScrPrice(m){return 30+Math.round((m.pow||20)*0.6)+(m.ap>=3?15:0)}
+function pxTeach(u,back){const b=pxBall(u),L=PD.scr||[];const r=pxScreen(`<div class=pxpaper><h2 class=pxh2>Insegna una mossa</h2><p class=pxmut>Ogni pergamena si usa una volta. ${esc(pxName(b))} la impara per sempre e puoi metterla fra le quattro mosse attive.</p>
+ <div class=pxmvl>${L.length?L.map((m,i)=>`<button class=pxsc2 data-i=${i} style="--ec:${pxElCol(m.el)}">${pxEI(m.el,18)}<b>${esc(m.n)}</b><small>${pxMvDesc(m)} · ${m.ap?m.ap+' PA':'+1 PA'}${pxKnown(b).some(k=>k.n===m.n)?' · già la sa':''}</small></button>`).join(''):'<p class=pxmut>Nessuna pergamena. Le trovi nei forzieri, dalle palle alfa, dal custode e dai mercanti.</p>'}</div></div>`,'paper');
+ $('pxBack').onclick=()=>{pxSfx('tap');back()};r.querySelectorAll('.pxsc2').forEach(el=>el.onclick=()=>{const m=L[+el.dataset.i];if(pxKnown(b).some(k=>k.n===m.n))return pxToast('La conosce già.');L.splice(+el.dataset.i,1);b.kn=(b.kn||[]).concat([m]);const eq=pxMoves(b).map(x=>x.n);if(eq.length<4)b.eq=eq.concat([m.n]);pdSave();pxSfx('lvl');pxToast(`${pxName(b)} ha imparato ${m.n}!`);back()})}
+// ===== PALLEDEX: mercato nero =====
+function pxBlackPrice(b){const sp=PXSP[b.s];return Math.round((4+b.lv*1.3)*[1,2,4,8,20][sp.rar]*(b.sh?6:1)*(1+(b.mut||[]).length*0.4)*(1-(b.d||0)*0.2)*(sp.stage?1+sp.stage*0.3:1))}
+function pxBlack(){pxTheme('black');const L=PD.balls.filter(b=>!PD.team.includes(b.u)&&!b.heal&&!(PD.bre&&PD.bre.t0&&(PD.bre.a===b.u||PD.bre.b===b.u)));
+ const r=pxScreen(`<div class=pxblk><h2 class=pxh2>Mercato nero</h2><p class=pxbq>«Palle che non ti servono? Le prendo io. Non chiedermi dove finiscono.»</p>
+ <div class=pxbs><button class=pxbuy data-k=bjar><b>Barattolo nero</b><small>Cattura molto più facile. Le palle lo odiano</small><i>30</i></button><button class=pxbuy data-k=begg><b>Uovo di contrabbando</b><small>Almeno raro. Non chiedere da dove viene</small><i>160</i></button></div>
+ <h3 class=pxh3>Vendi <small>la squadra non si vende</small></h3><div class=pxnest>${L.map(b=>`<button class="pxcard scared r${PXSP[b.s].rar}" data-u=${b.u}>${pxCv({u:b.u,anim:1,w:80,k:0.3})}<b>${esc(pxName(b))}</b><small>Lv ${b.lv}</small><i class="tg bk">${pxBlackPrice(b)} ●</i></button>`).join('')||'<p class=pxmut>Nessuna palla da vendere fuori dalla squadra.</p>'}</div></div>`,'black');
+ r.querySelectorAll('.pxcard canvas').forEach(c=>c.dataset.scared=1);
+ $('pxBack').onclick=()=>{pxSfx('tap');pxHub()};
+ r.querySelectorAll('.pxbuy').forEach(bt=>{const P={bjar:30,begg:160}[bt.dataset.k];bt.disabled=PD.coins<P||(bt.dataset.k==='begg'&&PD.eggs.length>=4);bt.onclick=async()=>{if(bt.disabled)return;PD.coins-=P;pxSfx('coin');if(bt.dataset.k==='bjar')PD.bjar=(PD.bjar||0)+1;else await pxGetEgg(pxEgg(PXR(Date.now()&0xfffffff),PD.best,2));pdSave();pxBlack()}});
+ r.querySelectorAll('.pxcard').forEach(c=>c.onclick=()=>{const b=pxBall(+c.dataset.u),p=pxBlackPrice(b);pxCry(PXSP[b.s],b.sh,{scared:1,pitch:1.2});pxMsg2('Vendere '+pxName(b)+'?',`Ti guarda tremando. Il mercante offre <b>${p} monete</b>. Non la rivedrai mai più.`,'Vendi',()=>pxSell(b,p))})}
+async function pxSell(b,p){const sp=PXSP[b.s];PD.balls=PD.balls.filter(x=>x!==b);PD.team=PD.team.filter(u=>u!==b.u);if(PD.bre&&(PD.bre.a===b.u||PD.bre.b===b.u))PD.bre=null;PD.coins+=p;PD.sold=(PD.sold||0)+1;PD.soldT=Date.now();pdSave();try{musStop()}catch(e){}setTimeout(()=>pxCry(sp,false,{scared:1,pitch:0.8,vol:0.6}),1300);
+ await pxScene((c,W,H,t)=>{c.fillStyle='#07050f';c.fillRect(0,0,W,H);const cx=W/2,cy=H*0.5,r=Math.min(W,H)*0.12;const pull=Math.max(0,t-1.2);
+  const gl=c.createRadialGradient(cx,cy,0,cx,cy,W*0.5);gl.addColorStop(0,'rgba(90,20,40,.35)');gl.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gl;c.fillRect(0,0,W,H);
+  for(let i=0;i<7;i++){const a=i/7*6.283+t*0.2,ex=cx+Math.cos(a)*W*0.42,ey=cy+Math.sin(a)*H*0.35;if(Math.sin(t*2+i*3)>-0.6){c.fillStyle='#ffd23f';c.beginPath();c.ellipse(ex-5,ey,2.5,1.5,0,0,7);c.ellipse(ex+5,ey,2.5,1.5,0,0,7);c.fill()}}
+  if(pull<1.4){c.save();c.globalAlpha=Math.max(0,1-pull*0.8);pxDraw(c,cx+Math.sin(t*40)*(3+pull*4)-pull*pull*W*0.25,cy+pull*pull*H*0.15,r*(1-pull*0.4),sp,pxInd(b),t,{hurt:1,noFx:1});c.restore()}
+  c.save();c.translate(cx-W*0.55+Math.min(1,t/1.2)*W*0.32-pull*pull*W*0.3,cy);c.scale(1.8,1.8);c.shadowColor='#b15cff';c.shadowBlur=14;c.fillStyle='#120c1a';c.strokeStyle='#7b2cbf';c.lineWidth=2;c.beginPath();c.moveTo(-W*0.3,-9);c.lineTo(-4,-12);for(let k=0;k<4;k++){c.quadraticCurveTo(14,-22+k*9,26,-16+k*9+Math.sin(t*6+k)*2);c.lineTo(6,-8+k*8)}c.lineTo(0,14);c.lineTo(-W*0.3,11);c.fill();c.stroke();c.restore();
+  pxText(c,pull>0.6?'Sparita.':'Vendi '+pxName(b),W/2,H*0.18,Math.min(30,W/10),pull>0.6?'#ff8fa3':'#e9e4ff',-0.03);if(pull>0.8)pxSub(c,'+'+p+' monete',W/2,H*0.8,Math.min(1,(pull-0.8)*3),'#ffd23f');if(pull>1.6)pxSub(c,'Tocca per continuare',W/2,H*0.88,0.5+0.4*Math.sin(t*4))},
+ {tap:S=>S.t>2.8});pxSfx('coin');pxBlack()}
 // ---------- voce robotica ----------
 let VOICE=null;function pickVoice(){try{const vs=speechSynthesis.getVoices();VOICE=vs.find(v=>/it[-_]IT/i.test(v.lang)&&/google|luca|alice|federica|paola/i.test(v.name))||vs.find(v=>/^it/i.test(v.lang))||null}catch(e){}}
 try{if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}}catch(e){}
