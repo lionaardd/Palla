@@ -2528,7 +2528,7 @@ function wardScreen(){mInit();cancelAnimationFrame(wardRaf);if(!META.skg){META.s
  scr.querySelectorAll('button[data-sk]').forEach(b=>b.onclick=()=>{const id=b.dataset.sk,k=SKINS.find(s=>s.id===id);if(!own(k)){const c=SKBUY[k.r];if((META.sca||0)<c){sfx('nope');b.querySelector('span').textContent=`Servono ${c} scaglie`;return}if(!b.dataset.ok){b.dataset.ok=1;b.querySelector('span').textContent=`Compra per ${c}?`;return}META.sca-=c;META.skins[id]=1;sfx('fanfare')}else sfx('click');
   if(k.ph&&(META.skin===id||!META.photo)){META.skin=id;SKIN=id;saveMeta();pickPhoto(u=>{META.photo=u;photoImg(u);saveMeta();sfx('lock');wardScreen()});wardScreen();return}
   META.skin=id;SKIN=id;saveMeta();wardScreen()});
- $('bBk').onclick=()=>{cancelAnimationFrame(wardRaf);sfx('click');shopScreen()}}
+ $('bBk').onclick=()=>{cancelAnimationFrame(wardRaf);sfx('click');storeScreen()}}
 
 const HEROT=new Set(['hero','h_tank','h_fast','h_alch','h_bomb','h_ghost','h_gold','h_chess','h_void']);
 function mInit(){META.tok=META.tok||0;META.stars=META.stars||0;META.chests=META.chests||[];META.cim=META.cim||{};META.eq=META.eq||[];META.skins=META.skins||{};if(META.skin===undefined)META.skin=''}
@@ -2658,7 +2658,7 @@ function arenaHub(){G.inRun=false;leaveHome();setMusic('map');document.body.clas
  if($('bCont'))$('bCont').onclick=()=>{sfx('click');RUNK='pvp-run';RUN=nr;showCur()};
  $('bNewR').onclick=()=>{sfx('click');charScreen()};$('bCoop').onclick=()=>{sfx('click');if(cr)coResume(cr);else coopMenu()};if($('bCoopN'))$('bCoopN').onclick=()=>{if($('bCoopN').dataset.ok){try{localStorage.removeItem('pvp-coop')}catch(e){}coLeave();sfx('click');coopMenu()}else{$('bCoopN').dataset.ok=1;$('bCoopN').textContent='Tocca di nuovo per confermare'}};
  if($('bDaily'))$('bDaily').onclick=()=>{sfx('click');if(dLive){RUNK='pvp-daily';RUN=dr;showCur()}else{newRun('hero',true);mapScreen()}};
- $('bHM').onclick=()=>{document.body.classList.remove('arena','arscr');menu()};$('bAlb').onclick=()=>{sfx('click');albumScreen()};$('bMk').onclick=()=>{sfx('click');marksScreen()};$('bShop').onclick=()=>{sfx('click');shopScreen()};
+ $('bHM').onclick=()=>{document.body.classList.remove('arena','arscr');menu()};$('bAlb').onclick=()=>{sfx('click');albumScreen()};$('bMk').onclick=()=>{sfx('click');marksScreen()};$('bShop').onclick=()=>{sfx('click');storeScreen()};
  loadBoard(di.k)}
 function charScreen(sel){const unl=META.unl;sel=sel||CHARS[0].id;const C=CHARS.find(c=>c.id===sel),SKn=(SKINS.find(k=>k.id===(META.skin||''))||SKINS[0]).n;
  showScreen(`<div class="ar"><h2>Scegli il personaggio</h2><div class="chtop"><canvas id="chPrev"></canvas><div><small>In campo sarai così</small><b>${esc(C.n)}</b><i class="ctag">${esc(CTAG[C.id]||'')}</i><p>Skin: <b>${esc(SKn)}</b> <button class="lnk" id="bSkc">Cambia</button></p></div></div><p class="cosub">Vinci una run per sbloccare il personaggio successivo. Altri personaggi si sbloccano con i segni.</p><div class="pick3">${CHARS.map((c,i)=>charAvail(c)?`<button class="ccard st${c.id===sel?' on':''}" data-c="${c.id}"><canvas data-h="${c.id}" class="chc"></canvas><b>${esc(c.n)}</b><i class="ctag">${esc(CTAG[c.id]||'')}</i>${META.wins[c.id]?`<em>Vinta ${META.wins[c.id]} ${META.wins[c.id]>1?'volte':'volta'}</em>`:''}<p>${esc(c.d)}</p><p class="chs">${c.h.max} vita, velocità ${c.h.spd}, danno ${c.h.cd}</p><div class="mks sm">${MARKS.map(m=>markChip(m,((META.mk||{})[c.id]||{})[m.id])).join('')}</div></button>`:`<button class="ccard off locked" disabled><canvas data-h="${c.id}" class="chc lk"></canvas><b>???</b><p>${c.u?esc((UNLS.find(u=>u.id===c.id)||{}).d||''):'Vinci una run con '+esc(CHARS[i-1].n)+' per sbloccarlo.'}</p></button>`).join('')}</div>
@@ -2712,13 +2712,13 @@ function gacha(r,back){mInit();META.pp=META.pp||{};const pz=rollPrize(r);let not
  if(pz.t==='p'){const k=pz.k,need=PNEED[prar(k)];META.pp[k]=(META.pp[k]||0)+1;const n=META.pp[k];note=n>=need?'SBLOCCATO! Ora puoi sceglierlo come potere iniziale.':`Pezzo ${n} di ${need}`;res=`<div class="cim gbig r${(prar(k)===3?4:prar(k))} on"><span class="rar2">Potere ${RARN[prar(k)]}</span><canvas class="gpc" data-k="${k}"></canvas><span class="cimn">${esc(TY[k].n)}</span><span class="pbar"><i style="width:${Math.min(100,n/need*100)}%"></i></span><span class="cimd">${esc(TY[k].d)}</span><em>${esc(note)}</em></div>`}
  else{const C=CIMI[pz.id],prev=META.cim[pz.id]||0;if(prev>=3){META.tok+=[0,4,7,12,20][C.r];note=`Già al massimo: +${[0,4,7,12,20][C.r]} gettoni`}else{META.cim[pz.id]=prev+1;note=prev?`Doppione: sale a ${'★'.repeat(prev+1)}`:'Nuovo cimelio!'}const s=META.cim[pz.id]||3;res=`<div class="cim gbig r${C.r} on"><span class="rar2">Cimelio ${['','comune','raro','epico','leggendario'][C.r]}</span><span class="cimn">${esc(C.n)}</span><span class="cims">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span><span class="cimd">${esc(C.d(s))}</span><em>${esc(note)}</em></div>`}
  saveMeta();const rk=pz.t==='p'?Math.min(4,(prar(pz.k)===3?4:prar(pz.k))):CIMI[pz.id].r;
- openFx({lv:CIMLV,col:CIMCOL,fin:Math.max(0,rk-1),chest:CHC[r],title:['','Cassa comune','Cassa rara','Cassa epica','Cassa leggendaria'][r],reveal:el=>{el.innerHTML=res;const gc=el.querySelector('canvas');if(gc)mini(gc,gc.dataset.k,-1,false)},done:back||shopScreen})}
-function crateOpen(back){mInit();back=back||shopScreen;if((META.stars||0)<SKCOST&&!(META.skf>0)){sfx('nope');return}if(META.skf>0)META.skf--;else META.stars-=SKCOST;saveMeta();const res=skinRoll(),S=SKINS.find(k=>k.id===res.id);
+ openFx({lv:CIMLV,col:CIMCOL,fin:Math.max(0,rk-1),chest:CHC[r],title:['','Cassa comune','Cassa rara','Cassa epica','Cassa leggendaria'][r],reveal:el=>{el.innerHTML=res;const gc=el.querySelector('canvas');if(gc)mini(gc,gc.dataset.k,-1,false)},done:back||storeScreen})}
+function crateOpen(back){mInit();back=back||storeScreen;if((META.stars||0)<SKCOST&&!(META.skf>0)){sfx('nope');return}if(META.skf>0)META.skf--;else META.stars-=SKCOST;saveMeta();const res=skinRoll(),S=SKINS.find(k=>k.id===res.id);
  openFx({lv:SKR,col:SKRC,fin:res.r,chest:'#ff5ec4',title:'Cassa delle skin',okT:res.dup?'Continua':'Indossala',
   reveal:el=>{el.innerHTML=`<div class="skwin r${res.r}"><div class="skrays"></div><canvas id="skBig"></canvas><span class="rar2" style="background:${SKRC[res.r]}">${SKR[res.r]}</span><b>${esc(S.n)}</b><em>${res.dup?`Doppione: +${SKDUP[res.r]} scaglie (ora ${META.sca})`:'Nuova skin!'}</em></div>`;const cv=$('skBig');const lp=()=>{if(!cv.isConnected)return;skinThumb(cv,res.id);requestAnimationFrame(lp)};lp()},
   done:()=>{if(!res.dup){META.skin=res.id;SKIN=res.id;saveMeta()}back()},again:(META.stars>=SKCOST||META.skf>0)?{t:`Apri un'altra (${META.skf>0?'gratis':SKCOST+' stelle'})`,fn:()=>crateOpen(back)}:null})}
 function shopCount(){mInit();return(META.chests||[]).length+(META.skf||0)+(!META.skg?2:0)}
-function shopScreen(){mInit();cancelAnimationFrame(wardRaf);if(!META.skg){META.skg=1;META.skf=(META.skf||0)+2;saveMeta()}const free=META.skf||0,canS=free>0||META.stars>=SKCOST,pity=10-(META.skp||0),all=SKINS.filter(k=>!k.sec&&!k.free&&k.id),got=all.filter(k=>META.skins[k.id]).length;
+function storeScreen(){mInit();cancelAnimationFrame(wardRaf);if(!META.skg){META.skg=1;META.skf=(META.skf||0)+2;saveMeta()}const free=META.skf||0,canS=free>0||META.stars>=SKCOST,pity=10-(META.skp||0),all=SKINS.filter(k=>!k.sec&&!k.free&&k.id),got=all.filter(k=>META.skins[k.id]).length;
  const card=(svg,t,sub,btn)=>`<div class="shc">${svg}<b>${t}</b><small>${sub}</small>${btn}</div>`;
  showScreen(`<div class="ar shop enter"><div class="shh"><h2>Negozio</h2><div class="wallet"><span class="tok">${META.tok} gettoni</span><span class="star">${META.stars} stelle</span><span class="sca">${META.sca||0} scaglie</span></div></div>
  <div class="feat"><div class="frays"></div><div class="fch">${chestSvg2('#ff5ec4','bob')}</div><div class="fin"><i class="fnew">${free?free+' gratis!':'Skin'}</i><b>Cassa delle skin</b><small>${got} di ${all.length} skin trovate</small><div class="pity"><i style="width:${(10-pity)*10}%"></i></div><small>Epica o meglio garantita entro ${pity} ${pity>1?'casse':'cassa'}</small><button class="btn red" id="bSkC" ${canS?'':'disabled'}>${free?'Apri gratis':`Apri · ${SKCOST} stelle`}</button></div></div>
@@ -2728,11 +2728,11 @@ function shopScreen(){mInit();cancelAnimationFrame(wardRaf);if(!META.skg){META.s
  <button class="btn alt" id="bCol">Collezione skin<small>Compra con le scaglie la skin che ti manca</small></button>
  <p class="cosub">Skin, potere iniziale e cimeli si scelgono prima di partire, nella scelta del personaggio.</p>
  <button class="btn alt" id="bBk">Indietro</button></div>`);
- $('bSkC').onclick=()=>{sfx('click');crateOpen(shopScreen)};
- scr.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const i=+b.dataset.open,c=META.chests[i];if(META.tok<CHCOST[c.r])return;META.tok-=CHCOST[c.r];META.chests.splice(i,1);saveMeta();gacha(c.r,shopScreen)});
- scr.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const r=+b.dataset.buy,c=SHOPC[r-1][2];if(META.tok<c)return;META.tok-=c;saveMeta();gacha(r,shopScreen)});
+ $('bSkC').onclick=()=>{sfx('click');crateOpen(storeScreen)};
+ scr.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const i=+b.dataset.open,c=META.chests[i];if(META.tok<CHCOST[c.r])return;META.tok-=CHCOST[c.r];META.chests.splice(i,1);saveMeta();gacha(c.r,storeScreen)});
+ scr.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const r=+b.dataset.buy,c=SHOPC[r-1][2];if(META.tok<c)return;META.tok-=c;saveMeta();gacha(r,storeScreen)});
  $('bCol').onclick=()=>{sfx('click');wardScreen()};$('bBk').onclick=()=>{sfx('click');arenaHub()}}
-function metaScreen(){shopScreen()}
+function metaScreen(){storeScreen()}
 
 // ---------- voce robotica ----------
 let VOICE=null;function pickVoice(){try{const vs=speechSynthesis.getVoices();VOICE=vs.find(v=>/it[-_]IT/i.test(v.lang)&&/google|luca|alice|federica|paola/i.test(v.name))||vs.find(v=>/^it/i.test(v.lang))||null}catch(e){}}
