@@ -722,6 +722,18 @@ body:not(.home) .wrap>details{display:none}
 #pdx .pxpaper .pxh3{color:#3b2a1a}#pdx .pxpaper .pxh3 small{color:#7a6248}
 #pdx .pxreq .pxq2{color:#f3e9ff}#pdx .pxreq canvas{display:block;margin:0 auto}
 #pdx .pxexp .pxqn small{display:block;padding-right:96px}#pdx .pxexp .pxh3b{color:#3b2a1a;text-shadow:none}
+#pdx .pxcard .pxst{position:absolute;top:5px;left:5px;right:5px;font:800 11px/1.2 system-ui;font-style:normal;border-radius:8px;padding:3px 4px;text-align:center;z-index:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdx .pxcard .pxst u{text-decoration:none;font-variant-numeric:tabular-nums;font-weight:700;opacity:.9}
+.pxst.ok{background:#2fae5f;color:#fff}.pxst.tired{background:#2d4a6b;color:#d9ecff}.pxst.cura{background:#1f7a8c;color:#e0fbff}.pxst.ko{background:#b5233b;color:#fff}.pxst.gym{background:#8a5a2b;color:#fff2d6}.pxst.away{background:#6b5a2d;color:#fff2c8}.pxst.bre{background:#c24f86;color:#fff}
+#pdx .pxcard{padding-top:24px}
+#pdx .pxcard.off canvas{opacity:.55;filter:saturate(.6)}
+.pxtsum{margin:6px 0 10px;padding:8px 12px;border-radius:12px;font:600 14px system-ui;text-align:center}
+.pxtsum.ok{background:#2fae5f33;color:#d6ffe4}.pxtsum.no{background:#2d4a6bcc;color:#d9ecff}
+#pdx .pxnest .pxcard{padding-bottom:36px}
+#pdx .pxnest .pxsq{top:auto;bottom:6px;left:50%;right:auto;transform:translateX(-50%);font-size:12px;padding:5px 10px;white-space:nowrap}
+#pdx .pxcard .pxst{white-space:normal}
+#pdx .pxcard .pxst u{display:block;font-size:12px}
+#pdx .pxst.gym{background:#d9822b;color:#fff}#pdx .pxst.away{background:#7a6a1f;color:#fff}
 /* /PDX5 */</style>
 </head>
 <body>
@@ -3620,11 +3632,11 @@ function pxBlurb(sp){const R=PXR(sp.id*31+7);const a=['Dorme arrotolata','Si arr
 function pxNest(pick){pxTheme('nest');pxTick2();const L=PD.balls.slice().sort((a,b)=>(PD.team.includes(b.u)-PD.team.includes(a.u))||(b.lv-a.lv)),bl=pxBuildLeft(),nx=pxCapNext();
  const r=pxScreen(`<h2 class=pxh2>Nido <small class=pxcap>${PD.balls.length}/${pxCap()}</small></h2><p class=pxmut>Tocca «+ squadra» per scegliere chi parte (massimo tre). Tocca la palla per la sua scheda e le mosse.</p>${pxFear()?`<p class=pxfear>Alcune palle hanno paura di te dopo il mercato nero. Più sono spaventate, più sbagliano il tempismo e più la pensione rallenta. La paura cala da sola col tempo.</p>`:''}
  <button class=pxgrow id=pxGrow>${PD.bld?`Lavori in corso: <b id=pxBl2>${pxFmt(bl)}</b>`:pxCap()>=PXCAPMAX?'Nido al massimo':'Amplia il nido al laboratorio'}</button>
- <div class=pxnest>${L.map(b=>{const sp=PXSP[b.s];return`<button class="pxcard ${PD.team.includes(b.u)?'team':''} r${sp.rar}" data-u=${b.u}>${pxCv({u:b.u,w:80,k:0.3})}<b>${b.sh?'★ ':''}${esc(pxName(b))}</b><small>Lv ${b.lv} ${pxHearts(b)}</small>${pxFearLv(b)?`<i class=pxfe>${'😨'.repeat(pxFearLv(b))}</i>`:''}${pxTired(b)?`<i class="tg st">stanca</i>`:''}${pxHard(b)&&!PD.team.includes(b.u)?`<i class="tg lv">${pxHard(b)}</i>`:PD.run?'':`<span class="pxsq ${PD.team.includes(b.u)?'on':''}" data-t=${b.u}>${PD.team.includes(b.u)?'✓ squadra':'+ squadra'}</span>`}${pxHp(b)<pxStats(b).hp?`<em class=pxhpb><i style="width:${Math.round(pxHp(b)/pxStats(b).hp*100)}%"></i></em>`:''}</button>`}).join('')}${Array.from({length:Math.max(0,pxCap()-PD.balls.length)},()=>'<span class=pxempty>posto libero</span>').join('')}</div>`);
+ ${pxTeamSum()}<div class=pxnest>${L.map(b=>{const sp=PXSP[b.s];return`<button class="pxcard ${PD.team.includes(b.u)?'team':''} ${pxStat(b).k!=='ok'?'off':''} r${sp.rar}" data-u=${b.u}>${pxCv({u:b.u,w:80,k:0.3})}<b>${b.sh?'★ ':''}${esc(pxName(b))}</b><small>Lv ${b.lv} ${pxHearts(b)}</small>${pxFearLv(b)?`<i class=pxfe>${'😨'.repeat(pxFearLv(b))}</i>`:''}${pxStHtml(b)}${pxHard(b)&&!PD.team.includes(b.u)?'':PD.run?'':`<span class="pxsq ${PD.team.includes(b.u)?'on':''}" data-t=${b.u}>${PD.team.includes(b.u)?'✓ squadra':'+ squadra'}</span>`}${pxHp(b)<pxStats(b).hp?`<em class=pxhpb><i style="width:${Math.round(pxHp(b)/pxStats(b).hp*100)}%"></i></em>`:''}</button>`}).join('')}${Array.from({length:Math.max(0,pxCap()-PD.balls.length)},()=>'<span class=pxempty>posto libero</span>').join('')}</div>`);
  $('pxGrow').onclick=()=>{pxSfx('tap');pxGrow()};
  $('pxBack').onclick=()=>{pxSfx('tap');pxHub()};
  r.querySelectorAll('.pxcard').forEach(c=>c.onclick=ev=>{const u=+c.dataset.u;pxSfx('tap');if(ev.target.closest('.pxsq')){const b=pxBall(u);if(PD.team.includes(u)){if(PD.team.length<=1)return pxToast('Serve almeno una palla in squadra.');PD.team=PD.team.filter(x=>x!==u)}else{if(pxHard(b))return pxToast('Non disponibile: '+pxHard(b));if(PD.team.length>=3)return pxToast('Squadra piena: togline una prima.');PD.team.push(u)}pdSave();return pxNest()}pxDetail(u,()=>pxNest())});
- clearInterval(pxTick);if(PD.bld)pxTick=setInterval(()=>{const el=$('pxBl2');if(!el){clearInterval(pxTick);return}const l=pxBuildLeft();if(l)el.textContent=pxFmt(l);else pxNest()},1000)}
+ clearInterval(pxTick);pxTick=setInterval(()=>{if(!document.querySelector('.pxnest')||!$('pxGrow')){clearInterval(pxTick);return}const el=$('pxBl2');if(el){const l=pxBuildLeft();if(l)el.textContent=pxFmt(l);else return pxNest()}let re=0;document.querySelectorAll('[data-st]').forEach(x=>{const b=pxBall(+x.dataset.st);if(!b)return;const S=pxStat(b);if(S.k!==x.dataset.k){re=1;return}const t=x.querySelector('u');if(t&&S.left)t.textContent=pxFmt(S.left)});if(re){pxTick2();pxNest()}},1000)}
 function pxDetail(u,back){pxTheme('paper');const b=pxBall(u),sp=PXSP[b.s],st=pxStats(b),nx=pxNext(sp),K=pxKnown(b),EQ=pxMoves(b).map(m=>m.n),hp=PD.run&&PD.run.team.includes(u)?(PD.run.dead.includes(u)?0:PD.run.hp[u]!=null?PD.run.hp[u]:pxHp(b)):pxHp(b),busy=pxHard(b);
  const r=pxScreen(`<div class="pxdet pxcardx r${sp.rar}"><div class=pxdbig>${pxCv({u,anim:1,w:220,k:0.33})}</div><h2>${b.sh?'★ ':''}${esc(pxName(b))}</h2><p class=pxmut>#${String(sp.id+1).padStart(3,'0')} · ${PXRAR[sp.rar]}${b.sh?' · Lucente':''} · Lv ${b.lv}</p><div class=pxelr>${pxEls(sp)}</div>
  <p class=pxabd><b>${esc(pxAb(sp).n)}</b> · ${esc(pxAb(sp).d)}</p>${pxTags(b)}${pxFearLv(b)?`<p class=pxfear>${PXFEARN[pxFearLv(b)]}: sbaglia più spesso il tempismo${pxFearLv(b)>=3?' e a volte trema senza agire':''}.</p>`:''}<div class=pxhrt>${pxHearts(b)}<small>${b.d?b.d+(b.d>1?' cicatrici':' cicatrice'):'Nessuna cicatrice'} · se va KO si salva nel ${Math.round(pxSurv(b)*100)}% dei casi</small></div>
@@ -4555,6 +4567,13 @@ function pxRunMat(o,quiet){pxMatAdd(o);const run=PD.run;if(run){run.log.mat=run.
 function pxRelay(B,order,k,f,t){t.ap=Math.min(6,t.ap+f.ap);f.ap=0;B.rel=B.rel||{};B.rel[f.side]=1;const i=order.indexOf(t,k+1);if(i>k)order.splice(i,1);order.splice(k+1,0,t);pxBanner('STAFFETTA','#7fe7ff',0.9,pxName(t.b)+' anticipa il suo turno')}
 function pxTags(b){const t=[];const md=pxMood(b);if(b.cruel)t.push(['cr','Spietata','+15% danni, non ha paura di niente']);if(md==='motivata')t.push(['mo','Motivata','tempismo e danni migliori']);if(md==='delusa')t.push(['de','Delusa','sbaglia più spesso il tempismo']);if(b.prom)t.push(['pr','Promessa','le hai giurato di non lasciarla']);if(pxTired(b))t.push(['ti','Stanca','pronta tra '+pxFmt(pxTired(b))]);
  return t.length?`<div class=pxtags>${t.map(([k,n,d])=>`<span class=${k}><b>${n}</b><small>${d}</small></span>`).join('')}</div>`:''}
+// ===== PALLEDEX: stato palla nel nido =====
+function pxStat(b){const now=Date.now();if(b.heal)return{k:'cura',ic:'💧',n:'In cura',left:Math.max(0,b.heal.t0+b.heal.dur-now)};if(PD.bre&&PD.bre.t0&&(PD.bre.a===b.u||PD.bre.b===b.u))return{k:'bre',ic:'♥',n:'In pensione',left:pxBreLeft()};
+ if(b.away){const m=(PD.miss&&PD.miss.act||[]).find(x=>x.team.includes(b.u));return{k:'away',ic:'🗺️',n:'In esplorazione',left:m?Math.max(0,m.t0+m.dur*60e3-now):0}}const g=(PD.gym||[]).find(x=>x.u===b.u);if(g)return{k:'gym',ic:'🏋️',n:'In palestra',left:Math.max(0,g.t0+g.dur-now)};
+ if(pxHp(b)<=0)return{k:'ko',ic:'✚',n:'A terra',left:0};if(pxTired(b))return{k:'tired',ic:'💤',n:'Stanca',left:pxTired(b)};return{k:'ok',ic:'●',n:'Pronta',left:0}}
+function pxStHtml(b){const S=pxStat(b);return`<i class="pxst ${S.k}" data-st=${b.u} data-k=${S.k}>${S.ic} ${S.n}${S.left?` <u>${pxFmt(S.left)}</u>`:''}</i>`}
+function pxTeamSum(){const T=PD.team.map(pxBall).filter(Boolean);if(!T.length)return'';const ok=T.filter(b=>pxStat(b).k==='ok').length,ti=T.map(pxTired).filter(x=>x>0);
+ return`<p class="pxtsum ${ok?'ok':'no'}">${ok===T.length?`Squadra pronta: possono partire tutte e ${T.length===1?'una':T.length}.`:ok?`In squadra ${ok} su ${T.length} sono pronte: partono solo loro.`:`Nessuna palla della squadra è pronta${ti.length?`: la prima si riposa tra ${pxFmt(Math.min(...ti))}`:''}.`}</p>`}
 // ---------- voce robotica ----------
 let VOICE=null;function pickVoice(){try{const vs=speechSynthesis.getVoices();VOICE=vs.find(v=>/it[-_]IT/i.test(v.lang)&&/google|luca|alice|federica|paola/i.test(v.name))||vs.find(v=>/^it/i.test(v.lang))||null}catch(e){}}
 try{if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}}catch(e){}
