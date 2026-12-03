@@ -3555,7 +3555,7 @@ function pxCv(o){return`<canvas class="${o.anim?'anim':''} ${o.cls||''}" ${o.u?`
 function pxHearts(b){return pxScars(b)}
 function pxEls(sp){return[sp.el].concat(sp.el2?[sp.el2]:[]).map(e=>`<span class=pxel style="--ec:${pxElCol(e)}">${pxEI(e,16)}${e}</span>`).join('')}
 // ---------- ingresso ----------
-function palledex(){pdLoad();leaveHome();try{setMusic('map')}catch(e){}if(!PD.starter)return pxStarterScreen();pxHub()}
+function palledex(){pdLoad();leaveHome();try{setMusic('map')}catch(e){}if(PD.starter==null&&!PD.balls.length&&!PD.grave.length)return pxStarterScreen();pxHub()}
 function pxExit(){cancelAnimationFrame(pxUiRaf);pxClose();clearInterval(pxTick);menu()}
 let pxTick=0;
 function pxToast(m){const d=document.createElement('div');d.className='pxtoast';d.textContent=m;(document.getElementById('pdx')||document.body).appendChild(d);setTimeout(()=>d.remove(),3200)}
@@ -3566,7 +3566,7 @@ function pxStarterScreen(){const S=pxStarters();let sel=0;
   <div class=pxst3>${S.map((s,i)=>`<button class="pxsc ${i===sel?'on':''}" data-i=${i}>${pxCv({s:s.id,anim:i===sel?1:0,w:84,k:0.32})}<b>${esc(s.n)}</b></button>`).join('')}</div>
   <button class="pxcta go" id=pxTake><b>Prendo ${esc(sp.n)}</b></button></div>`);
   $('pxBack').onclick=pxExit;pxCry(sp);r.querySelectorAll('.pxsc').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;draw()});
-  $('pxTake').onclick=()=>{const R=PXR(PD.seed^0xF00D);const b=pxAdd(pxRoll(R,sp.id,5,{mc:0.35,iv:6}),'starter');PD.starter=sp.id;PD.team=[b.u];PD.jars=6;pdSave();pxSfx('rare');pxHub();setTimeout(()=>pxToast(`${sp.n} si fida di te. La prima spedizione è pronta.`),300)}};draw()}
+  $('pxTake').onclick=()=>{const R=PXR(PD.seed^0xF00D);const b=pxAdd(pxRoll(R,sp.id,5,{mc:0.35,iv:6}),'starter');PD.starter=sp.id;PD.team=[b.u];if(PD.balls.length<=1)PD.jars=Math.max(PD.jars,6);pdSave();pxSfx('rare');pxHub();setTimeout(()=>pxToast(`${sp.n} si fida di te. La prima spedizione è pronta.`),300)}};draw()}
 function pxBlurb(sp){const R=PXR(sp.id*31+7);const a=['Dorme arrotolata','Si arrabbia se la chiami per nome','Colleziona sassolini lucidi','Canta quando piove','Non sa stare ferma','Ha paura del buio','Ride per niente','Segue chi ha merende','Scava buche perfette','Rimbalza anche da ferma','Guarda il cielo per ore','Morde per affetto'],b=['nelle notti di luna','vicino all\'acqua','sotto le foglie','sulle rocce calde','nei vecchi alberi','tra i cristalli','dentro i vulcani spenti','sopra le nuvole basse'];return`${PXP(R,a)} ${PXP(R,b)}. ${PXRAR[sp.rar]}${sp.leg?', una delle sedici leggende':''}.`}
 // ---------- nido ----------
 function pxNest(pick){pxTheme('nest');pxTick2();const L=PD.balls.slice().sort((a,b)=>(PD.team.includes(b.u)-PD.team.includes(a.u))||(b.lv-a.lv)),bl=pxBuildLeft(),nx=pxCapNext();
