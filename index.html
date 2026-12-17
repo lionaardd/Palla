@@ -3629,7 +3629,7 @@ async function pxHatch(e){if(pxFull())return pxToast(`Il nido è pieno (${PD.bal
    for(let i=0;i<2;i++){const sx=cx+(i?1:-1)*rr*(0.6+k*2),sy=cy+rr*0.3+k*k*300;c.save();c.translate(sx,sy);c.rotate((i?1:-1)*k*4);c.scale(rr,rr);c.fillStyle=`hsl(${sp.look.hue},60%,78%)`;c.beginPath();c.moveTo(-0.6,0);c.lineTo(0.6,0);c.lineTo(0.5,0.5);c.lineTo(-0.5,0.45);c.fill();c.restore()}
    pxDraw(c,cx,cy,rr*Math.max(0.01,s)*0.95,sp,pxInd(b),t,{});pxText(c,b.sh?'LUCENTE!':nw?'Nuova specie!':'È nata!',W/2,H*0.15,Math.min(34,W/10),b.sh?'#ffd23f':'#fff',-0.04,Math.min(1,k*3));pxText(c,sp.n,W/2,H*0.71,Math.min(40,W/9),PXRC[sp.rar],-0.03,Math.min(1,k*2));if(b.par)pxSub(c,'Figlia di '+b.par.join(' e '),W/2,H*0.815,Math.min(1,k*2),'#ffb3d9');pxSub(c,PXRAR[sp.rar]+(b.mut.length?' · '+b.mut.map(id=>PXMUT.find(m=>m.id===id).n).join(', '):''),W/2,H*0.77,Math.min(1,k*2));if(k>1.2)pxSub(c,'Tocca per portarla al nido',W/2,H*0.9,0.5+0.4*Math.sin(t*4))}},
  {tap:S=>{if(pop>=0)return S.t-pop>1.2;crack++;pxSfx('shake');if(crack>=3){pop=S.t;pxSfx(b.sh||sp.rar>=2?'rare':'catch');setTimeout(()=>pxCry(sp,b.sh),300)}return false}});
- PD.eggs=PD.eggs.filter(x=>x!==e);pxAdd(b,'uovo');pxQHit('hatch');pdSave();pxHub()}
+ PD.eggs=PD.eggs.filter(x=>x!==e);pxAdd(b,'uovo');pxQHit('hatch');pdSave();if(PD.v!==3)pxHub()}
 // --- evoluzione ---
 async function pxEvolve(b){try{setMusic('pdxWonder')}catch(_){}const a=PXSP[b.s],n=pxNext(a);if(!n)return;const old=pxName(b);pxSfx('ult');let done=-1;
  await pxScene((c,W,H,t,S)=>{const cx=W/2,cy=H*0.47,rr=Math.min(W,H)*0.16;c.fillStyle='#0b0824';c.fillRect(0,0,W,H);pxFloor(c,W,H,H*0.62,'rgba(127,231,255,.12)',t,3);
@@ -4820,7 +4820,7 @@ function rnGenMap(R){const rows=7,cols=4,N=[],at={};const id=(r,c)=>r*cols+c;con
 function rnNode(id){return PD.map.N.find(n=>n.id===id)}
 function rnReach(){const M=PD.map;if(PD.pos<0)return M.N.filter(n=>n.r===0).map(n=>n.id);const n=rnNode(PD.pos);return n?n.nx:[]}
 // --- inizio corsa
-function rnHome(){rnLoad();pxTheme('trail');try{setMusic('pdxHub')}catch(e){}const L=PD.live&&PD.run;const al=AL,got=Object.keys(al.got).length;
+function rnHome(){if(!PD||PD.v!==3)rnLoad();pxTheme('trail');try{setMusic('pdxHub')}catch(e){}const L=PD.live&&PD.run;const al=AL,got=Object.keys(al.got).length;
  const r=pxScreen(`<div class=rnhome><div class=rnlogo><b>PALLEDEX</b><span>la corsa</span></div><canvas class=rnhero data-own=1></canvas>
  ${L?`<button class="pxcta go" id=rnCont><b>Continua la corsa</b><small>${esc(PXZ[PD.run.z].n)} · zona ${PD.act+1} · ${PD.score||0} punti</small></button><button class=lnk2 id=rnQuit>Abbandona la corsa</button>`:`<button class="pxcta go" id=rnNew><b>Nuova corsa</b><small>parti con una palla, arriva più in fondo che puoi</small></button>`}
  <div class=rnstats><span><b>${al.best||0}</b><small>record</small></span><span><b>${al.bestD?'zona '+al.bestD:'—'}</b><small>più in fondo</small></span><span><b>${al.runs||0}</b><small>corse</small></span></div>
