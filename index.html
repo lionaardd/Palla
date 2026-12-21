@@ -1049,161 +1049,161 @@ body.arena .ctrl{flex-wrap:nowrap}body.arena #bSp{flex:0 0 64px!important}#bPz{f
 {
 // ===== SIM START =====
 const TYPES=[
- {id:'axe',n:'Ascia',c:'#e8553b',hp:100,r:58,spd:9,cd:3,d:'Una lama le ruota intorno e accelera quando la vita cala.'},
- {id:'glass',n:'Vetro',c:'#9fe6f2',hp:95,r:56,spd:9.5,cd:4,d:'A ogni rimbalzo sparge 3 schegge taglienti.'},
- {id:'charge',n:'Carica',c:'#f2b430',hp:100,r:58,spd:9,cd:0,d:'Più a lungo non colpisce, più forte sarà il prossimo colpo.'},
- {id:'poison',n:'Spina velenosa',c:'#86c440',hp:100,r:58,spd:9,cd:4,d:'Pianta spine avvelenate sui muri che tocca.'},
- {id:'spider',n:'Ragno',c:'#5b4f66',hp:100,r:58,spd:9,cd:4,d:'Semina ragnatele che rallentano chi ci passa.'},
- {id:'shackle',n:'Catene',c:'#6f80a8',hp:100,r:58,spd:8.5,cd:4,d:'Piazza trappole che bloccano il nemico sul posto.'},
- {id:'hive',n:'Alveare',c:'#f7d420',hp:95,r:58,spd:8.5,cd:3,d:'Lancia api a ricerca che avvelenano.'},
- {id:'burst',n:'Esplosiva',c:'#ff7a1a',hp:100,r:58,spd:8.5,cd:4,d:'Esplode a intervalli e colpisce tutto nel raggio.'},
- {id:'vamp',n:'Vampiro',c:'#a3203f',hp:95,r:58,spd:9.5,cd:7,d:'Colpi a contatto forti che la curano.'},
- {id:'tank',n:'Corazzata',c:'#77708a',hp:130,r:68,spd:6.5,cd:6,d:'Tanta vita, lenta, subisce il 20% di danni in meno.'},
- {id:'bolt',n:'Fulmine',c:'#4cc9f0',hp:95,r:50,spd:13,cd:9,d:'Piccola e velocissima.'},
- {id:'thorn',n:'Rovo',c:'#3f8f5f',hp:110,r:58,spd:8.5,cd:5,d:'Rimanda all\'attaccante parte dei danni subiti.'},
- {id:'cell',n:'Cellula',c:'#b9ec5c',hp:100,r:60,spd:8.5,cd:5,d:'Si divide in due ogni pochi secondi, e così le sue copie (vita divisa a metà).'},
- {id:'laser',n:'Super laser',c:'#d63a7a',hp:100,r:58,spd:8,cd:3,d:'Carica lentamente un raggio che attraversa l\'arena e fa malissimo. Per sparare si ferma e mira dove si trovava il nemico: si può schivare.'},
- {id:'gamble',n:'Gambling',c:'#1f9e5f',hp:100,r:58,spd:9,cd:3,d:'Raccoglie monete sparse per girare la slot: col jackpot spara una pioggia di monete.'},
- {id:'roger',n:'Roger',c:'#c08040',hp:100,r:58,spd:9,cd:3,d:'Se si trova alle spalle del nemico, gli spara con la pistola.'},
- {id:'ghost',n:'Fantasma',c:'#e9ecf7',hp:72,r:58,spd:9,cd:6,d:'Trapassa le altre palle senza subire colpi a contatto e fa danno mentre le attraversa.'},
- {id:'magnet',n:'Calamita',c:'#d9363e',hp:100,r:58,spd:8.5,cd:8,d:'Attira il nemico verso di sé: gli scontri diventano inevitabili.'},
- {id:'banana',n:'Banana',c:'#6b4423',hp:100,r:58,spd:9,cd:4,d:'Semina bucce: chi scivola gira come una trottola fuori controllo.'},
- {id:'mimo',n:'Mimo',c:'#f4f4f4',hp:100,r:58,spd:9,cd:3,d:'All\'inizio del round copia statistiche e abilità della palla avversaria.'},
- {id:'potato',n:'Patata bollente',c:'#b5835a',hp:100,r:58,spd:9,cd:4,d:'Ha una patata che scoppia dopo 3,5 secondi: a ogni scontro passa a chi viene toccato.'},
- {id:'mirror',n:'Specchio',c:'#c9d1dc',hp:118,r:58,spd:8.5,cd:7,d:'Rimanda indietro i proiettili nemici, che diventano suoi.'},
- {id:'pong',n:'Ping pong',c:'#ff9a3c',hp:100,r:54,spd:9,cd:3,d:'Accelera a ogni rimbalzo sul muro e colpisce più forte quanto più va veloce.'},
- {id:'nonna',n:'Nonna',c:'#b58fd1',hp:100,r:58,spd:8.5,cd:3,d:'Lancia la ciabatta a ricerca: fa male e stordisce.'},
- {id:'knight',n:'Cavallo',c:'#2f2f3a',hp:100,r:58,spd:8.5,cd:3,d:'Ogni tanto salta a L verso il nemico, schiacciandolo se ci atterra sopra.'},
- {id:'zombie',n:'Zombie',c:'#7d9a6a',hp:95,r:58,spd:8.5,cd:5,d:'Quando muore si rialza una volta con il 70% della vita.'},
- {id:'dragon',n:'Drago',c:'#1f8a70',hp:100,r:58,spd:9,cd:3,d:'Lascia una scia di fuoco che brucia chi la attraversa.'},
- {id:'cat',n:'Gatto',c:'#f2a65a',hp:95,r:56,spd:9.5,cd:4,d:'Ogni 2 secondi fa un balzo sul nemico e lo graffia. Cade sempre in piedi: niente rallentamenti né scivoloni.'},
- {id:'hole',n:'Buco nero',c:'#3b2a5c',hp:100,r:58,spd:8.5,cd:4,d:'Apre buchi neri nell\'arena che risucchiano il nemico e ingoiano i suoi proiettili.'},
- {id:'glutton',n:'Ciccio',c:'#ff8fab',hp:90,r:54,spd:9.5,cd:4,d:'Mangia il cibo che compare in giro e ingrassa: più grosso, più vita, più forte, più lento.'},
- {id:'sub',n:'Sottomarino',c:'#f2c230',hp:100,r:58,spd:8.5,cd:4,d:'Si immerge a intervalli: sott\'acqua è intoccabile. Quando riemerge lancia due siluri.'},
- {id:'twins',n:'Gemelle',c:'#ff6fb5',hp:70,r:46,spd:9.5,cd:5,d:'Due palle piccole insieme (70 HP ciascuna). Se una cade, l\'altra si infuria: più veloce e colpi doppi.'},
- {id:'bigtank',n:'Carro armato',c:'#5d6e3c',hp:115,r:74,spd:3,cd:4,d:'Lentissimo e enorme. Il cannone segue il nemico e spara proiettili esplosivi.'},
- {id:'puffer',n:'Pesce palla',c:'#9bd0e6',hp:100,r:54,spd:9,cd:4,d:'Ogni 3 secondi si gonfia di spine: diventa enorme e i suoi colpi fanno il triplo.'},
- {id:'mage',n:'Mago',c:'#4b3fa8',hp:95,r:58,spd:9,cd:4,d:'Ogni pochi secondi scambia posto col nemico e gli ruba vita.'},
- {id:'gum',n:'Chewing gum',c:'#ff7eb6',hp:100,r:58,spd:9,cd:3,d:'Quando colpisce si appiccica al nemico: lo trascina con sé e lo mastica.'},
- {id:'disco',n:'Discoteca',c:'#c0c8d8',hp:100,r:58,spd:8.5,cd:4,d:'Quattro fasci di luce colorata ruotano intorno a lei e bruciano chi toccano.'},
- {id:'firecracker',n:'Petardo',c:'#e63946',hp:100,r:56,spd:10,cd:6,d:'Quando muore esplode in un enorme botto che può ribaltare il round.'},
- {id:'snow',n:'Palla di neve',c:'#eef6ff',hp:110,r:50,spd:9,cd:3,d:'Rotolando diventa sempre più grossa e pesante: il colpo fa male in base alla taglia.'},
- {id:'shroom',n:'Fungo',c:'#d64545',hp:100,r:58,spd:8.5,cd:4,d:'Rilascia nuvole di spore: chi le respira va in confusione e cambia direzione a caso.'},
- {id:'bowling',n:'Bowling',c:'#2b2d42',hp:105,r:60,spd:8,cd:5,d:'Lancia il nemico come un birillo: se sbatte contro un muro, strike e danni extra.'},
- {id:'clown',n:'Clown',c:'#ffd6e0',hp:100,r:58,spd:9,cd:4,d:'Suona la trombetta: chi è vicino si spaventa, fa danno e scappa nella direzione opposta.'},
- {id:'ninja',n:'Ninja',c:'#22223b',hp:90,r:54,spd:10.5,cd:4,d:'Lancia raffiche di 3 shuriken verso il nemico.'},
- {id:'boomerang',n:'Boomerang',c:'#d9a066',hp:100,r:58,spd:9,cd:4,d:'Lancia un boomerang che va e torna, colpendo all\'andata e al ritorno.'},
- {id:'squid',n:'Calamaro',c:'#7a5cff',hp:100,r:58,spd:9,cd:4,d:'Spruzza inchiostro: chi viene colpito fa metà danni per 3 secondi.'},
- {id:'copier',n:'Fotocopia',c:'#e8e8e8',hp:100,r:56,spd:9,cd:5,d:'Stampa copie di carta di sé che fanno da esca e distraggono il nemico.'},
- {id:'tesla',n:'Tesla',c:'#4361ee',hp:95,r:56,spd:9,cd:4,d:'Fulmina il nemico più vicino a distanza, stordendolo un attimo.'},
- {id:'ice',n:'Ghiaccio',c:'#bde0fe',hp:110,r:58,spd:9,cd:6,d:'Quando colpisce congela il nemico per quasi un secondo.'},
- {id:'volcano',n:'Vulcano',c:'#9d0208',hp:105,r:58,spd:8.5,cd:4,d:'Erutta lapilli che piovono nell\'arena e lasciano pozze di lava.'},
- {id:'medic',n:'Medico',c:'#f8f9fa',hp:100,r:58,spd:9,cd:4,d:'Si cura continuamente e lancia siringhe avvelenate.'},
- {id:'snail',n:'Lumaca',c:'#a3b18a',hp:140,r:60,spd:6,cd:7,d:'Lentissima ma col guscio: lascia bava che rallenta e subisce meno dai proiettili.'},
- {id:'bubble',n:'Bolla',c:'#9be7ff',hp:100,r:58,spd:9,cd:5,d:'Si chiude in una bolla che para completamente un colpo, poi la ricrea.'},
- {id:'top',n:'Trottola',c:'#ef476f',hp:100,r:56,spd:9,cd:3,d:'Gira sempre più veloce e fa sempre più male, finché le gira la testa e cade.'},
- {id:'egg',n:'Uovo',c:'#fff1d0',hp:100,r:56,spd:8.5,cd:4,d:'Quando si rompe nasce un pulcino arrabbiato che continua a combattere.'},
- {id:'mine',n:'Mina',c:'#495057',hp:100,r:58,spd:9,cd:4,d:'Semina mine che esplodono quando il nemico ci passa sopra.'},
- {id:'archer',n:'Arciere',c:'#606c38',hp:95,r:58,spd:9,cd:4,d:'Fa piovere frecce dove si trova il nemico, dopo un attimo di preavviso.'},
- {id:'mummy',n:'Mummia',c:'#e9dcc9',hp:100,r:58,spd:8.5,cd:5,d:'Lancia bende che legano il nemico e lo tirano verso di sé.'},
- {id:'octopus',n:'Polpo',c:'#e76f51',hp:100,r:58,spd:8.5,cd:4,d:'Con i tentacoli stritola chi gli sta vicino e lo rallenta.'},
- {id:'plant',n:'Pianta carnivora',c:'#2a9d8f',hp:115,r:58,spd:9,cd:4,d:'Ogni tanto mette radici e morde con forza chi le passa vicino.'},
- {id:'chameleon',n:'Camaleonte',c:'#80b918',hp:100,r:56,spd:10,cd:8,d:'Quasi invisibile: le abilità nemiche la vedono solo da vicino.'},
- {id:'alarm',n:'Sveglia',c:'#ffd60a',hp:100,r:58,spd:9,cd:6,d:'Suona a intervalli: chi è vicino resta stordito dal DRIIIN.'},
- {id:'coin',n:'Testa o croce',c:'#e9c46a',hp:100,r:58,spd:9,cd:6,d:'A ogni colpo lancia una moneta: testa fa il triplo, croce non fa niente.'},
- {id:'pirate',n:'Pirata',c:'#6d4c41',hp:100,r:58,spd:9,cd:4,d:'Spara bordate di cannone dai due fianchi.'},
- {id:'robot',n:'Robot',c:'#adb5bd',hp:100,r:58,spd:9,cd:4,d:'Spara raffiche di laser finché si surriscalda e deve fermarsi.'},
- {id:'jelly',n:'Medusa',c:'#ffafcc',hp:105,r:58,spd:8.5,cd:5,d:'Chi le sta vicino viene punto e avvelenato; il suo tocco stordisce.'},
- {id:'coffee',n:'Caffeina',c:'#6f4518',hp:100,r:56,spd:8.5,cd:6,d:'Accelera sempre di più finché crolla per il calo di caffeina.'},
- {id:'panda',n:'Panda',c:'#f1f1f1',hp:110,r:60,spd:8.5,cd:5,d:'Fa pisolini che lo curano, poi si sveglia di cattivo umore e picchia forte.'},
- {id:'penguin',n:'Pinguino',c:'#1d3557',hp:130,r:56,spd:8.5,cd:7,d:'Lascia una scia di ghiaccio: lui ci scivola velocissimo, il nemico ci resta impacciato.'},
- {id:'turtle',n:'Tartaruga',c:'#588157',hp:120,r:58,spd:8.5,cd:5,d:'Quando la colpiscono si chiude nel guscio, invulnerabile, e parte a trottola.'},
- {id:'tornado',n:'Tornado',c:'#8ecae6',hp:100,r:58,spd:9,cd:4,d:'Evoca tornado che vagano per l\'arena e scaraventano il nemico.'},
- {id:'football',n:'Pallone',c:'#ffffff',hp:100,r:58,spd:9,cd:4,d:'Calcia palloni che rimbalzano sui muri prima di colpire.'},
- {id:'popcorn',n:'Popcorn',c:'#fff3b0',hp:100,r:58,spd:9,cd:4,d:'Si scalda e scoppia sparando chicchi in tutte le direzioni.'},
- {id:'shadow',n:'Ombra',c:'#3c096c',hp:95,r:56,spd:9.5,cd:4,d:'La sua ombra la segue a un secondo e mezzo di distanza e ferisce chi tocca.'},
- {id:'rps',n:'Carta forbice sasso',c:'#f4a261',hp:105,r:58,spd:9,cd:5,d:'Cambia forma ogni 2 secondi: sasso picchia, carta immobilizza, forbice taglia. Contro un\'altra morra vince chi batte l\'altra forma.'},
- {id:'nervous',n:'Nervosa',c:'#c9ada7',hp:115,r:58,spd:8.5,cd:5,d:'Ogni colpo che subisce ha il 20% di farla arrabbiare: per 4 secondi va veloce e picchia fortissimo.'},
- {id:'gunslinger',n:'Pistolero',c:'#a0522d',hp:100,r:58,spd:9,cd:4,d:'Spara sei colpi a raffica, non molto precisi, poi deve ricaricare.'},
- {id:'parry',n:'Parata',c:'#e0e1dd',hp:100,r:58,spd:9,cd:4,d:'A intervalli si illumina: se la colpiscono in quel momento para e restituisce il colpo.'},
- {id:'immobile',n:'Immobile',c:'#6c757d',hp:110,r:66,spd:0,cd:7,d:'Non si muove mai. È un muro: chi la urta rimbalza, e ogni tanto manda un\'onda d\'urto.'},
- {id:'sniper',n:'Cecchino',c:'#283618',hp:95,r:56,spd:9,cd:3,d:'Prende la mira col mirino laser, poi spara un colpo velocissimo e potente.'},
- {id:'glitch',n:'Glitch',c:'#00f5d4',hp:110,r:58,spd:9,cd:4,d:'Si teletrasporta a scatti, a volte manda in lag il nemico, e i suoi colpi fanno danni a caso.'},
- {id:'timestop',n:'Ferma tempo',c:'#ffd700',hp:100,r:58,spd:9,cd:4,d:'Ogni tanto ferma il tempo: il nemico si blocca e lei piazza coltelli che partono quando il tempo riparte.'},
- {id:'crafter',n:'Crafting',c:'#8d6e63',hp:100,r:58,spd:9,cd:4,d:'Raccoglie legno, pietra e ferro per costruire spada, fionda, piccone o armatura.'},
- {id:'shy',n:'Timida',c:'#ffc8dd',hp:100,r:56,spd:9.5,cd:4,d:'Scappa dal nemico, ma se la mettono all\'angolo tira schiaffi tremendi.'},
- {id:'wwe',n:'Wrestler',c:'#d00000',hp:110,r:60,spd:8.5,cd:4,d:'Quando afferra il nemico gli fa una supplex spettacolare che fa tremare l\'arena.'},
- {id:'dj',n:'DJ',c:'#9d4edd',hp:100,r:58,spd:9,cd:4,d:'Va a tempo di musica: a ogni quarto battito fa partire il drop, un\'onda che colpisce e spinge via.'},
- {id:'sticker',n:'Figurina',c:'#f4a261',hp:125,r:58,spd:9,cd:4,d:'Ogni 4 secondi si attacca la figurina del nemico: per 3,5 secondi usa anche il suo potere.'},
- {id:'pizza',n:'Pizza',c:'#e9c46a',hp:105,r:58,spd:8.5,cd:4,d:'Semina tranci di pizza: se li mangia si cura, il nemico che li tocca si scotta col peperoncino.'},
- {id:'pinata',n:'Pignatta',c:'#ff70a6',hp:160,r:60,spd:8,cd:4,d:'Quando la colpiscono perde caramelle che curano chi le prende per primo. Se scoppia, pioggia di dolci esplosivi.'},
- {id:'nuke',n:'Nucleare',c:'#9ef01a',hp:140,r:58,spd:8.5,cd:2.5,d:'Ha un conto alla rovescia di 32 secondi: se è ancora viva allo zero esplode e la sua squadra vince. Va abbattuta in tempo.'},
- {id:'yoyo',n:'Yo-yo',c:'#00b4d8',hp:100,r:56,spd:9,cd:4,d:'Fa girare lo yo-yo intorno a sé per 2,5 secondi, poi riprende fiato un attimo. Colpisce e spinge chi tocca.'},
- {id:'chess',n:'Scacchi',c:'#efe6d2',hp:110,r:56,spd:8.5,cd:3,d:'Ogni 2 secondi e mezzo fa apparire un pezzo sulla scacchiera che attacca lungo le sue mosse: torre in linea retta, alfiere in diagonale, cavallo a L, regina ovunque. Tre pezzi diversi sullo stesso nemico: Scacco matto.'},
- {id:'harpoon',n:'Arpione',c:'#2a9d8f',hp:120,r:58,spd:8.5,cd:4,d:'Spara un arpione: se aggancia, tira il nemico a sé, lo fa roteare e lo scaglia contro il muro per uno Schianto.'},
- {id:'potion',n:'Pozioni',c:'#9d4edd',hp:105,r:56,spd:8.5,cd:3,d:'Lancia pozioni a caso che lasciano zone di fuoco, veleno, gelo o gravità, oppure oro che cura lei. Ogni quarta pozione è un Calderone: due zone insieme.'},
- {id:'ascend',n:'Ascesa',c:'#fff1b8',hp:125,r:58,spd:8,cd:3.5,d:'Più colpi prende, più sale di livello (fino al V): ogni livello la cura, la rende più veloce e più forte. Al V diventa Forma divina e fa piovere raggi di luce.'},
- {id:'train',n:'Capotreno',c:'#c1121f',hp:110,r:56,spd:9,cd:3,d:'Ogni rimbalzo sul muro posa un binario: al terzo arriva un treno che attraversa il campo e travolge chi incontra.'},
- {id:'fib',n:'Fibonacci',c:'#e9c46a',hp:110,r:56,spd:11,cd:3,d:'I colpi a contatto seguono la sequenza 1, 1, 2, 3, 5, 8, 13, 21. Dopo il 21 scatena la Spirale aurea. Se resta 7 secondi senza colpire, ricomincia da capo.'},
- {id:'snake',n:'Serpente',c:'#55a630',hp:110,r:54,spd:9.5,cd:3,d:'Si trascina una coda che cresce col tempo e ferisce chi la tocca. Quando è lunghissima si morde la coda: un anello che intrappola il nemico.'},
- {id:'fortress',n:'Fortezza',c:'#8d99ae',hp:120,r:58,spd:8,cd:3,d:'Ogni rimbalzo sul muro costruisce una torretta che spara (massimo 3). Alla terza torretta: Fuoco a volontà, una raffica da tutte le torri.'},
- {id:'d20',n:'D20',c:'#06d6a0',hp:105,r:56,spd:8.5,cd:3,d:'Lancia un dado verso il nemico: esplode facendo danni pari al numero uscito. Con un 20 cade un meteorite, con un 1 si fa male da sola.'},
- {id:'eclipse',n:'Eclissi',c:'#14213d',hp:110,r:56,spd:8.5,cd:3.5,d:'Ogni 15 secondi spegne la luce per 4 secondi: lei diventa veloce e colpisce più forte, i nemici sono lenti e prendono danni al buio.'},
- {id:'lance',n:'Lanciere',c:'#adb5bd',hp:115,r:56,spd:8.5,cd:3,d:'Prende la mira e carica con la lancia: se colpisce, scaglia il nemico. Se il nemico sbatte contro un muro resta Impalato.'},
- {id:'drift',n:'Macchina drift',c:'#ff006e',hp:115,r:56,spd:10,cd:3.5,d:'Drifta in tondo lasciando sgommate, chiude il Donut con un\'onda d\'urto e poi parte col nitro verso il nemico.'},
- {id:'frog',n:'Rana',c:'#70e000',hp:120,r:58,spd:8,cd:3,d:'Spara la lingua: se ti prende ti ingoia e ti mastica per qualche secondo, poi ti sputa lontano.'},
- {id:'weaver',n:'Tessitrice',c:'#cdb4db',hp:105,r:54,spd:9,cd:3,d:'Tende fili di ragnatela tra i muri che tocca: chi li attraversa rallenta e prende danni. Con 4 fili la tela è completa e vibra.'},
- {id:'horde',n:'Orda',c:'#bc6c25',hp:160,r:60,spd:9,cd:3.5,d:'Non è una palla sola: entra in campo divisa in sei palline che inseguono il nemico. L\'ultima rimasta si infuria.'},
+ {id:'axe',n:'Ascia',c:'#e8553b',hp:103,r:58,spd:9,cd:3.22,d:'Una lama le ruota intorno e accelera quando la vita cala.'},
+ {id:'glass',n:'Vetro',c:'#9fe6f2',hp:99,r:56,spd:9.5,cd:4.37,d:'A ogni rimbalzo sparge 3 schegge taglienti.'},
+ {id:'charge',n:'Carica',c:'#f2b430',hp:96,r:58,spd:9,cd:0.0,d:'Più a lungo non colpisce, più forte sarà il prossimo colpo.'},
+ {id:'poison',n:'Spina velenosa',c:'#86c440',hp:104,r:58,spd:9,cd:4.34,d:'Pianta spine avvelenate sui muri che tocca.'},
+ {id:'spider',n:'Ragno',c:'#5b4f66',hp:100,r:58,spd:9,cd:4.0,d:'Semina ragnatele che rallentano chi ci passa.'},
+ {id:'shackle',n:'Catene',c:'#6f80a8',hp:99,r:58,spd:8.5,cd:3.93,d:'Piazza trappole che bloccano il nemico sul posto.'},
+ {id:'hive',n:'Alveare',c:'#f7d420',hp:89,r:58,spd:8.5,cd:2.56,d:'Lancia api a ricerca che avvelenano.'},
+ {id:'burst',n:'Esplosiva',c:'#ff7a1a',hp:104,r:58,spd:8.5,cd:4.39,d:'Esplode a intervalli e colpisce tutto nel raggio.'},
+ {id:'vamp',n:'Vampiro',c:'#a3203f',hp:96,r:58,spd:9.5,cd:7.2,d:'Colpi a contatto forti che la curano.'},
+ {id:'tank',n:'Corazzata',c:'#77708a',hp:129,r:68,spd:6.5,cd:5.9,d:'Tanta vita, lenta, subisce il 20% di danni in meno.'},
+ {id:'bolt',n:'Fulmine',c:'#4cc9f0',hp:96,r:50,spd:13,cd:9.23,d:'Piccola e velocissima.'},
+ {id:'thorn',n:'Rovo',c:'#3f8f5f',hp:113,r:58,spd:8.5,cd:5.31,d:'Rimanda all\'attaccante parte dei danni subiti.'},
+ {id:'cell',n:'Cellula',c:'#b9ec5c',hp:102,r:60,spd:8.5,cd:5.26,d:'Si divide in due ogni pochi secondi, e così le sue copie (vita divisa a metà).'},
+ {id:'laser',n:'Super laser',c:'#d63a7a',hp:104,r:58,spd:8,cd:3.28,d:'Carica lentamente un raggio che attraversa l\'arena e fa malissimo. Per sparare si ferma e mira dove si trovava il nemico: si può schivare.'},
+ {id:'gamble',n:'Gambling',c:'#1f9e5f',hp:96,r:58,spd:9,cd:2.75,d:'Raccoglie monete sparse per girare la slot: col jackpot spara una pioggia di monete.'},
+ {id:'roger',n:'Roger',c:'#c08040',hp:98,r:58,spd:9,cd:2.89,d:'Se si trova alle spalle del nemico, gli spara con la pistola.'},
+ {id:'ghost',n:'Fantasma',c:'#e9ecf7',hp:80,r:58,spd:9,cd:7.42,d:'Trapassa le altre palle e fa danno mentre le attraversa: i colpi a contatto le fanno solo metà danno.'},
+ {id:'magnet',n:'Calamita',c:'#d9363e',hp:101,r:58,spd:8.5,cd:8.2,d:'Attira il nemico verso di sé: gli scontri diventano inevitabili.'},
+ {id:'banana',n:'Banana',c:'#6b4423',hp:100,r:58,spd:9,cd:4.0,d:'Semina bucce: chi scivola gira come una trottola fuori controllo.'},
+ {id:'mimo',n:'Mimo',c:'#f4f4f4',hp:121,r:58,spd:9,cd:4.4,d:'All\'inizio del round copia statistiche e abilità della palla avversaria.'},
+ {id:'potato',n:'Patata bollente',c:'#b5835a',hp:118,r:58,spd:9,cd:5.64,d:'Ha una patata che scoppia dopo 3,5 secondi: a ogni scontro passa a chi viene toccato.'},
+ {id:'mirror',n:'Specchio',c:'#c9d1dc',hp:122,r:58,spd:8.5,cd:7.46,d:'Rimanda indietro circa un proiettile nemico su tre, che diventa suo.'},
+ {id:'pong',n:'Ping pong',c:'#ff9a3c',hp:95,r:54,spd:9,cd:2.67,d:'Accelera a ogni rimbalzo sul muro e colpisce più forte quanto più va veloce.'},
+ {id:'nonna',n:'Nonna',c:'#b58fd1',hp:95,r:58,spd:8.5,cd:2.69,d:'Lancia la ciabatta a ricerca: fa male e stordisce.'},
+ {id:'knight',n:'Cavallo',c:'#2f2f3a',hp:102,r:58,spd:8.5,cd:3.14,d:'Ogni tanto salta a L verso il nemico, schiacciandolo se ci atterra sopra.'},
+ {id:'zombie',n:'Zombie',c:'#7d9a6a',hp:97,r:58,spd:8.5,cd:5.25,d:'Quando muore si rialza una volta con il 70% della vita.'},
+ {id:'dragon',n:'Drago',c:'#1f8a70',hp:102,r:58,spd:9,cd:3.1,d:'Lascia una scia di fuoco che brucia chi la attraversa.'},
+ {id:'cat',n:'Gatto',c:'#f2a65a',hp:99,r:56,spd:9.5,cd:4.38,d:'Ogni 2 secondi fa un balzo sul nemico e lo graffia. Cade sempre in piedi: niente rallentamenti né scivoloni.'},
+ {id:'hole',n:'Buco nero',c:'#3b2a5c',hp:100,r:58,spd:8.5,cd:4.0,d:'Apre buchi neri nell\'arena che risucchiano il nemico e ingoiano i suoi proiettili.'},
+ {id:'glutton',n:'Ciccio',c:'#ff8fab',hp:83,r:54,spd:9.5,cd:3.35,d:'Mangia il cibo che compare in giro e ingrassa: più grosso, più vita, più forte, più lento.'},
+ {id:'sub',n:'Sottomarino',c:'#f2c230',hp:95,r:58,spd:8.5,cd:3.58,d:'Si immerge a intervalli: sott\'acqua è intoccabile. Quando riemerge lancia due siluri.'},
+ {id:'twins',n:'Gemelle',c:'#ff6fb5',hp:71,r:46,spd:9.5,cd:5.12,d:'Due palle piccole insieme (70 HP ciascuna). Se una cade, l\'altra si infuria: più veloce e colpi doppi.'},
+ {id:'bigtank',n:'Carro armato',c:'#5d6e3c',hp:114,r:74,spd:3,cd:3.91,d:'Lentissimo e enorme. Il cannone segue il nemico e spara proiettili esplosivi.'},
+ {id:'puffer',n:'Pesce palla',c:'#9bd0e6',hp:100,r:54,spd:9,cd:4.0,d:'Ogni 3 secondi si gonfia di spine: diventa enorme e i suoi colpi fanno il triplo.'},
+ {id:'mage',n:'Mago',c:'#4b3fa8',hp:90,r:58,spd:9,cd:3.5,d:'Ogni pochi secondi scambia posto col nemico e gli ruba vita.'},
+ {id:'gum',n:'Chewing gum',c:'#ff7eb6',hp:102,r:58,spd:9,cd:3.13,d:'Quando colpisce si appiccica al nemico: lo trascina con sé e lo mastica.'},
+ {id:'disco',n:'Discoteca',c:'#c0c8d8',hp:104,r:58,spd:8.5,cd:4.38,d:'Quattro fasci di luce colorata ruotano intorno a lei e bruciano chi toccano.'},
+ {id:'firecracker',n:'Petardo',c:'#e63946',hp:109,r:56,spd:10,cd:7.26,d:'Quando muore esplode in un enorme botto che può ribaltare il round.'},
+ {id:'snow',n:'Palla di neve',c:'#eef6ff',hp:117,r:50,spd:9,cd:3.44,d:'Rotolando diventa sempre più grossa e pesante: il colpo fa male in base alla taglia.'},
+ {id:'shroom',n:'Fungo',c:'#d64545',hp:101,r:58,spd:8.5,cd:4.13,d:'Rilascia nuvole di spore: chi le respira va in confusione e cambia direzione a caso.'},
+ {id:'bowling',n:'Bowling',c:'#2b2d42',hp:106,r:60,spd:8,cd:5.09,d:'Lancia il nemico come un birillo: se sbatte contro un muro, strike e danni extra.'},
+ {id:'clown',n:'Clown',c:'#ffd6e0',hp:101,r:58,spd:9,cd:4.08,d:'Suona la trombetta: chi è vicino si spaventa, fa danno e scappa nella direzione opposta.'},
+ {id:'ninja',n:'Ninja',c:'#22223b',hp:92,r:54,spd:10.5,cd:4.16,d:'Lancia raffiche di 3 shuriken verso il nemico.'},
+ {id:'boomerang',n:'Boomerang',c:'#d9a066',hp:102,r:58,spd:9,cd:4.14,d:'Lancia un boomerang che va e torna, colpendo all\'andata e al ritorno.'},
+ {id:'squid',n:'Calamaro',c:'#7a5cff',hp:100,r:58,spd:9,cd:3.97,d:'Spruzza inchiostro: chi viene colpito fa metà danni per 3 secondi.'},
+ {id:'copier',n:'Fotocopia',c:'#e8e8e8',hp:97,r:56,spd:9,cd:4.63,d:'Stampa copie di carta di sé che fanno da esca e distraggono il nemico.'},
+ {id:'tesla',n:'Tesla',c:'#4361ee',hp:97,r:56,spd:9,cd:4.2,d:'Fulmina il nemico più vicino a distanza, stordendolo un attimo.'},
+ {id:'ice',n:'Ghiaccio',c:'#bde0fe',hp:112,r:58,spd:9,cd:6.19,d:'Quando colpisce congela il nemico per quasi un secondo.'},
+ {id:'volcano',n:'Vulcano',c:'#9d0208',hp:96,r:58,spd:8.5,cd:3.26,d:'Erutta lapilli che piovono nell\'arena e lasciano pozze di lava.'},
+ {id:'medic',n:'Medico',c:'#f8f9fa',hp:95,r:58,spd:9,cd:3.54,d:'Si cura continuamente e lancia siringhe avvelenate.'},
+ {id:'snail',n:'Lumaca',c:'#a3b18a',hp:140,r:60,spd:6,cd:7.01,d:'Lentissima ma col guscio: lascia bava che rallenta e subisce meno dai proiettili.'},
+ {id:'bubble',n:'Bolla',c:'#9be7ff',hp:103,r:58,spd:9,cd:5.32,d:'Si chiude in una bolla che para completamente un colpo, poi la ricrea.'},
+ {id:'top',n:'Trottola',c:'#ef476f',hp:107,r:56,spd:9,cd:3.49,d:'Gira sempre più veloce e fa sempre più male, finché le gira la testa e cade.'},
+ {id:'egg',n:'Uovo',c:'#fff1d0',hp:101,r:56,spd:8.5,cd:4.12,d:'Quando si rompe nasce un pulcino arrabbiato che continua a combattere.'},
+ {id:'mine',n:'Mina',c:'#495057',hp:94,r:58,spd:9,cd:3.43,d:'Semina mine che esplodono quando il nemico ci passa sopra.'},
+ {id:'archer',n:'Arciere',c:'#606c38',hp:95,r:58,spd:9,cd:4.0,d:'Fa piovere frecce dove si trova il nemico, dopo un attimo di preavviso.'},
+ {id:'mummy',n:'Mummia',c:'#e9dcc9',hp:101,r:58,spd:8.5,cd:5.09,d:'Lancia bende che legano il nemico e lo tirano verso di sé.'},
+ {id:'octopus',n:'Polpo',c:'#e76f51',hp:102,r:58,spd:8.5,cd:4.14,d:'Con i tentacoli stritola chi gli sta vicino e lo rallenta.'},
+ {id:'plant',n:'Pianta carnivora',c:'#2a9d8f',hp:115,r:58,spd:9,cd:3.98,d:'Ogni tanto mette radici e morde con forza chi le passa vicino.'},
+ {id:'chameleon',n:'Camaleonte',c:'#80b918',hp:103,r:56,spd:10,cd:8.48,d:'Quasi invisibile: le abilità nemiche la vedono solo da vicino.'},
+ {id:'alarm',n:'Sveglia',c:'#ffd60a',hp:103,r:58,spd:9,cd:6.46,d:'Suona a intervalli: chi è vicino resta stordito dal DRIIIN.'},
+ {id:'coin',n:'Testa o croce',c:'#e9c46a',hp:102,r:58,spd:9,cd:6.23,d:'A ogni colpo lancia una moneta: testa fa il triplo, croce non fa niente.'},
+ {id:'pirate',n:'Pirata',c:'#6d4c41',hp:96,r:58,spd:9,cd:3.68,d:'Spara bordate di cannone dai due fianchi.'},
+ {id:'robot',n:'Robot',c:'#adb5bd',hp:99,r:58,spd:9,cd:3.88,d:'Spara raffiche di laser finché si surriscalda e deve fermarsi.'},
+ {id:'jelly',n:'Medusa',c:'#ffafcc',hp:110,r:58,spd:8.5,cd:5.51,d:'Chi le sta vicino viene punto e avvelenato; il suo tocco stordisce.'},
+ {id:'coffee',n:'Caffeina',c:'#6f4518',hp:99,r:56,spd:8.5,cd:5.93,d:'Accelera sempre di più finché crolla per il calo di caffeina.'},
+ {id:'panda',n:'Panda',c:'#f1f1f1',hp:110,r:60,spd:8.5,cd:4.97,d:'Fa pisolini che lo curano, poi si sveglia di cattivo umore e picchia forte.'},
+ {id:'penguin',n:'Pinguino',c:'#1d3557',hp:130,r:56,spd:8.5,cd:7.02,d:'Lascia una scia di ghiaccio: lui ci scivola velocissimo, il nemico ci resta impacciato.'},
+ {id:'turtle',n:'Tartaruga',c:'#588157',hp:124,r:58,spd:8.5,cd:5.35,d:'Quando la colpiscono si chiude nel guscio, invulnerabile, e parte a trottola.'},
+ {id:'tornado',n:'Tornado',c:'#8ecae6',hp:99,r:58,spd:9,cd:3.95,d:'Evoca tornado che vagano per l\'arena e scaraventano il nemico.'},
+ {id:'football',n:'Pallone',c:'#ffffff',hp:97,r:58,spd:9,cd:3.73,d:'Calcia palloni che rimbalzano sui muri prima di colpire.'},
+ {id:'popcorn',n:'Popcorn',c:'#fff3b0',hp:98,r:58,spd:9,cd:3.85,d:'Si scalda e scoppia sparando chicchi in tutte le direzioni.'},
+ {id:'shadow',n:'Ombra',c:'#3c096c',hp:102,r:56,spd:9.5,cd:4.68,d:'La sua ombra la segue a un secondo e mezzo di distanza e ferisce chi tocca.'},
+ {id:'rps',n:'Carta forbice sasso',c:'#f4a261',hp:108,r:58,spd:9,cd:5.33,d:'Cambia forma ogni 2 secondi: sasso picchia, carta immobilizza, forbice taglia. Contro un\'altra morra vince chi batte l\'altra forma.'},
+ {id:'nervous',n:'Nervosa',c:'#c9ada7',hp:118,r:58,spd:8.5,cd:5.24,d:'Ogni colpo che subisce ha il 20% di farla arrabbiare: per 4 secondi va veloce e picchia fortissimo.'},
+ {id:'gunslinger',n:'Pistolero',c:'#a0522d',hp:98,r:58,spd:9,cd:3.86,d:'Spara sei colpi a raffica, non molto precisi, poi deve ricaricare.'},
+ {id:'parry',n:'Parata',c:'#e0e1dd',hp:104,r:58,spd:9,cd:4.35,d:'A intervalli si illumina: se la colpiscono in quel momento para e restituisce il colpo.'},
+ {id:'immobile',n:'Immobile',c:'#6c757d',hp:109,r:66,spd:0,cd:6.87,d:'Non si muove mai. È un muro: chi la urta rimbalza, e ogni tanto manda un\'onda d\'urto.'},
+ {id:'sniper',n:'Cecchino',c:'#283618',hp:92,r:56,spd:9,cd:2.76,d:'Prende la mira col mirino laser, poi spara un colpo velocissimo e potente.'},
+ {id:'glitch',n:'Glitch',c:'#00f5d4',hp:105,r:58,spd:9,cd:3.63,d:'Si teletrasporta a scatti, a volte manda in lag il nemico, e i suoi colpi fanno danni a caso.'},
+ {id:'timestop',n:'Ferma tempo',c:'#ffd700',hp:102,r:58,spd:9,cd:4.15,d:'Ogni tanto ferma il tempo: il nemico si blocca e lei piazza coltelli che partono quando il tempo riparte.'},
+ {id:'crafter',n:'Crafting',c:'#8d6e63',hp:96,r:58,spd:9,cd:3.64,d:'Raccoglie legno, pietra e ferro per costruire spada, fionda, piccone o armatura.'},
+ {id:'shy',n:'Timida',c:'#ffc8dd',hp:99,r:56,spd:9.5,cd:3.92,d:'Scappa dal nemico, ma se la mettono all\'angolo tira schiaffi tremendi.'},
+ {id:'wwe',n:'Wrestler',c:'#d00000',hp:111,r:60,spd:8.5,cd:4.12,d:'Quando afferra il nemico gli fa una supplex spettacolare che fa tremare l\'arena.'},
+ {id:'dj',n:'DJ',c:'#9d4edd',hp:101,r:58,spd:9,cd:4.05,d:'Va a tempo di musica: a ogni quarto battito fa partire il drop, un\'onda che colpisce e spinge via.'},
+ {id:'sticker',n:'Figurina',c:'#f4a261',hp:130,r:58,spd:9,cd:4.38,d:'Ogni 4 secondi si attacca la figurina del nemico: per 3,5 secondi usa anche il suo potere.'},
+ {id:'pizza',n:'Pizza',c:'#e9c46a',hp:101,r:58,spd:8.5,cd:3.68,d:'Semina tranci di pizza: se li mangia si cura, il nemico che li tocca si scotta col peperoncino.'},
+ {id:'pinata',n:'Pignatta',c:'#ff70a6',hp:165,r:60,spd:8,cd:4.25,d:'Quando la colpiscono perde caramelle che curano chi le prende per primo. Se scoppia, pioggia di dolci esplosivi.'},
+ {id:'nuke',n:'Nucleare',c:'#9ef01a',hp:103,r:58,spd:8.5,cd:1.03,d:'Ha un conto alla rovescia di 32 secondi: se è ancora viva allo zero esplode e la sua squadra vince. Va abbattuta in tempo.'},
+ {id:'yoyo',n:'Yo-yo',c:'#00b4d8',hp:104,r:56,spd:9,cd:4.39,d:'Fa girare lo yo-yo intorno a sé per 2,5 secondi, poi riprende fiato un attimo. Colpisce e spinge chi tocca.'},
+ {id:'chess',n:'Scacchi',c:'#efe6d2',hp:107,r:56,spd:8.5,cd:2.83,d:'Ogni 2 secondi e mezzo fa apparire un pezzo sulla scacchiera che attacca lungo le sue mosse: torre in linea retta, alfiere in diagonale, cavallo a L, regina ovunque. Tre pezzi diversi sullo stesso nemico: Scacco matto.'},
+ {id:'harpoon',n:'Arpione',c:'#2a9d8f',hp:123,r:58,spd:8.5,cd:4.22,d:'Spara un arpione: se aggancia, tira il nemico a sé, lo fa roteare e lo scaglia contro il muro per uno Schianto.'},
+ {id:'potion',n:'Pozioni',c:'#9d4edd',hp:102,r:56,spd:8.5,cd:2.8,d:'Lancia pozioni a caso che lasciano zone di fuoco, veleno, gelo o gravità, oppure oro che cura lei. Ogni quarta pozione è un Calderone: due zone insieme.'},
+ {id:'ascend',n:'Ascesa',c:'#fff1b8',hp:126,r:58,spd:8,cd:3.54,d:'Più colpi prende, più sale di livello (fino al V): ogni livello la cura, la rende più veloce e più forte. Al V diventa Forma divina e fa piovere raggi di luce.'},
+ {id:'train',n:'Capotreno',c:'#c1121f',hp:110,r:56,spd:9,cd:3.0,d:'Ogni rimbalzo sul muro posa un binario: al terzo arriva un treno che attraversa il campo e travolge chi incontra.'},
+ {id:'fib',n:'Fibonacci',c:'#e9c46a',hp:115,r:56,spd:11,cd:3.29,d:'I colpi a contatto seguono la sequenza 1, 1, 2, 3, 5, 8, 13, 21. Dopo il 21 scatena la Spirale aurea. Se resta 7 secondi senza colpire, ricomincia da capo.'},
+ {id:'snake',n:'Serpente',c:'#55a630',hp:106,r:54,spd:9.5,cd:2.77,d:'Si trascina una coda che cresce col tempo e ferisce chi la tocca. Quando è lunghissima si morde la coda: un anello che intrappola il nemico.'},
+ {id:'fortress',n:'Fortezza',c:'#8d99ae',hp:115,r:58,spd:8,cd:2.73,d:'Ogni rimbalzo sul muro costruisce una torretta che spara (massimo 3). Alla terza torretta: Fuoco a volontà, una raffica da tutte le torri.'},
+ {id:'d20',n:'D20',c:'#06d6a0',hp:103,r:56,spd:8.5,cd:2.86,d:'Lancia un dado verso il nemico: esplode facendo danni pari al numero uscito. Con un 20 cade un meteorite, con un 1 si fa male da sola.'},
+ {id:'eclipse',n:'Eclissi',c:'#14213d',hp:106,r:56,spd:8.5,cd:3.23,d:'Ogni 15 secondi spegne la luce per 4 secondi: lei diventa veloce e colpisce più forte, i nemici sono lenti e prendono danni al buio.'},
+ {id:'lance',n:'Lanciere',c:'#adb5bd',hp:116,r:56,spd:8.5,cd:3.08,d:'Prende la mira e carica con la lancia: se colpisce, scaglia il nemico. Se il nemico sbatte contro un muro resta Impalato.'},
+ {id:'drift',n:'Macchina drift',c:'#ff006e',hp:117,r:56,spd:10,cd:3.66,d:'Drifta in tondo lasciando sgommate, chiude il Donut con un\'onda d\'urto e poi parte col nitro verso il nemico.'},
+ {id:'frog',n:'Rana',c:'#70e000',hp:120,r:58,spd:8,cd:3.0,d:'Spara la lingua: se ti prende ti ingoia e ti mastica per qualche secondo, poi ti sputa lontano.'},
+ {id:'weaver',n:'Tessitrice',c:'#cdb4db',hp:108,r:54,spd:9,cd:3.2,d:'Tende fili di ragnatela tra i muri che tocca: chi li attraversa rallenta e prende danni. Con 4 fili la tela è completa e vibra.'},
+ {id:'horde',n:'Orda',c:'#bc6c25',hp:165,r:60,spd:9,cd:3.74,d:'Non è una palla sola: entra in campo divisa in sei palline che inseguono il nemico. L\'ultima rimasta si infuria.'},
  {id:'boxer',n:'Pugile',c:'#d62828',hp:124,r:56,spd:9.5,cd:5.6,d:'Ogni quarto pugno è un montante: fa più del doppio dei danni e il nemico vola via.'},
  {id:'sling',n:'Fionda',c:'#a47148',hp:94,r:56,spd:9,cd:2.6,d:'Tira tre sassolini a ventaglio verso il nemico.'},
- {id:'hedgehog',n:'Riccio',c:'#8d6e63',hp:123,r:58,spd:8.5,cd:5.1,d:'Ogni tanto si chiude a palla: per 2 secondi gli aculei pungono chi è vicino e subisce metà danni.'},
- {id:'comet',n:'Cometa',c:'#ff9f1c',hp:117,r:54,spd:11,cd:4.6,d:'Lascia una scia di fuoco che brucia di più quanto più va veloce.'},
- {id:'handfan',n:'Ventaglio',c:'#b5e48c',hp:109,r:56,spd:9,cd:4.2,d:'Sventola un cono di vento: spinge via, rallenta e graffia.'},
- {id:'stone',n:'Sasso',c:'#7f8c8d',hp:131,r:70,spd:5.5,cd:5.0,d:'Lentissimo e pesante: non si fa spostare da niente e ogni colpo fa volare via.'},
- {id:'elastic',n:'Elastico',c:'#ff70a6',hp:103,r:56,spd:9,cd:3.7,d:'Si allunga fino al nemico e torna indietro di scatto: colpisce due volte da lontano.'},
- {id:'lantern',n:'Lanterna',c:'#ffd166',hp:118,r:56,spd:8.5,cd:5.6,d:'Illumina intorno a sé: i nemici nella luce scottano un po\' e subiscono il 25% di danni in più.'},
- {id:'bean',n:'Fagiolo saltellante',c:'#e76f51',hp:120,r:52,spd:10,cd:6.4,d:'Ogni secondo scatta in una direzione a caso. Imprevedibile.'},
- {id:'sponge',n:'Spugna',c:'#ffe066',hp:126,r:60,spd:8.5,cd:3.6,d:'Assorbe il 30% dei danni e quando è piena li strizza fuori in un\'onda.'},
- {id:'dart',n:'Dardo',c:'#6a4c93',hp:103,r:56,spd:9,cd:3.2,d:'Lancia un dardo lento che si pianta nel nemico ed esplode dopo quasi 2 secondi.'},
- {id:'sucker',n:'Ventosa',c:'#ef476f',hp:115,r:56,spd:9,cd:3.6,d:'Quando tocca si attacca al nemico e se lo trascina dietro per un po\'.'},
- {id:'matry',n:'Matrioska',c:'#e63946',hp:84,r:62,spd:8.5,cd:5.8,d:'Quando va KO ne esce una più piccola con metà vita. Fino a due volte.'},
- {id:'pendulum',n:'Pendolo',c:'#adb5bd',hp:121,r:58,spd:9.5,cd:5.3,d:'Oscilla accelerando e rallentando: se colpisce al massimo dello slancio stordisce.'},
- {id:'accord',n:'Fisarmonica',c:'#f4a261',hp:133,r:56,spd:8.5,cd:5.6,d:'Si gonfia e si sgonfia: quando è al massimo rilascia un\'onda d\'urto.'},
+ {id:'hedgehog',n:'Riccio',c:'#8d6e63',hp:125,r:58,spd:8.5,cd:5.2,d:'Ogni tanto si chiude a palla: per 2 secondi gli aculei pungono chi è vicino e subisce metà danni.'},
+ {id:'comet',n:'Cometa',c:'#ff9f1c',hp:119,r:54,spd:11,cd:4.7,d:'Lascia una scia di fuoco che brucia di più quanto più va veloce.'},
+ {id:'handfan',n:'Ventaglio',c:'#b5e48c',hp:110,r:56,spd:9,cd:4.3,d:'Sventola un cono di vento: spinge via, rallenta e graffia.'},
+ {id:'stone',n:'Sasso',c:'#7f8c8d',hp:130,r:70,spd:5.5,cd:4.9,d:'Lentissimo e pesante: non si fa spostare da niente e ogni colpo fa volare via.'},
+ {id:'elastic',n:'Elastico',c:'#ff70a6',hp:102,r:56,spd:9,cd:3.7,d:'Si allunga fino al nemico e torna indietro di scatto: colpisce due volte da lontano.'},
+ {id:'lantern',n:'Lanterna',c:'#ffd166',hp:119,r:56,spd:8.5,cd:5.7,d:'Illumina intorno a sé: i nemici nella luce scottano un po\' e subiscono il 25% di danni in più.'},
+ {id:'bean',n:'Fagiolo saltellante',c:'#e76f51',hp:122,r:52,spd:10,cd:6.6,d:'Ogni secondo scatta in una direzione a caso. Imprevedibile.'},
+ {id:'sponge',n:'Spugna',c:'#ffe066',hp:125,r:60,spd:8.5,cd:3.6,d:'Assorbe il 30% dei danni e quando è piena li strizza fuori in un\'onda.'},
+ {id:'dart',n:'Dardo',c:'#6a4c93',hp:104,r:56,spd:9,cd:3.3,d:'Lancia un dardo lento che si pianta nel nemico ed esplode dopo quasi 2 secondi.'},
+ {id:'sucker',n:'Ventosa',c:'#ef476f',hp:116,r:56,spd:9,cd:3.7,d:'Quando tocca si attacca al nemico e se lo trascina dietro per un po\'.'},
+ {id:'matry',n:'Matrioska',c:'#e63946',hp:83,r:62,spd:8.5,cd:5.7,d:'Quando va KO ne esce una più piccola con metà vita. Fino a due volte.'},
+ {id:'pendulum',n:'Pendolo',c:'#adb5bd',hp:122,r:58,spd:9.5,cd:5.4,d:'Oscilla accelerando e rallentando: se colpisce al massimo dello slancio stordisce.'},
+ {id:'accord',n:'Fisarmonica',c:'#f4a261',hp:131,r:56,spd:8.5,cd:5.5,d:'Si gonfia e si sgonfia: quando è al massimo rilascia un\'onda d\'urto.'},
  {id:'painter',n:'Pittore',c:'#4361ee',hp:120,r:56,spd:9,cd:5.1,d:'Dipinge pozze di colore: la blu rallenta i nemici, la rossa brucia, la gialla fa correre i suoi.'},
- {id:'umbrella',n:'Ombrello',c:'#8ecae6',hp:139,r:58,spd:8.5,cd:6.3,d:'Blocca i proiettili che arrivano dal lato del nemico più vicino.'},
+ {id:'umbrella',n:'Ombrello',c:'#8ecae6',hp:140,r:58,spd:8.5,cd:6.5,d:'Para spesso i proiettili che arrivano dal lato del nemico più vicino e risponde con uno schizzo.'},
  {id:'gong',n:'Gong',c:'#e9c46a',hp:132,r:62,spd:8,cd:5.3,d:'Se lo colpisci forte suona e stordisce tutti intorno, anche i suoi.'},
- {id:'squirrel',n:'Scoiattolo',c:'#bc6c25',hp:104,r:52,spd:10,cd:3.6,d:'Raccoglie le ghiande che spuntano nel campo: più ne ha, più spara veloce.'},
- {id:'thermo',n:'Termometro',c:'#e5383b',hp:112,r:54,spd:9,cd:4.4,d:'Nella prima metà dello scontro i suoi colpi congelano, nella seconda bruciano.'},
- {id:'wheel',n:'Ruota panoramica',c:'#4cc9f0',hp:98,r:60,spd:8.5,cd:2.6,d:'Ha 4 cabine e ognuna lascia una trappola diversa: ragnatela, catene, buccia e mina.'},
+ {id:'squirrel',n:'Scoiattolo',c:'#bc6c25',hp:101,r:52,spd:10,cd:3.5,d:'Raccoglie le ghiande che spuntano nel campo: più ne ha, più spara veloce.'},
+ {id:'thermo',n:'Termometro',c:'#e5383b',hp:110,r:54,spd:9,cd:4.3,d:'Nella prima metà dello scontro i suoi colpi congelano, nella seconda bruciano.'},
+ {id:'wheel',n:'Ruota panoramica',c:'#4cc9f0',hp:96,r:60,spd:8.5,cd:2.5,d:'Ha 4 cabine e ognuna lascia una trappola diversa: ragnatela, catene, buccia e mina.'},
  {id:'fworks',n:'Fuochi d\'artificio',c:'#9d4edd',hp:125,r:56,spd:9,cd:5.1,d:'Spara razzi in cielo che ricadono in punti a caso vicino al nemico.'},
  {id:'drum',n:'Tamburo',c:'#c1121f',hp:127,r:58,spd:8.5,cd:5.2,d:'A ogni colpo di tamburo i suoi accelerano e i nemici rallentano.'},
- {id:'origami',n:'Origami',c:'#f1faee',hp:125,r:54,spd:9.5,cd:5.9,d:'Si ripiega a turno in gru (veloce), rana (salta addosso) e stella (lama che gira).'},
+ {id:'origami',n:'Origami',c:'#f1faee',hp:125,r:54,spd:9.5,cd:6.0,d:'Si ripiega a turno in gru (veloce), rana (salta addosso) e stella (lama che gira).'},
  {id:'cactus',n:'Cactus',c:'#2d6a4f',hp:113,r:58,spd:8.5,cd:3.7,d:'A ogni rimbalzo lascia spine per terra: chi le pesta si avvelena.'},
- {id:'safe',n:'Cassaforte',c:'#495057',hp:128,r:62,spd:7.5,cd:5.7,d:'Ogni 10 secondi si blinda per 3: indistruttibile. Se la colpisci quando è aperta perde monete d\'oro.'},
- {id:'washer',n:'Lavatrice',c:'#a2d2ff',hp:139,r:62,spd:8,cd:5.1,d:'Fa la centrifuga: chi è vicino gira con lei e poi viene sparato via.'},
+ {id:'safe',n:'Cassaforte',c:'#495057',hp:126,r:62,spd:7.5,cd:5.5,d:'Ogni 10 secondi si blinda per 3: indistruttibile. Se la colpisci quando è aperta perde monete d\'oro.'},
+ {id:'washer',n:'Lavatrice',c:'#a2d2ff',hp:138,r:62,spd:8,cd:5.1,d:'Fa la centrifuga: chi è vicino gira con lei e poi viene sparato via.'},
  {id:'wifi',n:'Wi-Fi',c:'#00b4d8',hp:104,r:56,spd:9,cd:3.8,d:'Più il nemico è lontano, più va a scatti: lag, blocchi e danni da connessione.'},
- {id:'sock',n:'Calzino spaiato',c:'#ff99c8',hp:113,r:54,spd:10,cd:5.7,d:'Sparisce e riappare dall\'altra parte del campo cercando il gemello: il colpo dopo è a sorpresa.'},
+ {id:'sock',n:'Calzino spaiato',c:'#ff99c8',hp:114,r:54,spd:10,cd:5.8,d:'Sparisce e riappare dall\'altra parte del campo cercando il gemello: il colpo dopo è a sorpresa.'},
  {id:'toaster',n:'Tostapane',c:'#ced4da',hp:136,r:58,spd:8.5,cd:5.8,d:'Fa saltare due toast bollenti che ricadono sul nemico.'},
  {id:'lift',n:'Ascensore',c:'#6c757d',hp:115,r:58,spd:9,cd:4.2,d:'Apre due porte collegate: chi ci entra cambia piano. I nemici cadono e restano storditi.'},
- {id:'polaroid',n:'Polaroid',c:'#e0e1dd',hp:105,r:56,spd:9,cd:3.9,d:'Fotografa il nemico: dopo 3 secondi lo riporta dov\'era nella foto, stordito.'},
+ {id:'polaroid',n:'Polaroid',c:'#e0e1dd',hp:104,r:56,spd:9,cd:3.8,d:'Fotografa il nemico: dopo 3 secondi lo riporta dov\'era nella foto, stordito.'},
  {id:'micro',n:'Microonde',c:'#8d99ae',hp:118,r:58,spd:8.5,cd:4.5,d:'Accende una zona di cottura sul nemico: più ci resta, più scotta.'},
- {id:'abacus',n:'Pallottoliere',c:'#ffb703',hp:94,r:56,spd:9,cd:2.6,d:'Spara palline in fila: ogni decima è enorme e trapassa.'},
+ {id:'abacus',n:'Pallottoliere',c:'#ffb703',hp:93,r:56,spd:9,cd:2.5,d:'Spara palline in fila: ogni decima è enorme e trapassa.'},
  {id:'barber',n:'Barbiere',c:'#264653',hp:133,r:56,spd:9.5,cd:7.1,d:'I suoi colpi tolgono scudi, armature e potenziamenti, e fanno più male a chi li aveva.'},
  {id:'eraser',n:'Gomma da cancellare',c:'#ffafcc',hp:115,r:58,spd:9.5,cd:5.3,d:'Cancella trappole e zone nemiche: ogni cosa cancellata la rimpicciolisce e la rende più veloce.'},
- {id:'cuckoo',n:'Cucù',c:'#9c6644',hp:104,r:58,spd:8.5,cd:3.5,d:'Ogni 6 secondi esce l\'uccellino e becca il nemico più vicino, stordendolo.'},
- {id:'pencil',n:'Matita',c:'#ffd60a',hp:107,r:56,spd:9,cd:4.0,d:'Disegna muri temporanei dietro al nemico: ci rimbalza contro e torna indietro.'},
- {id:'fan',n:'Ventilatore',c:'#48cae4',hp:141,r:58,spd:8.5,cd:6.2,d:'Soffia sempre in una direzione che ruota piano: spinge i nemici e devia i loro proiettili.'},
- {id:'cooker',n:'Pentola a pressione',c:'#b0b7c3',hp:146,r:60,spd:8,cd:5.6,d:'Accumula pressione con i danni subiti: fischia ed esplode.'},
+ {id:'cuckoo',n:'Cucù',c:'#9c6644',hp:103,r:58,spd:8.5,cd:3.4,d:'Ogni 6 secondi esce l\'uccellino e becca il nemico più vicino, stordendolo.'},
+ {id:'pencil',n:'Matita',c:'#ffd60a',hp:106,r:56,spd:9,cd:4.0,d:'Disegna muri temporanei dietro al nemico: ci rimbalza contro e torna indietro.'},
+ {id:'fan',n:'Ventilatore',c:'#48cae4',hp:140,r:58,spd:8.5,cd:6.1,d:'Soffia sempre in una direzione che ruota piano: spinge i nemici e devia i loro proiettili.'},
+ {id:'cooker',n:'Pentola a pressione',c:'#b0b7c3',hp:148,r:60,spd:8,cd:5.7,d:'Accumula pressione con i danni subiti: fischia ed esplode.'},
  {id:'schrod',n:'Gatto di Schrödinger',c:'#6c584c',hp:119,r:56,spd:9.5,cd:6.2,d:'Quando va KO, una volta sola, ha il 50% di probabilità di tornare con tutta la vita.'},
- {id:'raincloud',n:'Nuvoletta',c:'#90a4ae',hp:108,r:56,spd:9,cd:4.1,d:'Una nuvola insegue il nemico: lo bagna e lo rallenta. I fulmini sui bagnati fanno doppio danno.'},
- {id:'keyhole',n:'Buco della serratura',c:'#b08968',hp:110,r:56,spd:9,cd:4.3,d:'Ruba un potere a caso al nemico e lo usa lei per 5 secondi.'},
- {id:'paradox',n:'Paradosso',c:'#b388ff',hp:110,r:56,spd:9,cd:4.9,d:'Quando rimbalza può riavvolgersi di un secondo, vita compresa.'},
- {id:'pixel',n:'Pixel',c:'#00f5d4',hp:107,r:56,spd:9.5,cd:4.6,d:'Si scompone in pixel che attaccano da soli, poi si ricompone e si cura per ognuno sopravvissuto.'},
- {id:'tutor',n:'Fantasma del tutorial',c:'#dee2e6',hp:112,r:56,spd:9,cd:4.9,d:'Pianta cartelli di consigli: bloccano i proiettili nemici e rallentano chi li tocca.'},
- {id:'bureau',n:'Burocrate',c:'#6b705c',hp:126,r:58,spd:8.5,cd:4.6,d:'Il primo colpo di ogni raffica nemica arriva in ritardo e ridotto. Ogni tanto timbra il nemico e lo blocca.'},
- {id:'square',n:'Palla quadrata',c:'#3a86ff',hp:119,r:56,spd:9.5,cd:5.7,d:'Scivola invece di rotolare: rimbalzi imprevedibili e colpi di spigolo che fanno il doppio.'},
+ {id:'raincloud',n:'Nuvoletta',c:'#90a4ae',hp:109,r:56,spd:9,cd:4.2,d:'Una nuvola insegue il nemico: lo bagna e lo rallenta. I fulmini sui bagnati fanno doppio danno.'},
+ {id:'keyhole',n:'Buco della serratura',c:'#b08968',hp:112,r:56,spd:9,cd:4.5,d:'Ruba un potere a caso al nemico e lo usa lei per 5 secondi.'},
+ {id:'paradox',n:'Paradosso',c:'#b388ff',hp:111,r:56,spd:9,cd:5.0,d:'Quando rimbalza può riavvolgersi di un secondo, vita compresa.'},
+ {id:'pixel',n:'Pixel',c:'#00f5d4',hp:108,r:56,spd:9.5,cd:4.7,d:'Si scompone in pixel che attaccano da soli, poi si ricompone e si cura per ognuno sopravvissuto.'},
+ {id:'tutor',n:'Fantasma del tutorial',c:'#dee2e6',hp:113,r:56,spd:9,cd:5.0,d:'Pianta cartelli di consigli: bloccano i proiettili nemici e rallentano chi li tocca.'},
+ {id:'bureau',n:'Burocrate',c:'#6b705c',hp:125,r:58,spd:8.5,cd:4.5,d:'Il primo colpo di ogni raffica nemica arriva in ritardo e ridotto. Ogni tanto timbra il nemico e lo blocca.'},
+ {id:'square',n:'Palla quadrata',c:'#3a86ff',hp:121,r:56,spd:9.5,cd:5.9,d:'Scivola invece di rotolare: rimbalzi imprevedibili e colpi di spigolo che fanno il doppio.'},
  {id:'narrator',n:'Narratore',c:'#7b2cbf',hp:118,r:56,spd:9,cd:5.6,d:'Racconta lo scontro: «Che colpo!» la potenzia, «Che noia…» rallenta i nemici, «Colpo di scena!» scambia i posti.'},
- {id:'neighbor',n:'Il vicino rumoroso',c:'#ff7b00',hp:123,r:58,spd:8.5,cd:4.4,d:'Quando lo colpisci bussa al muro: dai bordi del campo arrivano pugni.'},
+ {id:'neighbor',n:'Il vicino rumoroso',c:'#ff7b00',hp:125,r:58,spd:8.5,cd:4.5,d:'Quando lo colpisci bussa al muro: dai bordi del campo arrivano pugni.'},
 ];
 const TY={};TYPES.forEach(t=>TY[t.id]=t);
 TY.hero={id:'hero',n:'La tua palla',c:'#ffd23f',hp:70,r:56,spd:8.5,cd:3,d:'La tua palla.'};
@@ -1255,9 +1255,9 @@ function makeSim(seed,ents){
 }
 function sim1(seed,picks,aims){return makeSim(seed,[0,1].map(i=>({s:i,t:picks[i],x:STARTS[i][0],y:STARTS[i][1],dx:aims[i][0],dy:aims[i][1],f:null})))}
 function foes(S,side){return S.balls.filter(b=>b.alive&&b.side!==side)}
-function near(S,b){let best=null,bd=1e18;for(const e of S.balls){if(!e.alive||e.side===b.side||e.eatBy)continue;const dx=e.x-b.x,dy=e.y-b.y,d=dx*dx+dy*dy;if(e.A.chameleon&&d>90000)continue;if(d<bd){bd=d;best=e}}return best}
+function near(S,b){let best=null,bd=1e18;for(const e of S.balls){if(!e.alive||e.side===b.side||e.eatBy)continue;const dx=e.x-b.x,dy=e.y-b.y,d=dx*dx+dy*dy;if(e.A.chameleon&&d>90000&&!(e.expoT>S.t))continue;if(d<bd){bd=d;best=e}}return best}
 function dmg(S,tg,amt,src,refl){
- if(!tg.alive||tg.subm||tg.shell>0)return;
+ if(!tg.alive||(tg.subm||tg.shell>0)&&!(tg.expoT>S.t))return;
  if(tg.shield&&src){tg.shield=false;tg.cdG=S.t;S.fx.push({k:'ring',x:tg.x,y:tg.y,r:tg.r+10,t:16,c:'#9be7ff'});S.ev.push('pop');return}
  if(tg.A.parry&&src&&refl!==false&&S.t%120<30&&src.alive){S.fx.push({k:'txt',x:tg.x,y:tg.y-tg.r-30,t:40,s:'PARATA!'});S.ev.push('ding');dmg(S,src,amt*1.7,tg,false);return}
  if(src){amt*=2;if(!S.inC){if(src.pwA&&S.curAb&&src.pwA[S.curAb]!==undefined)amt*=src.pwA[S.curAb];else if(src.pw!==1)amt*=src.pw;if(src.famM&&S.curAb&&ABF[S.curAb])for(const f of ABF[S.curAb])amt*=src.famM[f]||1}else if(src.pwC)amt*=src.pwC;if(src.ink>0)amt*=0.5;
@@ -1514,7 +1514,7 @@ function step(S){
    if(d2>=rr*rr||d2===0)continue;
    const key=a.id*4096+c.id,foe=a.side!==c.side,last=S.pair.has(key)?S.pair.get(key):-99;
    if(a.subm||c.subm||a.eatBy||c.eatBy||(a.glue>0&&a.glueTo===c)||(c.glue>0&&c.glueTo===a)||(a.grab&&a.grab===c.grab))continue;
-   if(a.A.ghost||c.A.ghost){if(foe&&S.t-last>=30){S.pair.set(key,S.t);if(a.A.ghost)contact(S,a,c);if(c.A.ghost)contact(S,c,a);passPot(S,a,c);S.ev.push('ghost')}continue}
+   if((a.A.ghost&&!(a.expoT>S.t))||(c.A.ghost&&!(c.expoT>S.t))){if(foe&&S.t-last>=30){S.pair.set(key,S.t);if(a.A.ghost)contact(S,a,c);else{S.ghH=1;contact(S,a,c);S.ghH=0}if(c.A.ghost)contact(S,c,a);else{S.ghH=1;contact(S,c,a);S.ghH=0}passPot(S,a,c);S.ev.push('ghost')}continue}
    const d=Math.sqrt(d2),nx=ex/d,ny=ey/d,ov=(rr-d)/2;
    if(a.A.immobile&&!c.A.immobile){c.x+=nx*ov*2;c.y+=ny*ov*2}else if(c.A.immobile&&!a.A.immobile){a.x-=nx*ov*2;a.y-=ny*ov*2}else{a.x-=nx*ov;a.y-=ny*ov;c.x+=nx*ov;c.y+=ny*ov}
    let p=a.dx*nx+a.dy*ny;if(p>0){a.dx-=2*p*nx;a.dy-=2*p*ny}
@@ -1663,13 +1663,13 @@ function step(S){
   const p=S.proj[i];
   if(p.hold||(fz>=0&&p.o!==fz))continue;
   if(p.k==='boomer'&&--p.out<=0){const s0=p.src;if(!s0||!s0.alive){S.proj.splice(i,1);continue}const u=nrm(s0.x-p.x,s0.y-p.y);p.vx=u[0]*p.sp;p.vy=u[1]*p.sp;if((s0.x-p.x)**2+(s0.y-p.y)**2<(s0.r+p.r)**2){S.proj.splice(i,1);continue}}
-  if(p.home){let tg=null,bd=1e18;for(const e of B){if(!e.alive||e.side===p.o||e.eatBy)continue;const dx=e.x-p.x,dy=e.y-p.y,d=dx*dx+dy*dy;if(e.A.chameleon&&d>90000)continue;if(d<bd){bd=d;tg=e}}
+  if(p.home){let tg=null,bd=1e18;for(const e of B){if(!e.alive||e.side===p.o||e.eatBy)continue;const dx=e.x-p.x,dy=e.y-p.y,d=dx*dx+dy*dy;if(e.A.chameleon&&d>90000&&!(e.expoT>S.t))continue;if(d<bd){bd=d;tg=e}}
    if(tg){const u=nrm(tg.x-p.x,tg.y-p.y);p.vx+=u[0]*p.home;p.vy+=u[1]*p.home;const v=nrm(p.vx,p.vy);p.vx=v[0]*p.sp;p.vy=v[1]*p.sp}}
   p.x+=p.vx;p.y+=p.vy;p.life--;
   let gone=false;
   for(const e of B){if(!e.alive||e.side===p.o||e.subm||e.eatBy)continue;const tx=e.x-p.x,ty=e.y-p.y,q=e.r+p.r;if(tx*tx+ty*ty<q*q){
    if(p.k==='shell'){S.fx.push({k:'boom',x:p.x,y:p.y,r:80,t:20});S.ev.push('boom')}
-   if(((e.A.mirror)||(e.A.top&&e.spinv>0.5)||(e.A.parry&&S.t%120<30))&&!p.refl){p.refl=true;p.o=e.side;p.src=e;p.ab=null;p.vx=-p.vx;p.vy=-p.vy;p.dmg*=1.5;if(p.k==='boomer')p.out=999;S.ev.push('ding');break}
+   if(((e.A.mirror)||(e.A.top&&e.spinv>0.5)||(e.A.parry&&S.t%120<30))&&!p.refl&&!(e.expoT>S.t)&&(p.rfc===undefined?(p.rfc=(e.A.parry&&S.t%120<30)||S.rng()<0.35):p.rfc)){p.refl=true;p.o=e.side;p.src=e;p.ab=null;p.vx=-p.vx;p.vy=-p.vy;p.dmg*=(e.A.parry&&S.t%120<30)?1.5:0.8;if(p.k==='boomer')p.out=999;S.ev.push('ding');break}
    if(p.pierce){if(S.t-(p.hitT[e.id]||-99)<25)continue;p.hitT[e.id]=S.t}
    S.curAb=p.ab;dmg(S,e,e.A.snail?p.dmg*0.6:p.dmg,p.src);S.curAb=null;if(p.poi)e.poison=Math.max(e.poison,p.poi);if(p.stun)e.stun=Math.max(e.stun,p.stun);if(p.ink)e.ink=Math.max(e.ink,p.ink);
    if(p.pull&&p.src&&p.src.alive){const u=nrm(p.src.x-e.x,p.src.y-e.y);e.dx=u[0];e.dy=u[1];e.launch=Math.max(e.launch,22);e.launchBy=null}
@@ -1683,14 +1683,14 @@ function step(S){
  }
  for(let i=S.traps.length-1;i>=0;i--){
   const t=S.traps[i];t.life--;let hit=false;
-  if(S.t>=t.arm)for(const e of B){if(!e.alive||e.side===t.o||e.subm||e.frozen||e.eatBy)continue;const tx=e.x-t.x,ty=e.y-t.y,q=t.r+e.r*0.6;if(tx*tx+ty*ty<q*q){const src=t.src;S.curAb=t.ab||null;
+  if(S.t>=t.arm)for(const e of B){if(!e.alive||e.side===t.o||e.subm||e.frozen||e.eatBy)continue;const tx=e.x-t.x,ty=e.y-t.y,q=t.r+e.r*0.6+(e.A.immobile?110:0);if(tx*tx+ty*ty<q*q){const src=t.src;S.curAb=t.ab||null;
    if(t.k==='mine'){S.fx.push({k:'boom',x:t.x,y:t.y,r:95,t:20});S.ev.push('boom');for(const e2 of B){if(!e2.alive||e2.side===t.o)continue;const q2=95+e2.r;if((e2.x-t.x)**2+(e2.y-t.y)**2<q2*q2)dmg(S,e2,7,src)}}
    else if(t.k==='web'){e.slow=60;dmg(S,e,4,src);S.ev.push('web')}else if(t.k==='chain'){e.stun=28;dmg(S,e,6,src);S.ev.push('chain')}else{e.slip=50;dmg(S,e,5,src);S.ev.push('slip')}hit=true;break}}
   S.curAb=null;if(hit||t.life<=0)S.traps.splice(i,1);
  }
  for(let i=S.spikes.length-1;i>=0;i--){
   const s=S.spikes[i];s.life--;
-  if(S.t-s.cd>=30)for(const e of B){if(!e.alive||e.side===s.o)continue;const tx=e.x-s.x,ty=e.y-s.y,q=e.r+16;if(tx*tx+ty*ty<q*q){s.cd=S.t;S.curAb='poison';dmg(S,e,6,s.src);S.curAb=null;e.poison=Math.max(e.poison,150);break}}
+  if(S.t-s.cd>=30)for(const e of B){if(!e.alive||e.side===s.o)continue;const tx=e.x-s.x,ty=e.y-s.y,q=e.r+16+(e.A.immobile?110:0);if(tx*tx+ty*ty<q*q){s.cd=S.t;S.curAb='poison';dmg(S,e,6,s.src);S.curAb=null;e.poison=Math.max(e.poison,150);break}}
   if(s.life<=0)S.spikes.splice(i,1);
  }
  for(let i=S.coins.length-1;i>=0;i--){const c=S.coins[i];for(const b of B){if(!b.alive||!b.A.gamble)continue;const tx=b.x-c.x,ty=b.y-c.y,q=b.r+16;if(tx*tx+ty*ty<q*q){b.tok++;S.coins.splice(i,1);S.ev.push('coin');break}}}
@@ -1760,7 +1760,7 @@ function rot2(b,n){for(let k=0;k<n;k++){const x=b.bx*RC-b.by*RS,y=b.bx*RS+b.by*R
 function passPot(S,a,c){for(const p of S.pots){if(!p.h||S.t-p.cd<20)continue;if(p.h===a){p.h=c;p.cd=S.t;S.ev.push('pass')}else if(p.h===c){p.h=a;p.cd=S.t;S.ev.push('pass')}}}
 // ---- 50 palle nuove (sim) ----
 const NB3IDS='boxer sling hedgehog comet handfan stone elastic lantern bean sponge dart sucker matry pendulum accord painter umbrella gong squirrel thermo wheel fworks drum origami cactus safe washer wifi sock toaster lift polaroid micro abacus barber eraser cuckoo pencil fan cooker schrod raincloud keyhole paradox pixel tutor bureau square narrator neighbor'.split(' ');
-const NB3P={},NB3H={},NB3HC=['boxer','origami','sock','barber','elastic'];
+const NB3D3=Object.fromEntries(NB3IDS.map(k=>[k,1])),NB3P={},NB3H={},NB3HC=['boxer','origami','sock','barber','elastic'];
 function q3(b){return b.q||(b.q={})}
 function W3(S){return S.q3||(S.q3={z:[],w:[],sg:[],pt:[],ac:[],dl:[],st:[],ph:[],kh:[],g:0,zid:0})}
 function inR3(e,x,y,R){const q=R+e.r*0.6;return(e.x-x)**2+(e.y-y)**2<q*q}
@@ -1778,19 +1778,21 @@ function nb3M(S,b){let m=1;const A=b.A,q=b.q;
  if(A.square)m*=1.08;
  return m}
 function nb3D(S,tg,amt,src){const A=tg.A,q=tg.q;
- if(src&&!S.inC&&S.curAb&&NB3P[S.curAb]){amt*=NB3P[S.curAb];if(src.hero&&NB3H[S.curAb])amt*=NB3H[S.curAb]}
+ if(src&&!S.inC&&S.curAb&&NB3P[S.curAb]){const nw=NB3D3[S.curAb];if(nw||!src.hero)amt*=NB3P[S.curAb];if(nw&&src.hero&&NB3H[S.curAb])amt*=NB3H[S.curAb]}
+ if(S.heroB&&src&&(src.hero||src.comp===true)&&!tg.hero){if(tg.expoT>S.t)amt*=1.3;tg.hhD=(tg.hhD||0)+amt}
  if(q){if(q.lit>S.t&&src)amt*=1.25;if(q.wet>S.t&&(S.curAb==='tesla'||S.curAb==='raincloud'))amt*=2}
- if(A.safe&&q&&q.shut>0){if(S.t-(q.clang||-99)>25){q.clang=S.t;S.fx.push({k:'txt',x:tg.x,y:tg.y-tg.r-30,t:35,s:'CLANG!'});S.ev.push('ding')}return 0}
+ if(A.safe&&q&&q.shut>0&&!(tg.expoT>S.t)){if(S.t-(q.clang||-99)>25){q.clang=S.t;S.fx.push({k:'txt',x:tg.x,y:tg.y-tg.r-30,t:35,s:'CLANG!'});S.ev.push('ding')}return 0}
  if(A.safe&&src&&(src.hero||src.comp===true)&&amt>=2&&S.rng()<0.3){const Z=W3(S);Z.g+=2;S.fx.push({k:'q3coin',x:tg.x,y:tg.y,t:30});S.ev.push('coin')}
  if(A.stone)amt*=0.85;
  if(A.hedgehog&&q&&q.curl>0)amt*=0.5;
  if(A.sponge&&amt>0){const a=amt*0.3;amt-=a;q3(tg).sp=(tg.q.sp||0)+a}
- if(A.bureau&&src&&amt>0){const Q=q3(tg),fresh=S.t-(Q.bh===undefined?-999:Q.bh)>60;Q.bh=S.t;if(fresh){W3(S).dl.push({e:tg,amt:amt*0.6,t:S.t+55});S.fx.push({k:'txt',x:tg.x,y:tg.y-tg.r-30,t:40,s:'IN ATTESA…'});return 0}}
+ if(A.bureau&&src&&amt>0&&!(tg.expoT>S.t)){const Q=q3(tg),fresh=S.t-(Q.bh===undefined?-999:Q.bh)>60;Q.bh=S.t;if(fresh){W3(S).dl.push({e:tg,amt:amt*0.6,t:S.t+55});S.fx.push({k:'txt',x:tg.x,y:tg.y-tg.r-30,t:40,s:'IN ATTESA…'});return 0}}
  if(A.cooker&&amt>0)q3(tg).pr=(tg.q.pr||0)+amt;
  if(A.gong&&src&&amt>=6){const Q=q3(tg);if(S.t-(Q.gg===undefined?-999:Q.gg)>=200){Q.gg=S.t;Q.gong=1}}
  if(A.neighbor&&src&&src.alive){const Q=q3(tg);if(S.t-(Q.nb===undefined?-999:Q.nb)>=140){Q.nb=S.t;Q.knock=src}}
  return amt}
 function nb3C(S,a,b,amt){const A=a.A,q=a.q||{};const u=nrm(b.x-a.x,b.y-a.y);
+ if(S.ghH)amt*=0.5;
  if(A.boxer){const Q=q3(a);Q.n=(Q.n||0)+1;if(Q.n%4===0){amt*=2.4;fly3(b,u[0],u[1],30);say3(S,a,'MONTANTE!');S.ev.push('strike');S.fx.push({k:'claw',x:b.x,y:b.y,t:18})}}
  if(A.stone)fly3(b,u[0],u[1],16);
  if(A.sucker&&S.t-(q.sk===undefined?-999:q.sk)>=260&&!b.A.immobile&&!b.A.ghost&&!(b.glue>0)&&!b.grab&&b.alive){q3(a).sk=S.t;b.glue=62;b.glueTo=a;b.gox=b.x-a.x;b.goy=b.y-a.y;say3(S,a,'SLURP!');S.ev.push('gum')}
@@ -1818,6 +1820,9 @@ function nb3Death(S,b){if(b.decoy)return false;const q=q3(b);
 function nb3PH(S,p,e){if(p.q3==='dart'&&e.alive){W3(S).st.push({e,t:S.t+100,src:p.src,o:p.o,ab:p.ab||'dart',a:Math.atan2(p.vy,p.vx)});S.ev.push('lock')}}
 function stealable(e){return Object.keys(e.A).filter(k=>TY[k]&&!NOSTEAL.has(k)&&(ABF[k]||NB3IDS.includes(k))&&!k.startsWith('mob_')&&!k.startsWith('b_')&&!k.startsWith('boss'))}
 function nb3World(S){const Z=S.q3;const B=S.balls;
+ if(S.heroB&&S.t%15===0)for(const b of B){if(!b.alive||b.hero||b.comp===true||b.decoy||b.side===S.heroB.side)continue;if(b.hhT===undefined){b.hhT=S.t;b.hhD=0}
+  if(b.expoT>S.t)continue;if(b.expoT&&b.expoT<=S.t){b.expoT=0;b.hhT=S.t;b.hhD=0;continue}
+  if(S.t-b.hhT<420)continue;const lowD=(b.hhD||0)<0.06*b.max;b.hhT=S.t;b.hhD=0;if(lowD){b.expoT=S.t+300;b.subm=false;if(b.A.immobile&&b.spd<4){b.spd=4;const u=unit(S.rng);b.dx=u[0];b.dy=u[1]}S.fx.push({k:'txt',x:b.x,y:b.y-b.r-40,t:60,s:'ESPOSTO!'});S.ev.push('lock')}}
  if(S.t%80===0&&(!Z||Z.ac.length<4)&&B.some(b=>b.alive&&b.A.squirrel)){const z=W3(S);z.ac.push({x:110+S.rng()*780,y:110+S.rng()*780})}
  if(!Z)return;
  for(let i=Z.z.length-1;i>=0;i--){const z=Z.z[i];
@@ -1850,6 +1855,7 @@ function nb3World(S){const Z=S.q3;const B=S.balls;
 }
 function nb3Tick(S,b,A,B){let q;
  if(A.paradox&&S.t%15===0){q=q3(b);(q.hist||(q.hist=[])).push([b.x,b.y,b.hp]);if(q.hist.length>5)q.hist.shift()}
+ if(b.expoT>S.t)b.subm=false;
  if(A.stone){b.launch=0;b.slip=0;b.conf=0;if(b.glue>0)b.glue=0}
  if((S.curAb='sling',A.sling)&&S.t%80===30){const e=near(S,b);if(e){const u=nrm(e.x-b.x,e.y-b.y);for(const a of [-0.22,0,0.22]){const c=Math.cos(a),s=Math.sin(a);shoot(S,b,'rock',u[0]*c-u[1]*s,u[0]*s+u[1]*c,{sp:14,r:10,dmg:2.6,life:70,noEco:a!==0})}S.ev.push('throw')}}
  if((S.curAb='hedgehog',A.hedgehog)){q=q3(b);if(S.t%300===150&&!(q.curl>0)){q.curl=120;say3(S,b,'A PALLA!');S.ev.push('chain')}if(q.curl>0){q.curl--;if(q.curl%15===0)for(const e of foesIn(S,b.side,b.x,b.y,b.r+30))hitAb(S,e,1.6,b,'hedgehog')}}
@@ -1867,7 +1873,7 @@ function nb3Tick(S,b,A,B){let q;
   if(ph===120){S.fx.push({k:'ring',x:b.x,y:b.y,r:b.r+150,t:22,c:'#f4a261'},{k:'txt',x:b.x,y:b.y-b.r-40,t:40,s:'UÀÀÀ!'});S.ev.push('boom');for(const e of foesIn(S,b.side,b.x,b.y,b.r+150)){hitAb(S,e,4.5,b,'accord');const u=nrm(e.x-b.x,e.y-b.y);fly3(e,u[0],u[1],18)}}}
  if((S.curAb='painter',A.painter)&&S.t%45===20){q=q3(b);q.pc=((q.pc===undefined?-1:q.pc)+1)%3;const k=['slowz','burn','haste'][q.pc];zone3(S,{k,col:q.pc,x:b.x,y:b.y,r:78,life:360,o:b.side,src:b,ab:'painter',d:1.2,cap:3})}
  if((S.curAb='umbrella',A.umbrella)){q=q3(b);const e=near(S,b);if(e){const u=nrm(e.x-b.x,e.y-b.y);q.fx=u[0];q.fy=u[1]}const fx=q.fx||b.dx,fy=q.fy||b.dy,R=b.r+55;
-  for(let j=S.proj.length-1;j>=0;j--){const p=S.proj[j];if(p.o===b.side)continue;const vx=p.x-b.x,vy=p.y-b.y,d2=vx*vx+vy*vy;if(d2>R*R)continue;const d=Math.sqrt(d2)||1;if((vx*fx+vy*fy)/d>0.15){S.proj.splice(j,1);ring3(S,p.x,p.y,16,'#8ecae6',10);S.ev.push('ding');if(S.t-(q.uc===undefined?-99:q.uc)>=20&&p.src&&p.src.alive){q.uc=S.t;const u=nrm(p.src.x-b.x,p.src.y-b.y);shoot(S,b,'drop',u[0],u[1],{sp:15,r:9,dmg:2.2,life:70,noEco:true})}}}}
+  if(!(b.expoT>S.t))for(let j=S.proj.length-1;j>=0;j--){const p=S.proj[j];if(p.o===b.side)continue;const vx=p.x-b.x,vy=p.y-b.y,d2=vx*vx+vy*vy;if(d2>R*R)continue;const d=Math.sqrt(d2)||1;if((vx*fx+vy*fy)/d>0.15&&(p.ubc===undefined?(p.ubc=S.rng()<0.4):p.ubc)){S.proj.splice(j,1);ring3(S,p.x,p.y,16,'#8ecae6',10);S.ev.push('ding');if(S.t-(q.uc===undefined?-99:q.uc)>=20&&p.src&&p.src.alive){q.uc=S.t;const u=nrm(p.src.x-b.x,p.src.y-b.y);shoot(S,b,'drop',u[0],u[1],{sp:15,r:9,dmg:2.2,life:70,noEco:true})}}}}
  if((S.curAb='gong',A.gong)){q=q3(b);if(q.gong){q.gong=0;S.fx.push({k:'ring',x:b.x,y:b.y,r:b.r+170,t:26,c:'#e9c46a'},{k:'ring',x:b.x,y:b.y,r:b.r+90,t:20,c:'#e9c46a'},{k:'txt',x:b.x,y:b.y-b.r-40,t:55,s:'GONNNG!'});S.ev.push('gong');
    for(const e of B){if(!e.alive||e===b||e.eatBy)continue;if(!inR3(e,b.x,b.y,b.r+190))continue;e.stun=Math.max(e.stun,e.side===b.side?20:42);if(e.side!==b.side)hitAb(S,e,2.5,b,'gong')}}}
  if((S.curAb='squirrel',A.squirrel)){q=q3(b);const Z=S.q3;if(Z)for(let j=Z.ac.length-1;j>=0;j--){const a=Z.ac[j];if((a.x-b.x)**2+(a.y-b.y)**2<(b.r+22)**2){Z.ac.splice(j,1);q.n=Math.min(8,(q.n||0)+1);S.ev.push('coin');S.fx.push({k:'txt',x:b.x,y:b.y-b.r-30,t:30,s:'+1 GHIANDA'})}}
@@ -1918,8 +1924,8 @@ function nb3Tick(S,b,A,B){let q;
  S.curAb=null;
 }
 
-Object.assign(NB3P,{"boxer": 1.392, "hedgehog": 1.267, "handfan": 1.2, "elastic": 1.064, "bean": 1.592, "dart": 1.067, "matry": 1.447, "accord": 1.586, "umbrella": 1.581, "squirrel": 1.209, "wheel": 0.855, "drum": 1.472, "cactus": 1.054, "washer": 1.467, "sock": 1.43, "lift": 1.212, "micro": 1.28, "barber": 1.586, "cuckoo": 0.881, "fan": 1.763, "schrod": 1.552, "keyhole": 1.217, "pixel": 1.155, "bureau": 1.325, "narrator": 1.411, "sling": 0.86, "comet": 1.524, "stone": 0.717, "lantern": 1.4, "sponge": 1.204, "sucker": 1.214, "pendulum": 1.332, "painter": 1.447, "gong": 1.335, "thermo": 1.271, "fworks": 1.702, "origami": 1.697, "safe": 1.142, "wifi": 1.099, "toaster": 1.649, "polaroid": 1.105, "abacus": 0.876, "eraser": 1.327, "pencil": 1.156, "cooker": 1.59, "raincloud": 1.184, "paradox": 1.225, "tutor": 1.4, "square": 1.42, "neighbor": 1.26});
-Object.assign(NB3H,{"boxer": 1.439, "sling": 0.751, "hedgehog": 2.848, "comet": 1.869, "handfan": 1.237, "elastic": 1.0, "lantern": 4.235, "sponge": 2.093, "dart": 1.0, "sucker": 1.0, "accord": 2.572, "painter": 1.836, "umbrella": 2.0, "gong": 4.3, "squirrel": 1.315, "thermo": 1.597, "wheel": 0.928, "fworks": 2.307, "drum": 2.572, "origami": 1.293, "cactus": 1.655, "washer": 1.681, "wifi": 1.375, "sock": 1.401, "toaster": 3.209, "lift": 1.317, "polaroid": 1.235, "micro": 1.908, "abacus": 0.72, "barber": 1.714, "eraser": 1.356, "cuckoo": 1.201, "pencil": 0.956, "fan": 5.533, "cooker": 2.811, "raincloud": 1.341, "keyhole": 0.759, "tutor": 2.017, "bureau": 2.572, "narrator": 5.493, "neighbor": 1.115});
+Object.assign(NB3P,{"boxer": 1.392, "hedgehog": 1.311, "handfan": 1.228, "elastic": 1.047, "bean": 1.643, "dart": 1.088, "matry": 1.427, "accord": 1.559, "umbrella": 1.616, "squirrel": 1.151, "wheel": 0.82, "drum": 1.472, "cactus": 1.059, "washer": 1.444, "sock": 1.444, "lift": 1.212, "micro": 1.28, "barber": 1.586, "cuckoo": 0.86, "fan": 1.734, "schrod": 1.552, "keyhole": 1.274, "pixel": 1.182, "bureau": 1.295, "narrator": 1.389, "sling": 0.867, "comet": 1.552, "stone": 0.701, "lantern": 1.425, "sponge": 1.19, "sucker": 1.235, "pendulum": 1.355, "painter": 1.447, "gong": 1.325, "thermo": 1.216, "fworks": 1.702, "origami": 1.711, "safe": 1.109, "wifi": 1.085, "toaster": 1.649, "polaroid": 1.082, "abacus": 0.85, "eraser": 1.324, "pencil": 1.131, "cooker": 1.63, "raincloud": 1.202, "paradox": 1.244, "tutor": 1.432, "square": 1.469, "neighbor": 1.298, "axe": 1.072, "charge": 0.912, "spider": 1.0, "hive": 0.853, "vamp": 1.028, "bolt": 1.026, "cell": 1.053, "gamble": 0.918, "ghost": 1.236, "banana": 1.0, "potato": 1.409, "pong": 0.891, "knight": 1.048, "dragon": 1.035, "hole": 1.0, "sub": 0.894, "bigtank": 0.977, "mage": 0.875, "disco": 1.095, "snow": 1.147, "bowling": 1.019, "ninja": 1.039, "squid": 0.992, "tesla": 1.049, "volcano": 0.816, "snail": 1.002, "top": 1.164, "mine": 0.857, "mummy": 1.018, "plant": 0.994, "alarm": 1.077, "pirate": 0.919, "jelly": 1.103, "panda": 0.995, "turtle": 1.07, "football": 0.932, "shadow": 1.171, "nervous": 1.049, "parry": 1.088, "sniper": 0.919, "timestop": 1.038, "shy": 0.979, "dj": 1.013, "pizza": 0.92, "nuke": 0.414, "chess": 0.943, "potion": 0.933, "train": 1.0, "snake": 0.923, "d20": 0.955, "lance": 1.028, "frog": 1.0, "horde": 1.068, "glass": 1.092, "poison": 1.085, "shackle": 0.983, "burst": 1.097, "tank": 0.984, "thorn": 1.062, "laser": 1.092, "roger": 0.962, "magnet": 1.025, "mimo": 1.465, "mirror": 1.066, "nonna": 0.898, "zombie": 1.05, "cat": 1.096, "glutton": 0.838, "twins": 1.025, "puffer": 1.0, "gum": 1.043, "firecracker": 1.21, "shroom": 1.033, "clown": 1.019, "boomerang": 1.034, "copier": 0.926, "ice": 1.031, "medic": 0.884, "bubble": 1.065, "egg": 1.029, "archer": 1.0, "octopus": 1.035, "chameleon": 1.06, "coin": 1.038, "robot": 0.97, "coffee": 0.988, "penguin": 1.003, "tornado": 0.988, "popcorn": 0.962, "rps": 1.066, "gunslinger": 0.966, "immobile": 0.981, "glitch": 0.908, "crafter": 0.911, "wwe": 1.029, "sticker": 1.096, "pinata": 1.063, "yoyo": 1.098, "harpoon": 1.056, "ascend": 1.011, "fib": 1.096, "fortress": 0.909, "eclipse": 0.923, "drift": 1.047, "weaver": 1.068});
+Object.assign(NB3H,{"boxer": 1.439, "sling": 0.745, "hedgehog": 2.753, "comet": 1.835, "handfan": 1.209, "elastic": 1.016, "lantern": 4.161, "sponge": 2.118, "dart": 0.981, "sucker": 0.983, "accord": 2.616, "painter": 1.836, "umbrella": 1.957, "gong": 4.332, "squirrel": 1.382, "thermo": 1.669, "wheel": 0.968, "fworks": 2.307, "drum": 2.572, "origami": 1.283, "cactus": 1.647, "washer": 1.707, "wifi": 1.393, "sock": 1.387, "toaster": 3.209, "lift": 1.317, "polaroid": 1.261, "micro": 1.908, "abacus": 0.742, "barber": 1.714, "eraser": 1.359, "cuckoo": 1.23, "pencil": 0.977, "fan": 5.625, "cooker": 2.742, "raincloud": 1.321, "keyhole": 0.725, "tutor": 1.972, "bureau": 2.632, "narrator": 5.58, "neighbor": 1.082});
 
 // ---- ARENA (pure) ----
 const ARX=['twins','mimo','bolt','cell','zombie','egg','immobile','copier','shy','nuke','horde','matry','schrod','pixel','paradox','stone','square','bean','safe','pendulum'];const NUKET=1920;
@@ -2184,7 +2190,7 @@ const EMB3={
  neighbor:c=>{c.fillStyle='#6f4518';c.fillRect(-0.4,-0.62,0.8,1.24);circ(c,0.25,0.05,0.06,'#ffd166');c.fillStyle='#fff';c.font="0.22px Shrikhand,serif";c.textAlign='center';c.textBaseline='middle';c.fillText('TOC',-0.02,-0.3);ln3(c,[[-0.55,0.3],[-0.45,0.2]],'#fff',0.05);ln3(c,[[0.55,0.3],[0.45,0.2]],'#fff',0.05)},
 };
 function nb3Ball(c,x,y,r,b){const A=b.A,q=b.q||{},St=NB3S,t=St?St.t:0;c.save();
- if(A.square){c.strokeStyle='rgba(255,255,255,.0)'}
+ if(b.expoT>t){const k=0.5+0.5*Math.sin(t*0.25);c.strokeStyle=`rgba(255,75,62,${0.5+0.4*k})`;c.lineWidth=6;c.setLineDash([12,9]);c.lineDashOffset=-t;c.beginPath();c.arc(x,y,r+12+k*4,0,7);c.stroke();c.setLineDash([]);c.font='20px Shrikhand,serif';c.textAlign='center';c.lineWidth=5;c.strokeStyle='#16133f';c.strokeText('ESPOSTO',x,y-r-22);c.fillStyle='#ff4b3e';c.fillText('ESPOSTO',x,y-r-22)}
  if(A.hedgehog&&q.curl>0){c.fillStyle='#4e342e';for(let k=0;k<16;k++){const a=k*Math.PI/8;poly(c,[[x+Math.cos(a-0.12)*r,y+Math.sin(a-0.12)*r],[x+Math.cos(a)*(r+24),y+Math.sin(a)*(r+24)],[x+Math.cos(a+0.12)*r,y+Math.sin(a+0.12)*r]],'#4e342e')}}
  if(A.safe&&q.shut>0){c.strokeStyle='#adb5bd';c.lineWidth=10;c.beginPath();c.arc(x,y,r+8,0,7);c.stroke();c.fillStyle='#ffd60a';c.fillRect(x-12,y-r-34,24,20);c.strokeStyle='#ffd60a';c.lineWidth=5;c.beginPath();c.arc(x,y-r-34,9,Math.PI,0);c.stroke()}
  if(A.umbrella){const fx=q.fx||b.dx,fy=q.fy||b.dy,a=Math.atan2(fy,fx);c.strokeStyle='#023047';c.lineWidth=12;c.beginPath();c.arc(x,y,r+22,a-0.9,a+0.9);c.stroke();c.strokeStyle='#ffb703';c.lineWidth=5;c.beginPath();c.arc(x,y,r+22,a-0.3,a+0.3);c.stroke()}
@@ -2498,7 +2504,7 @@ function drawCrown(f){const k=f.t/44,y=f.y-60-k*160;ctx.save();ctx.translate(f.x
 function drawMark2(m,S){const k=m.t/(m.k==='holy'?32:40);ctx.save();ctx.strokeStyle=m.k==='holy'?'rgba(255,210,63,.9)':'rgba(255,60,60,.9)';ctx.lineWidth=5;ctx.setLineDash([12,10]);ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,7);ctx.stroke();ctx.setLineDash([]);
  if(m.k==='holy'){const g=ctx.createLinearGradient(0,0,0,m.y);g.addColorStop(0,'rgba(255,241,184,0)');g.addColorStop(1,`rgba(255,241,184,${0.7*(1-k)})`);ctx.fillStyle=g;ctx.fillRect(m.x-m.r*0.45*(1-k*0.5),0,m.r*0.9*(1-k*0.5),m.y);ctx.fillStyle=`rgba(255,210,63,${0.35*(1-k)})`;ctx.beginPath();ctx.arc(m.x,m.y,m.r*(1-k),0,7);ctx.fill()}
  else{const x=m.x+260*k,y=m.y-700*k;ctx.strokeStyle='rgba(255,122,26,.6)';ctx.lineWidth=40;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x+90,y-240);ctx.lineTo(x,y);ctx.stroke();circ(ctx,x,y,46,'#6b4423','#16133f',6);circ(ctx,x-12,y-10,10,'#8d6e63');ctx.fillStyle=`rgba(255,60,60,${0.25*(1-k)})`;ctx.beginPath();ctx.arc(m.x,m.y,m.r*(1-k),0,7);ctx.fill()}ctx.restore()}
-function drawBallNew(c,x,y,r,b){const A=b.A;if(b.q||NB3D[b.ty]||A.square)nb3Ball(c,x,y,r,b);
+function drawBallNew(c,x,y,r,b){const A=b.A;if(b.q||NB3D[b.ty]||A.square||b.expoT)nb3Ball(c,x,y,r,b);
  if(A.lance){const aim=b.lnT>0||b.lnC>0,ux=aim&&b.ax!==undefined?b.ax:b.dx,uy=aim&&b.ax!==undefined?b.ay:b.dy;c.save();c.lineCap='round';c.strokeStyle='#8d5524';c.lineWidth=9;c.beginPath();c.moveTo(x-ux*r*0.4,y-uy*r*0.4);c.lineTo(x+ux*(r+50),y+uy*(r+50));c.stroke();poly(c,[[x+ux*(r+78),y+uy*(r+78)],[x+ux*(r+46)-uy*14,y+uy*(r+46)+ux*14],[x+ux*(r+46)+uy*14,y+uy*(r+46)-ux*14]],'#e9ecef');
   if(b.lnT>0){c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=4;c.setLineDash([14,12]);c.beginPath();c.moveTo(x,y);c.lineTo(x+ux*600,y+uy*600);c.stroke();c.setLineDash([])}if(b.lnC>0){c.fillStyle='rgba(233,236,239,.35)';c.beginPath();c.arc(x-ux*r,y-uy*r,r*0.8,0,7);c.fill()}c.restore()}
  if(A.ascend&&b.ascL){c.save();c.strokeStyle=`rgba(255,210,63,${0.4+0.15*b.ascL})`;c.lineWidth=4+b.ascL*2;c.beginPath();c.arc(x,y,r+8+b.ascL*3,0,7);c.stroke();for(let i=0;i<b.ascL;i++)for(const s of [-1,1]){c.fillStyle='rgba(255,255,255,.9)';c.strokeStyle='#16133f';c.lineWidth=3;c.beginPath();c.ellipse(x+s*(r+14+i*12),y-10+i*10,26-i*3,9,s*(-0.6+i*0.25),0,7);c.fill();c.stroke()}if(b.ascL>=4){c.strokeStyle='#ffd23f';c.lineWidth=6;c.beginPath();c.ellipse(x,y-r-18,r*0.6,r*0.18,0,0,7);c.stroke()}c.restore()}
@@ -3284,7 +3290,7 @@ function pzShow(insp){const d=document.createElement('div');d.id='pzov';d.classN
  const ents=[];const seen=new Set();for(const b of S.balls){if(b.decoy||b.shadeOf)continue;const key=b.side+':'+(b.ent!=null?b.ent:b.id);if(seen.has(key))continue;seen.add(key);ents.push(b)}
  const card=b=>{const t=TY[b.ty]||{n:b.ty,d:''},al=b.alive!==false&&b.hp>0,hp=Math.max(0,Math.round(b.hp)),mx=Math.round(b.max||hp||1);
   const pw=b.hero&&RUN?RUN.H.pw:[];return`<div class="pzb s${b.side} ${al?'':'ko'}"><canvas class="pzc" data-k="${b.ty}"></canvas><div><b>${b.hero?'Tu':esc(t.n)}${b.fu&&TY[b.fu]?' + '+esc(TY[b.fu].n):''}</b><span class="pzhp"><i style="width:${Math.round(hp/mx*100)}%"></i></span><small>${al?hp+' / '+mx+' vita':'a terra'}</small>
-  ${b.hero?(pw.length?pw.map(p=>`<p><b>${esc(powName(p))}</b> ${p.l>=6?'fuso':'Lv '+ROMAN[p.l]} · ${esc(TY[p.k].d)}</p>`).join(''):'<p>Nessun potere ancora.</p>'):`${famChips([b.ty])}<p>${esc(t.d||'')}</p>`}</div></div>`};
+  ${b.hero?(pw.length?pw.map(p=>`<p><b>${esc(powName(p))}</b> ${p.l>=6?'fuso':'Lv '+ROMAN[p.l]} · ${esc(TY[p.k].d)}</p>`).join(''):'<p>Nessun potere ancora.</p>'):`${famChips([b.ty])}<p>${esc(t.d||'')}</p>${S.heroB&&b.side!==S.heroB.side?(b.expoT>S.t?'<p><b>Esposta:</b> immunità spente e +30% di danni subiti.</p>':'<p><small>Se in 7 secondi le fai pochissimi danni diventa «esposta»: perde le immunità e subisce di più.</small></p>'):''}`}</div></div>`};
  d.innerHTML=`<div class="pzbox"><div class="pzh"><b>${insp?'Le palle in campo':'Pausa'}</b><button class="btn" id="pzGo">Riprendi</button></div><div class="pzl">${ents.sort((x,y)=>x.side-y.side).map(card).join('')}</div></div>`;
  document.body.appendChild(d);d.querySelectorAll('canvas.pzc').forEach(c=>{try{mini(c,c.dataset.k,0,false)}catch(e){}});
  $('pzGo').onclick=()=>{sfx('click');pzToggle(false)}}
