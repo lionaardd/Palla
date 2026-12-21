@@ -2285,7 +2285,7 @@ addEventListener('resize',()=>{if(typeof ov!=='undefined'&&!ov.classList.contain
 function fitOv(){const st=$('stage');st.classList.remove('tall');if(ov.classList.contains('off'))return;st.style.setProperty('--sq',st.clientWidth+'px');if(ov.scrollHeight>st.clientHeight+2)st.classList.add('tall')}
 function hideOv(){ov.classList.add('off');ov.innerHTML='';$('stage').classList.remove('tall')}
 function setCtrl(html){ctrl.innerHTML=html}
-function showStage(){$('stage').classList.remove('hid');scr.classList.add('off')}
+function showStage(){$('stage').classList.remove('hid');scr.classList.add('off');try{window.scrollTo(0,0);document.scrollingElement&&(document.scrollingElement.scrollTop=0)}catch(e){}}
 function showScreen(html){$('stage').classList.add('hid');scr.classList.remove('off');scr.innerHTML=html;hideOv();setCtrl('');hint.classList.add('off')}
 const sideOf=s=>s%2;
 function members(side){return G.P.map((p,i)=>i).filter(i=>i%2===side)}
