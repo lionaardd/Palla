@@ -1224,6 +1224,26 @@ body.nt:not(.pdxon) .rchip.r4,.rchip.curse{background:rgba(157,78,221,.28)!impor
 #pdx.plx2 .pldx b{font-size:13.5px}#pdx.plx2 .pldx small{font-size:11.5px;color:#cfc8ff;line-height:1.3}
 #pdx.plx2 .pldx.lock{opacity:.55}#pdx.plx2 .pldx.lock .plrelic{color:#6f68a8;text-shadow:none}
 #pdx.plx2 .pldx.r1,#pdx.plx2 .pldx.r2,#pdx.plx2 .pldx.r3{border-color:color-mix(in srgb,var(--rc) 60%,transparent)}
+#pdx.plx2 .plq{position:absolute;left:12px;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:900 16px Archivo,sans-serif;padding:0}
+#pdx.plx2 .plov{position:fixed;inset:0;z-index:70;background:rgba(5,3,20,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+#pdx.plx2 .plovb{width:100%;max-width:480px;max-height:88dvh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom));border-radius:20px;background:#140c33;border:1.5px solid rgba(255,255,255,.18);display:grid;gap:8px}
+#pdx.plx2 .plovb h3{margin:0;font:400 24px/1.1 Shrikhand,serif;color:#ffd23f}
+#pdx.plx2 .plovb h4{margin:8px 0 0;font-size:13px;font-weight:900;color:#9f97d8}
+#pdx.plx2 .pllead{margin:0;font-size:14.5px;line-height:1.45;color:#E4E2FF}
+#pdx.plx2 .pllg{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:center}
+#pdx.plx2 .pllg p{margin:0;font-size:13.5px;line-height:1.35;color:#d6d1ff}#pdx.plx2 .pllg p b{color:#fff}
+#pdx.plx2 .plsw{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;font-weight:900;font-size:13px}
+#pdx.plx2 .plsw.lit{border-radius:50%;width:16px;height:16px;margin:8px;background:#8fa3ff;box-shadow:0 0 12px #8fa3ff;border:2px solid #fff}
+#pdx.plx2 .plsw.bk{background:rgba(255,77,109,.25);border-top:3px solid #ff4d6d;color:#fff}
+#pdx.plx2 .plsw.cup{width:30px;height:14px;margin:9px 1px;border:3px solid #80ed99;border-top:0;border-radius:0 0 8px 8px;background:rgba(128,237,153,.22)}
+#pdx.plx2 .plsw.ball{border-radius:50%;background:#ffe066;border:2px solid #16133f}
+#pdx.plx2 .plsw.rel{background:rgba(199,125,255,.2);color:#c77dff}
+#pdx.plx2 .plsw.spd{font-size:20px}
+#pdx.plx2 .pltip{position:fixed;left:12px;right:12px;bottom:calc(120px + env(safe-area-inset-bottom));z-index:65;display:grid;gap:10px;padding:14px 16px;border-radius:16px;background:#fff;color:#1a0f3d;font-size:14.5px;line-height:1.45;box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 0 3px #ffd23f;animation:plTip .35s cubic-bezier(.2,1.5,.4,1)}
+#pdx.plx2 .pltip.top{bottom:auto;top:calc(150px + env(safe-area-inset-top))}
+#pdx.plx2 .pltip .cP{color:#0077b6}#pdx.plx2 .pltip .cM{color:#c9184a}
+#pdx.plx2 .pltip button{justify-self:end;padding:8px 18px;border-radius:999px;border:0;background:#ff4d6d;color:#fff;font-weight:900;font-size:14px}
+@keyframes plTip{from{transform:translateY(12px) scale(.96);opacity:0}}
 
 /* NT */
 body.nt:not(.pdxon){font-stretch:100%}
@@ -5526,11 +5546,11 @@ const PLBOSS=[
 const PLTGT=[0,300,700,1500,3600,8500,19000,42000,95000];
 function plTarget(ante,blind,stake){const b=ante<=8?PLTGT[ante]:Math.round(PLTGT[8]*Math.pow(2.1,ante-8));return Math.round(b*[1,1.5,2][blind]*(1+0.25*(stake||0)))}
 function plRng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
-function plLayout(R){const P=[];const rows=11;for(let r=0;r<rows;r++){const off=r%2?20:0,n=r%2?8:9;for(let i=0;i<n;i++){const x=20+off+i*40,y=118+r*38;if(x<16||x>PLW-16)continue;P.push({x,y,k:'n',lv:0})}}
+function plLayout(R){const P=[];const rows=11;for(let r=0;r<rows;r++){const off=r%2?18:0,n=r%2?8:9;for(let i=0;i<n;i++){const x=36+off+i*36,y=118+r*38;if(x<16||x>PLW-16)continue;P.push({x,y,k:'n',lv:0})}}
  const sp=(k,n)=>{for(let i=0;i<n;i++){const c=P.filter(p=>p.k==='n');const p=c[Math.floor(R()*c.length)];if(p)p.k=k}};sp('m',4);sp('o',2);sp('x',1);sp('r',2);return P}
 function plBuckets(boss){const B=[{w:52,m:4,c:'#ff4d6d'},{w:60,m:1,c:'#4361ee'},{w:64,m:8,c:'#ffd23f'},{w:60,m:1,c:'#4361ee'},{w:52,m:4,c:'#ff4d6d'}];if(boss&&boss.k==='flip'){B[0].m=0;B[4].m=0;B[1].m=6;B[3].m=6;B[2].m=12}let x=36;for(const b of B){b.x0=x;x+=b.w;b.x1=x}return B}
 // ---------- simulazione di un lancio ----------
-function plDrop(st,kind,x,rnd){const r=kind==='heavy'?12:kind==='mini'?5.5:kind==='snow'?7:PLR0;
+function plDrop(st,kind,x,rnd){const r=kind==='heavy'?11:kind==='mini'?5.5:kind==='snow'?7:PLR0;
  const b={x,y:44,vx:(rnd()-0.5)*0.3,vy:1.2,r,k:kind,hits:0,ghost:kind==='ghost'?5:0,split:kind==='twins'?1:0,boom:kind==='bomb'?1:0,run:0,alive:true,last:-1,lt:0,age:0,walls:0,id:0};
  return b}
 function plNewShot(st){return{P:0,M:1,hits:0,walls:0,balls:[],ev:[],coins:0,done:false,t:0,catchX:0,free:0,fx:[]}}
@@ -5556,16 +5576,16 @@ function plStep(S,sh){const g=(S.boss&&S.boss.k==='heavy'?0.42:0.27),wind=S.boss
  S.cup.x=PLW/2+Math.sin(sh.t*0.018+S.cupPh)*120;
  for(const b of sh.balls){if(!b.alive)continue;b.age++;
   for(let sub=0;sub<3;sub++){
-   const gg=b.k==='bubble'?g*0.42:g;b.vy+=gg/3;b.vx+=wind/3;
+   const gg=b.k==='bubble'?g*0.55:g;b.vy+=gg/3;b.vx+=wind/3;
    if(b.k==='magnet'){let best=null,bd=1e9;for(const p of S.pegs)if(p.k!=='n'){const d=(p.x-b.x)**2+(p.y-b.y)**2;if(d<bd){bd=d;best=p}}if(best&&bd<140*140){const d=Math.sqrt(bd)||1;b.vx+=(best.x-b.x)/d*0.05;b.vy+=(best.y-b.y)/d*0.03}}
    const sp=Math.hypot(b.vx,b.vy),mx=b.k==='bubble'?3.6:9.5;if(sp>mx){b.vx*=mx/sp;b.vy*=mx/sp}
    b.x+=b.vx/3;b.y+=b.vy/3;
    const soft=S.boss&&S.boss.k==='soft',bounce=b.k==='gum'?1.05:0.82;
    if(b.x<b.r){b.x=b.r;b.vx=soft?0.4:Math.abs(b.vx)*bounce;if(b.lt<=0){plWall(S,sh,b)}}if(b.x>PLW-b.r){b.x=PLW-b.r;b.vx=soft?-0.4:-Math.abs(b.vx)*bounce;if(b.lt<=0){plWall(S,sh,b)}}
    if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy)}
-   for(const p of S.pegs){const dx=b.x-p.x,dy=b.y-p.y,q=b.r+PLPR,d2=dx*dx+dy*dy;if(d2<q*q&&d2>0.01){
+   if(!(b.nocol>0))for(const p of S.pegs){const dx=b.x-p.x,dy=b.y-p.y,q=b.r+PLPR,d2=dx*dx+dy*dy;if(d2<q*q&&d2>0.01){
     if(b.ghost>0){if(!p.used){b.ghost--;plHit(S,sh,b,p)}continue}
-    const d=Math.sqrt(d2),nx=dx/d,ny=dy/d;b.x=p.x+nx*q;b.y=p.y+ny*q;const dot=b.vx*nx+b.vy*ny;if(dot<0){const e=(p.k==='r'?1.9:b.k==='gum'?0.92:b.k==='heavy'?0.6:0.72);b.vx-=(1+e)*dot*nx;b.vy-=(1+e)*dot*ny;b.vx+=(S.rnd()-0.5)*0.25;if(p.k==='r'){b.vx+=nx*1.5;b.vy+=ny*1.5}}
+    const d=Math.sqrt(d2),nx=dx/d,ny=dy/d;b.x=p.x+nx*q;b.y=p.y+ny*q;const dot=b.vx*nx+b.vy*ny;if(dot<0){const e=(p.k==='r'?1.9:b.k==='gum'?0.92:b.k==='heavy'?0.68:0.72);b.vx-=(1+e)*dot*nx;b.vy-=(1+e)*dot*ny;b.vx+=(S.rnd()-0.5)*0.25;if(p.k==='r'){b.vx+=nx*1.5;b.vy+=ny*1.5}}
     if(!p.used){plHit(S,sh,b,p);if(b.split){b.split=0;const c=Object.assign({},b,{vx:-b.vx-0.8,id:b.id+1,split:0});sh.balls.push(c);sh.ev.push({k:'split',x:b.x,y:b.y})}if(b.boom&&b.hits>=6){b.boom=0;plBoom(S,sh,b,p);sh.ev.push({k:'boom',x:p.x,y:p.y})}}}}
    if(b.lt>0)b.lt--;
    // secchio fortunato
@@ -5573,7 +5593,7 @@ function plStep(S,sh){const g=(S.boss&&S.boss.k==='heavy'?0.42:0.27),wind=S.boss
    if(b.y>PLBY){b.alive=false;const bk=S.bk.find(q=>b.x>=q.x0&&b.x<q.x1)||(b.x<PLW/2?S.bk[0]:S.bk[S.bk.length-1]);let m=bk.m;if((bk===S.bk[0]||bk===S.bk[S.bk.length-1])&&plHas(S,'sides'))m+=4;sh.M+=m;sh.ev.push({k:'bucket',x:b.x,m,bk:S.bk.indexOf(bk)});break}
   }
   if(b.alive&&b.age>60*25){b.alive=false;sh.ev.push({k:'bucket',x:b.x,m:0,bk:-1})}
-  if(b.alive&&Math.hypot(b.vx,b.vy)<0.15){b.stuck=(b.stuck||0)+1;if(b.stuck>40){b.vx+=(S.rnd()-0.5)*3;b.vy-=1;b.stuck=0}}else b.stuck=0}
+  if(b.alive){if(b.y>(b.maxY||0)+3){b.maxY=b.y;b.prog=0}else b.prog=(b.prog||0)+1;if(b.prog===70||b.prog===140){b.vx=(b.x<PLW/2?1:-1)*(1.5+S.rnd()*1.5);b.vy=-1.2}if(b.prog>200){b.ghost=Math.max(b.ghost,0);b.nocol=25;b.prog=0}if(b.nocol>0)b.nocol--}}
  if(sh.balls.every(b=>!b.alive))sh.done=true}
 function plWall(S,sh,b){b.lt=6;sh.walls++;if(b.k==='gum')sh.M+=1;if(plHas(S,'wallz'))sh.P+=4;sh.ev.push({k:'wall',x:b.x,y:b.y})}
 function plStartShot(S,kind,x){const sh=plNewShot(S);const b=plDrop(S,kind,x,S.rnd);sh.balls.push(b);for(const p of S.pegs){p.cd=0;p.used=0;delete p.tmp}if(S.tax&&S.gold>0){S.gold--}return sh}
@@ -5647,7 +5667,7 @@ function plxHome(){const D=plxLoad();PLS=null;plxMus('plxHome');const nb=Object.
 function plxAttract(cv){const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;const c=cv.getContext('2d');c.scale(d,d);const S=plNewRun((Math.random()*1e9)|0,'chaos');S.bk=plBuckets(null);let sh=null,i=0;const ks=Object.keys(PLBALL);
  const sc=Math.min(W/PLW,H/PLH)*1.05,ox=(W-PLW*sc)/2,oy=(H-PLH*sc)/2;
  const loop=()=>{if(!document.body.contains(cv))return;if(!sh||sh.done){sh=plStartShot(S,ks[i++%ks.length],30+Math.random()*300)}plStep(S,sh);sh.ev.length=0;c.clearRect(0,0,W,H);c.save();c.translate(ox,oy);c.scale(sc,sc);c.globalAlpha=0.55;for(const p of S.pegs)plxPegDraw(c,p.x,p.y,PLPR,p.k,p.used,0);c.globalAlpha=0.9;for(const b of sh.balls)if(b.alive)plxBallDraw(c,b.x,b.y,b.r,b.k,b.age*0.05);c.restore();plxRaf=requestAnimationFrame(loop)};plxRaf=requestAnimationFrame(loop)}
-function plxHow(){plxScreen(`<div class="plpanel"><h2>Come si gioca</h2><ol class="plhow"><li><b>Trascina</b> sul tabellone per scegliere da dove cade la palla, poi <b>lascia</b> per lanciarla.</li><li>Ogni piolo che tocchi dà <b class="cP">Punti</b>. Le molle rosse e i secchi danno <b class="cM">Molt</b>. A fine lancio: Punti × Molt.</li><li>Ogni piolo vale una volta per lancio. Il <b>secchio fortunato</b> che si muove in fondo ti regala un lancio in più.</li><li>Supera il bersaglio entro i lanci. Tre turni per anti: Piccola, Grande e Boss, che ha una regola cattiva.</li><li>Nel negozio compri <b>palle</b> con poteri, <b>cimeli</b> che cambiano le regole e <b>pioli</b> speciali da piazzare dove vuoi.</li><li>Anti 8 e hai vinto. Poi si continua all'infinito.</li></ol><button class="plb go" id="plBk"><b>Ho capito</b></button></div>`,'menu');$('plBk').onclick=()=>{plxSnd('tap');plxHome()}}
+function plxHow(){plxScreen(`<div class="plpanel"><h2>Come si gioca</h2><ol class="plhow"><li><b>Trascina</b> sul tabellone per scegliere da dove cade la palla, poi <b>lascia</b> per lanciarla.</li><li>Ogni piolo che tocchi dà <b class="cP">Punti</b>. Le molle rosse e i secchi danno <b class="cM">Molt</b>. A fine lancio: Punti × Molt.</li><li>Ogni piolo vale una volta per lancio. Il <b>secchio fortunato</b> che si muove in fondo ti regala un lancio in più.</li><li>Supera il bersaglio entro i lanci. Tre turni per anti: Piccola, Grande e Boss, che ha una regola cattiva.</li><li>Nel negozio compri <b>palle</b> con poteri, <b>cimeli</b> che cambiano le regole e <b>pioli</b> speciali da piazzare dove vuoi.</li><li>Anti 8 e hai vinto. Poi si continua all'infinito.</li></ol><button class="plb" id="plLg"><b>Cosa fa ogni piolo</b></button><button class="plb go" id="plBk"><b>Ho capito</b></button></div>`,'menu');$('plBk').onclick=()=>{plxSnd('tap');plxHome()};$('plLg').onclick=()=>{plxSnd('tap');plxLegend()}}
 function plxNewScreen(){const D=plxLoad();const bags=[{k:'classic',n:'Sacca classica',d:'6 palle classiche. Pulita, da imparare.'},{k:'heavy',n:'Sacca pesante',d:'3 Pesanti e 3 classiche. Tanti punti per piolo.'},{k:'chaos',n:'Sacca del caos',d:'6 palle tutte diverse.',lock:D.best.ante<3,lk:'Arriva all\'anti 3'}];
  const r=plxScreen(`<div class="plpanel"><h2>Nuova partita</h2><p class="plsub">Scegli la sacca</p><div class="plbags">${bags.map(b=>`<button class="plbag" data-bag="${b.k}" ${b.lock?'disabled':''}><span class="plbagb">${(b.k==='classic'?['classic','classic','classic']:b.k==='heavy'?['heavy','heavy','classic']:['twins','ghost','bomb']).map(k=>plxBallCv(k,30)).join('')}</span><b>${b.n}</b><small>${b.lock?'🔒 '+b.lk:b.d}</small></button>`).join('')}</div>
  <p class="plsub">Difficoltà</p><div class="plstakes">${[0,1,2,3].map(i=>`<button class="plst${i===Math.min(D.stake,i)&&i<=D.stake?'':''}" data-st="${i}" ${i>D.stake?'disabled':''}>${['Bianca','Rossa','Viola','Nera'][i]}</button>`).join('')}</div><p class="plmut" id="plStD">Bersagli normali.</p>
@@ -5660,29 +5680,31 @@ function plxBossFor(S){if(!S.bossK){const R=S.rnd,P=PLBOSS.filter(b=>S.ante>=3||
 function plxBlind(){const S=PLS;S.phase='blind';plxSave();plxMus('plxShop');const bo=plxBossFor(S);
  const nm=['Piccola','Grande','Boss'];const card=i=>`<div class="plblind${i===S.blind?' cur':''}${i<S.blind?' done':''}${i===2?' boss':''}"><em>${nm[i]}</em><b>${plxFmt(plTarget(S.ante,i,S.stake))}</b><small>${i===2?esc(bo.n)+': '+esc(bo.d):'Ricompensa '+[3,4,5][i]+' oro'}</small>${i<S.blind?'<i class="ok">✓</i>':''}</div>`;
  const r=plxScreen(`<div class="plpanel"><div class="pltop"><span>Anti <b>${S.ante}</b>/8</span><span class="plgold">${S.gold} oro</span></div><div class="plblinds">${[0,1,2].map(card).join('')}</div>${plxRelBar(S)}<p class="plmut">Sacca: ${S.bag.length} palle · ${plShots(Object.assign({},S,{boss:S.blind===2?bo:null}))} lanci per turno</p><button class="plb go" id="plGo"><b>Gioca: ${nm[S.blind]}</b></button><button class="plb ghost" id="plQ"><b>Esci (la partita resta salvata)</b></button></div>`,'menu');
- $('plGo').onclick=()=>{plxSnd('tap');plxStartRound()};$('plQ').onclick=()=>{plxSnd('tap');plxSave();plxHome()};plxRelWire(r)}
+ $('plGo').onclick=()=>{plxSnd('tap');plxStartRound()};if(S.blind===2)plxTip('boss','<b>Turno Boss!</b> Ogni boss ha una regola cattiva, la vedi nel riquadro rosso. Battilo e passi all\'anti successiva.');else if(S.ante===1&&S.blind===0)plxTip('blind','<b>Ogni anti ha tre turni:</b> Piccola, Grande e Boss. Il numero è il punteggio da raggiungere. Dopo ogni turno vinto si va al negozio.',{btn:'Vai'});$('plQ').onclick=()=>{plxSnd('tap');plxSave();plxHome()};plxRelWire(r)}
 function plxRelBar(S,sell){return`<div class="plrels">${Array.from({length:S.slots},(_,i)=>{const k=S.rel[i];return k?`<button class="plrel r${PLREL[k].r}" data-rel="${k}" data-i="${i}"><i class="plri">${PLRIC[k]||'✦'}</i><b>${esc(PLREL[k].n)}</b>${sell?`<small>Vendi ${Math.floor(plxRelPrice(k)/2)}</small>`:''}</button>`:'<span class="plrel empty">libero</span>'}).join('')}</div>`}
 function plxRelWire(r,sell){r.querySelectorAll('[data-rel]').forEach(b=>b.onclick=()=>{const k=b.dataset.rel;if(sell){const S=PLS;S.gold+=Math.floor(plxRelPrice(k)/2);S.rel.splice(+b.dataset.i,1);plxSnd('buy');plxSave();return plxShop()}plxToast(`<b>${esc(PLREL[k].n)}</b><br>${esc(PLREL[k].d)}`)})}
 function plxToast(h){const o=document.querySelector('.pltoast');if(o)o.remove();const d=document.createElement('div');d.className='pltoast';d.innerHTML=h;(document.getElementById('pdx')||document.body).appendChild(d);d.onclick=()=>d.remove();setTimeout(()=>d.remove(),3500)}
 function plxStartRound(){const S=PLS;S.boss=S.blind===2?plxBossFor(S):null;S.bk=plBuckets(S.boss);S.tax=S.boss&&S.boss.k==='tax';S.score=0;S.shot=0;S.free=0;S.target=plTarget(S.ante,S.blind,S.stake);for(const p of S.pegs){p.fire=0;p.x=p.x0}const d=S.bag.slice();for(let i=d.length-1;i>0;i--){const j=Math.floor(S.rnd()*(i+1));[d[i],d[j]]=[d[j],d[i]]}S.deck=d;S.hand=[];while(S.hand.length<3&&S.deck.length)S.hand.push(S.deck.shift());S.sel=0;S.phase='play';S.cupPh=S.rnd()*6;plxSave();plxPlay()}
 function plxPlay(resumed){const S=PLS;plxMus(S.boss?'plxBoss':'plxPlay');const nm=['Piccola','Grande','Boss'][S.blind];
- const r=plxScreen(`<div class="plplay"><div class="plhud"><div class="plh1"><span class="plrd">Anti ${S.ante} · ${nm}${S.boss?' · <i>'+esc(S.boss.n)+'</i>':''}</span><span class="plgold" id="plGold">${S.gold} oro</span></div><div class="plscore"><div class="plsc"><small>Punteggio</small><b id="plTot">${plxFmt(S.score)}</b></div><div class="plbar"><i id="plBar" style="width:${Math.min(100,S.score/S.target*100)}%"></i></div><div class="plsc r"><small>Bersaglio</small><b>${plxFmt(S.target)}</b></div></div><div class="plpm"><span class="cP" id="plP">0</span><i>×</i><span class="cM" id="plM">1</span><span class="plshots" id="plShots"></span></div></div><div class="plboard"><canvas id="plCv"></canvas></div><div class="plhand" id="plHand"></div><div class="plrelmini">${S.rel.map(k=>`<button data-rel="${k}">${PLRIC[k]||'✦'} ${esc(PLREL[k].n)}</button>`).join('')}</div></div>`,'play');
- plxRelWire(r);plxHand();plxShotsLbl();plxBoard()}
+ const r=plxScreen(`<div class="plplay"><div class="plhud"><div class="plh1"><span class="plrd">Anti ${S.ante} · ${nm}${S.boss?' · <i>'+esc(S.boss.n)+'</i>':''}</span><span class="plgold" id="plGold">${S.gold} oro</span></div><div class="plscore"><div class="plsc"><small>Punteggio</small><b id="plTot">${plxFmt(S.score)}</b></div><div class="plbar"><i id="plBar" style="width:${Math.min(100,S.score/S.target*100)}%"></i></div><div class="plsc r"><small>Bersaglio</small><b>${plxFmt(S.target)}</b></div></div><div class="plpm"><span class="cP" id="plP">0</span><i>×</i><span class="cM" id="plM">1</span><span class="plshots" id="plShots"></span><button class="plq" id="plQ" aria-label="Legenda">?</button></div></div><div class="plboard"><canvas id="plCv"></canvas></div><div class="plhand" id="plHand"></div><div class="plrelmini">${S.rel.map(k=>`<button data-rel="${k}">${PLRIC[k]||'✦'} ${esc(PLREL[k].n)}</button>`).join('')}</div></div>`,'play');
+ plxRelWire(r);plxHand();plxShotsLbl();plxBoard();$('plQ').onclick=()=>{plxSnd('tap');plxLegend()};
+ plxTip('aim','<b>Benvenuto!</b> Trascina il dito sul tabellone per scegliere da dove cade la palla, poi <b>lascia</b> per lanciarla.<br>Ogni piolo che tocca dà punti. Il <b>?</b> in alto ti spiega cosa fa ogni piolo.',{top:1,btn:'Proviamo'})}
 function plxShotsLbl(){const S=PLS,n=plShots(S)+S.free-S.shot;const e=$('plShots');if(e)e.innerHTML=`<b>${n}</b> ${n===1?'lancio':'lanci'}`}
 function plxHand(){const S=PLS,h=$('plHand');if(!h)return;h.innerHTML=S.hand.map((k,i)=>`<button class="plhb${i===S.sel?' on':''}" data-h="${i}">${plxBallCv(k,40)}<b>${esc(PLBALL[k].n)}</b></button>`).join('')+`<span class="plbag">${S.deck.length} nella sacca</span>`;plxPaintBalls(h);h.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h,k=S.hand[i];if(S.sel===i)plxToast(`<b>${esc(PLBALL[k].n)}</b><br>${esc(PLBALL[k].d)}`);S.sel=i;plxSnd('tap');plxHand()})}
 function plxBoard(){const S=PLS,cv=$('plCv'),box=cv.parentElement;const d=Math.min(2,devicePixelRatio||1);
  const fit=()=>{const W=box.clientWidth,H=box.clientHeight;const sc=Math.min(W/PLW,H/PLH);cv.style.width=PLW*sc+'px';cv.style.height=PLH*sc+'px';cv.width=PLW*sc*d;cv.height=PLH*sc*d;return sc};let sc=fit();
- const c=cv.getContext('2d');let aimX=PLW/2,aiming=false,sh=null,parts=[],pops=[],shake=0,t=0,flash=0,preview=null,slam=null,speed=1;
+ const c=cv.getContext('2d');let aimX=PLW/2,aiming=false,sh=null,parts=[],pops=[],shake=0,t=0,flash=0,preview=null,slam=null,speed=2;
  const toX=e=>{const R=cv.getBoundingClientRect();return Math.max(14,Math.min(PLW-14,(e.clientX-R.left)/R.width*PLW))};
  const canShoot=()=>!sh&&!slam&&S.phase==='play'&&S.hand.length;
  const prev=()=>{preview=null;if(!plHas(S,'crystal')||!canShoot())return;const T=JSON.parse(JSON.stringify({pegs:S.pegs,bk:S.bk,cup:S.cup,rel:S.rel,boss:S.boss,gold:S.gold,bag:S.bag,slots:S.slots,cupPh:S.cupPh}));T.rnd=()=>0.5;const s2=plStartShot(T,S.hand[S.sel],aimX);s2.balls[0].vx=0;const pts=[];for(let i=0;i<150&&!s2.done;i++){plStep(T,s2);if(i%3===0&&s2.balls[0])pts.push([s2.balls[0].x,s2.balls[0].y])}preview=pts};
- cv.onpointerdown=e=>{if(!canShoot()){if(sh){speed=speed===1?3:1}return}aiming=true;aimX=toX(e);cv.setPointerCapture(e.pointerId);prev()};
+ cv.onpointerdown=e=>{if(!canShoot()){if(sh){speed=speed===2?5:2}return}aiming=true;aimX=toX(e);cv.setPointerCapture(e.pointerId);prev()};
  cv.onpointermove=e=>{if(!aiming)return;aimX=toX(e);prev()};
  cv.onpointerup=e=>{if(!aiming)return;aiming=false;preview=null;if(!canShoot())return;const k=S.hand.splice(S.sel,1)[0];S.sel=0;sh=plStartShot(S,k,aimX);S.sh=sh;plxSee('b',k);plxSnd('tap');if(S.tax)$('plGold').textContent=S.gold+' oro';if(S.deck.length)S.hand.push(S.deck.shift());plxHand()};
  const popTxt=(x,y,s,col,big)=>pops.push({x,y,s,col,t:0,big});
  const burst=(x,y,col,n)=>{for(let i=0;i<n;i++){const a=Math.random()*6.28,v=1+Math.random()*3;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,c:col,l:30+Math.random()*20})}};
  const endShot=()=>{const n=plShots(S);const res=plFinish(S,sh,S.shot,n);S.shot++;if(sh.free)S.free+=sh.free;slam={res,t:0};plxSnd('slam');S.best=Math.max(S.best||0,res.sc);if(res.sc>PLX.best.score)PLX.best.score=res.sc;sh=null;S.sh=null};
  const afterSlam=()=>{const S2=S;S2.score+=slam.res.sc;$('plTot').textContent=plxFmt(S2.score);$('plBar').style.width=Math.min(100,S2.score/S2.target*100)+'%';$('plGold').textContent=S2.gold+' oro';$('plP').textContent='0';$('plM').textContent='1';slam=null;plxShotsLbl();plxSave();
+  plxTip('score',`<b>Com'è andato?</b> I <b class="cP">Punti</b> vengono dai pioli, i <b class="cM">Molt</b> dalle molle rosse, dalle stelle e dal secchio in cui cade la palla. Punti × Molt si somma al punteggio.<br>Raggiungi il <b>bersaglio</b> prima di finire i lanci. Ti restano ${plShots(S2)+S2.free-S2.shot} lanci.`,{top:1});
   const left=plShots(S2)+S2.free-S2.shot;if(S2.score>=S2.target)return setTimeout(()=>plxRoundWin(left),500);if(left<=0||(!S2.hand.length&&!S2.deck.length))return setTimeout(()=>plxGameOver(),700)};
  const frame=()=>{if(!document.body.contains(cv))return;t++;
   if(sh){for(let k=0;k<speed;k++){plStep(S,sh);for(const e of sh.ev){if(e.k==='hit'){plxSnd(e.pk==='m'||e.pk==='x'||e.pk==='o'||e.pk==='b'||e.pk==='r'?e.pk:'hit',e.n);const col=PLPEG[e.pk].c;burst(e.x,e.y,col,e.pk==='n'?3:9);if(e.X!==1)popTxt(e.x,e.y-10,'×'+String(e.X).replace('.',','),'#ffd23f',1);else if(e.M)popTxt(e.x,e.y-10,'+'+e.M+' Molt','#ff4d6d');else if(e.P)popTxt(e.x,e.y-10,'+'+e.P,'#7fdcff');if(e.pk==='x'||e.pk==='b')shake=8}else if(e.k==='bucket'){plxSnd('bucket');if(e.m)popTxt(e.x,PLBY-20,'+'+e.m+' Molt','#ff4d6d',1);burst(e.x,PLBY,'#ffd23f',14)}else if(e.k==='cup'){plxSnd('cup');popTxt(e.x,PLBY-40,'LANCIO GRATIS!','#80ed99',1);flash=12}else if(e.k==='wall')plxSnd('wall');else if(e.k==='split')plxSnd('split');else if(e.k==='boom'){shake=12;burst(e.x,e.y,'#ff7a1a',24)}}sh.ev.length=0;if(sh.done){endShot();break}}
@@ -5703,7 +5725,7 @@ function plxBoard(){const S=PLS,cv=$('plCv'),box=cv.parentElement;const d=Math.m
   for(const p of S.pegs)plxPegDraw(c,p.x,p.y,PLPR+(p.flash>0?p.flash*0.12:0),p.tmp||p.k,!!p.used,t,p.lv);
   for(const p of S.pegs)if(p.fire){c.fillStyle='rgba(255,122,26,.6)';c.beginPath();c.arc(p.x,p.y-PLPR-2+Math.sin(t*0.3+p.x)*1.5,2.5,0,7);c.fill()}
   // launcher & preview
-  if(canShoot()){const k=S.hand[S.sel];c.strokeStyle='rgba(255,255,255,.35)';c.setLineDash([4,6]);c.lineWidth=2;c.beginPath();c.moveTo(aimX,44);c.lineTo(aimX,108);c.stroke();c.setLineDash([]);if(preview){c.strokeStyle='rgba(199,125,255,.75)';c.lineWidth=2.5;c.beginPath();preview.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()}plxBallDraw(c,aimX,40,k==='heavy'?12:k==='mini'?5.5:PLR0+1,k,Math.sin(t*0.05)*0.3);c.fillStyle='rgba(255,255,255,.5)';c.font='700 11px Archivo,sans-serif';c.textAlign='center';if(!S.shot&&!aiming)c.fillText('trascina e lascia',PLW/2,20)}
+  if(canShoot()){const k=S.hand[S.sel];c.strokeStyle='rgba(255,255,255,.35)';c.setLineDash([4,6]);c.lineWidth=2;c.beginPath();c.moveTo(aimX,44);c.lineTo(aimX,108);c.stroke();c.setLineDash([]);if(preview){c.strokeStyle='rgba(199,125,255,.75)';c.lineWidth=2.5;c.beginPath();preview.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()}plxBallDraw(c,aimX,40,k==='heavy'?11:k==='mini'?5.5:PLR0+1,k,Math.sin(t*0.05)*0.3);c.fillStyle='rgba(255,255,255,.5)';c.font='700 11px Archivo,sans-serif';c.textAlign='center';if(!S.shot&&!aiming)c.fillText('trascina e lascia',PLW/2,20)}
   if(sh)for(const b of sh.balls)if(b.alive){c.fillStyle='rgba(255,255,255,.12)';c.beginPath();c.arc(b.x-b.vx*2,b.y-b.vy*2,b.r*0.9,0,7);c.fill();plxBallDraw(c,b.x,b.y,b.r,b.k,b.age*0.08*(b.vx>0?1:-1))}
   // particles & popups
   for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.x+=q.vx;q.y+=q.vy;q.vy+=0.12;q.l--;c.globalAlpha=Math.max(0,q.l/40);c.fillStyle=q.c;c.fillRect(q.x-1.5,q.y-1.5,3,3);if(q.l<=0)parts.splice(i,1)}c.globalAlpha=1;
@@ -5731,7 +5753,7 @@ function plxShop(){const S=PLS;S.phase='shop';if(!S.shopO){S.shopO=plxGenShop(S)
  const card=(o,i)=>{if(o.sold)return`<div class="plitem sold"><small>venduto</small></div>`;const nm=o.t==='r'?PLREL[o.k].n:o.t==='b'?PLBALL[o.k].n:PLPEG[o.k].n,dd=o.t==='r'?PLREL[o.k].d:o.t==='b'?PLBALL[o.k].d:PLPEG[o.k].d+'. Sostituisce un piolo normale a tua scelta.',rar=o.t==='r'?PLREL[o.k].r:o.t==='b'?PLBALL[o.k].r:0;const full=o.t==='r'&&S.rel.length>=S.slots;
   return`<button class="plitem t${o.t} r${rar}" data-o="${i}" ${S.gold<o.p||full?'disabled':''}><span class="plit">${o.t==='r'?'Cimelio':o.t==='b'?'Palla':'Piolo'}</span>${o.t==='b'?plxBallCv(o.k,44):o.t==='p'?`<canvas data-peg="${o.k}" width="88" height="88" style="width:44px;height:44px"></canvas>`:`<span class="plrelic">${PLRIC[o.k]||'✦'}</span>`}<b>${esc(nm)}</b><small>${esc(dd)}</small><i class="plprice">${full?'Posti pieni':o.p+' oro'}</i></button>`};
  const r=plxScreen(`<div class="plpanel"><div class="pltop"><span>Negozio · Anti ${S.ante}</span><span class="plgold">${S.gold} oro</span></div><div class="plshop">${S.shopO.map(card).join('')}</div><button class="plb" id="plRr" ${S.gold<rrc?'disabled':''}><b>Rilancia · ${rrc} oro</b></button><p class="plsub">I tuoi cimeli (tocca per venderli)</p>${plxRelBar(S,1)}<details class="plbagd"><summary>La tua sacca: ${S.bag.length} palle</summary><div class="plbagl">${S.bag.map((k,i)=>`<button data-rm="${i}" title="${esc(PLBALL[k].n)}">${plxBallCv(k,34)}</button>`).join('')}</div><small class="plmut">Puoi togliere una palla per 2 oro (minimo 4 palle).</small></details><button class="plb go" id="plNx"><b>Avanti</b></button></div>`,'menu');
- plxRelWire(r,1);$('plNx').onclick=()=>{plxSnd('tap');S.shopO=null;plxBlind()};$('plRr').onclick=()=>{if(S.gold<rrc)return;S.gold-=rrc;S.rr=(S.rr||0)+1;const keep=S.shopO;S.shopO=plxGenShop(S);plxSnd('buy');plxShop()};
+ plxTip('shop','<b>Il negozio.</b> Con l\'oro compri:<br>• <b>Cimeli</b>: regole nuove sempre attive (fino a 5)<br>• <b>Palle</b>: entrano nella sacca con il loro potere<br>• <b>Pioli</b>: scegli tu dove piazzarli sul tabellone<br>L\'oro che non spendi dà interessi: 1 ogni 5.');plxRelWire(r,1);$('plNx').onclick=()=>{plxSnd('tap');S.shopO=null;plxBlind()};$('plRr').onclick=()=>{if(S.gold<rrc)return;S.gold-=rrc;S.rr=(S.rr||0)+1;const keep=S.shopO;S.shopO=plxGenShop(S);plxSnd('buy');plxShop()};
  r.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(S.bag.length<=4||S.gold<2)return plxToast('Servono almeno 4 palle e 2 oro.');S.gold-=2;S.bag.splice(+b.dataset.rm,1);plxSnd('tap');plxShop()});
  r.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=S.shopO[+b.dataset.o];if(S.gold<o.p)return;if(o.t==='p')return plxPlace(o);S.gold-=o.p;o.sold=1;if(o.t==='r'){S.rel.push(o.k);plxSee('r',o.k)}else{S.bag.push(o.k);plxSee('b',o.k)}plxSnd('buy');plxShop()})}
 function plxPlace(o){const S=PLS;const r=plxScreen(`<div class="plpanel"><h2>Dove lo metti?</h2><p class="plsub">Tocca un piolo normale per trasformarlo in <b>${esc(PLPEG[o.k].n)}</b>.</p><div class="plboard place"><canvas id="plCv2"></canvas></div><button class="plb ghost" id="plBk"><b>Annulla</b></button></div>`,'menu');
@@ -5742,6 +5764,23 @@ function plxPlace(o){const S=PLS;const r=plxScreen(`<div class="plpanel"><h2>Dov
 function plxDex(tab){const D=plxLoad();const T={b:['Palle',PLBALL],r:['Cimeli',PLREL],p:['Pioli',PLPEG]};const [nm,L]=T[tab];const ks=Object.keys(L),got=ks.filter(k=>D.dex[tab][k]).length;
  const r=plxScreen(`<div class="plpanel"><h2>Palledex</h2><div class="pltabs">${Object.keys(T).map(k=>`<button class="pltab${k===tab?' on':''}" data-tab="${k}">${T[k][0]}</button>`).join('')}</div><p class="plsub">${got}/${ks.length} scoperti</p><div class="pldex">${ks.map(k=>{const ok=D.dex[tab][k];const it=L[k];return`<div class="pldx${ok?'':' lock'} r${it.r||0}">${tab==='b'?plxBallCv(k,46):tab==='p'?`<canvas data-peg="${k}" width="92" height="92" style="width:46px;height:46px"></canvas>`:`<span class="plrelic">${ok?(PLRIC[k]||'✦'):'?'}</span>`}<b>${ok?esc(it.n):'???'}</b><small>${ok?esc(it.d):tab==='b'?'Comprala nel negozio per scoprirla':'Ancora da trovare'}</small></div>`}).join('')}</div><button class="plb ghost" id="plBk"><b>Indietro</b></button></div>`,'menu');
  r.querySelectorAll('.pldx.lock canvas').forEach(c=>c.style.filter='brightness(0) opacity(.5)');r.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{plxSnd('tap');plxDex(b.dataset.tab)});$('plBk').onclick=()=>{plxSnd('tap');plxHome()}}
+// ---------- tutorial e legenda ----------
+function plxLegend(){const o=document.createElement('div');o.className='plov';const peg=k=>`<div class="pllg"><canvas data-peg="${k}" width="64" height="64" style="width:32px;height:32px"></canvas><p><b>${esc(PLPEG[k].n)}</b> ${esc(PLPEG[k].d)}</p></div>`;
+ o.innerHTML=`<div class="plovb"><h3>Cosa c'è sul tabellone</h3>
+ <p class="pllead">Ogni lancio somma <b class="cP">Punti</b> e <b class="cM">Molt</b>. Quando la palla cade in fondo: <b class="cP">Punti</b> × <b class="cM">Molt</b> = punteggio del lancio.</p>
+ <h4>Pioli</h4>${['n','m','x','o','b','r','g','s'].map(peg).join('')}
+ <div class="pllg"><span class="plsw lit"></span><p><b>Piolo acceso</b> L'hai già colpito in questo lancio: non dà altro fino al prossimo lancio.</p></div>
+ <h4>In fondo</h4>
+ <div class="pllg"><span class="plsw bk">+4</span><p><b>Secchi</b> Il secchio in cui cade la palla aggiunge quei <b class="cM">Molt</b>. Il centro vale di più, i lati un po' meno, quelli blu poco.</p></div>
+ <div class="pllg"><span class="plsw cup"></span><p><b>Secchio fortunato</b> Il trapezio verde che scivola avanti e indietro: se la palla ci passa dentro hai un <b>lancio gratis</b>.</p></div>
+ <h4>Palle e cimeli</h4>
+ <div class="pllg"><span class="plsw ball"></span><p><b>Palle in mano</b> In basso hai 3 palle: tocca per sceglierla, tocca di nuovo per leggere cosa fa. Dopo il lancio ne peschi un'altra dalla sacca.</p></div>
+ <div class="pllg"><span class="plsw rel">✦</span><p><b>Cimeli</b> Sotto le palle: effetti sempre attivi. Toccali per leggerli.</p></div>
+ <div class="pllg"><span class="plsw spd">⏩</span><p><b>Fretta?</b> Tocca il tabellone mentre la palla cade per velocizzare.</p></div>
+ <button class="plb go" id="plLgOk"><b>Chiaro</b></button></div>`;
+ (document.getElementById('pdx')||document.body).appendChild(o);plxPaintBalls(o);o.querySelector('#plLgOk').onclick=()=>{plxSnd('tap');o.remove()};o.onclick=e=>{if(e.target===o)o.remove()}}
+function plxTip(id,html,opt){const D=plxLoad();D.tut=D.tut||{};if(D.tut[id])return false;D.tut[id]=1;try{localStorage.setItem(PLKEY,JSON.stringify(Object.assign({},D,{cur:PLS?plxSnap(PLS):D.cur})))}catch(e){}
+ const o=document.createElement('div');o.className='pltip'+(opt&&opt.top?' top':'');o.innerHTML=`<div>${html}</div><button>${opt&&opt.btn||'Ok'}</button>`;(document.getElementById('pdx')||document.body).appendChild(o);o.querySelector('button').onclick=()=>{plxSnd('tap');o.remove();opt&&opt.then&&opt.then()};return true}
 
 function pxExit(){cancelAnimationFrame(pxUiRaf);pxClose();clearInterval(pxTick);menu()}
 let pxTick=0;
