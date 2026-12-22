@@ -4053,9 +4053,10 @@ function mapScreen(sel){
  if(RUN.coop){coStatus('map');coMapMarks()}
  $('bAbandon').onclick=()=>{if($('bAbandon').dataset.ok){if(RUN.coop)coLeave();RUN=null;saveRun();document.body.classList.remove('arena','arscr');menu()}else{$('bAbandon').dataset.ok=1;$('bAbandon').textContent='Sicuro?'}};
  {const mp=scr.querySelector('.map');if(mp&&sel)mp.addEventListener('click',e=>{if(e.target===mp||e.target.closest('svg'))mapScreen(null)})}
- if($('bLeg'))$('bLeg').onclick=()=>{const l=scr.querySelector('.mleg');if(l){window.__mlegOn=l.classList.toggle('on');MRH=0;fitMap.busy=0;requestAnimationFrame(()=>fitMap(sel))}};if(window.__mlegOn){const l=scr.querySelector('.mleg');if(l)l.classList.add('on')}
- window.scrollTo(0,0);requestAnimationFrame(()=>fitMap(sel));
+ if($('bLeg'))$('bLeg').onclick=()=>{const l=scr.querySelector('.mleg');if(l)window.__mlegOn=l.classList.toggle('on')};if(window.__mlegOn){const l=scr.querySelector('.mleg');if(l)l.classList.add('on')}
+ requestAnimationFrame(()=>mapScroll(sel));
 }
+function mapScroll(sel){const nd=document.querySelector('.ndet'),pan=scr.querySelector('.map'),sh=nd?nd.offsetHeight:0;if(pan&&pan.closest('.draft'))pan.closest('.draft').style.paddingBottom=sh?(sh+12)+'px':'';const f=scr.querySelector(sel?'.nd.sel':'.nd.av');if(!f)return;const r=f.getBoundingClientRect(),vis=window.innerHeight-sh,c=r.top+r.height/2;if(r.top<70||r.bottom>vis-10||!sel)window.scrollBy({top:c-vis/2,behavior:sel?'smooth':'instant'})}
 function enterNode(id){const n=node(id);RUN.at=id;RUN.path.push(id);if(n.k==='vault'){const ok=(RUN.keys||0)>0;if(ok)RUN.keys--;RUN.cur={s:'vault',locked:!ok};saveRun();sfx(ok?'lock':'nope');showCur();return}if(n.k==='pact'){RUN.cur={s:'pact',n:id};saveRun();sfx('lock');showCur();return}if(n.k==='auction'){RUN.cur={s:'auction'};saveRun();sfx('lock');showCur();return}if(n.foe)RUN.pend=id;saveRun();sfx('lock');
  if(n.foe){arenaFight(n);return}
  if(n.k==='shop'){RUN.shop=null;RUN.cur={s:'shop'}}else if(n.k==='rest')RUN.cur={s:'rest'};else if(n.k==='event')RUN.cur={s:'event',e:rpick(EVENTS.filter(e=>!e.ok||e.ok())).id};else{RUN.cur=rr()<0.5?{s:'treasure',o:relOffer(2)}:{s:'pow',o:withRW([0,35,45,20],()=>powOffer(3)),t:'Tesoro! Dentro c\'è un potere raro'};if(rr()<0.4){RUN.keys=(RUN.keys||0)+1;RUN.q.unshift({s:'msg',i:'key',h:'Una chiave!',p:"In fondo al forziere c'era anche una chiave d'oro: apre le stanze d'oro sulla mappa."})}}
