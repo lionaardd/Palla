@@ -5692,7 +5692,7 @@ function plxNewScreen(){const D=plxLoad();const bags=[{k:'classic',n:'Sacca clas
  let st=0;const sel=i=>{st=i;r.querySelectorAll('.plst').forEach(b=>b.classList.toggle('on',+b.dataset.st===i));$('plStD').textContent=['Bersagli normali.','Bersagli +25%.','Bersagli +50%.','Bersagli +75%. Vinci qui e sei leggenda.'][i]};sel(Math.min(D.stake,0));
  r.querySelectorAll('.plst').forEach(b=>b.onclick=()=>{plxSnd('tap');sel(+b.dataset.st)});
  r.querySelectorAll('.plbag').forEach(b=>b.onclick=()=>{plxSnd('buy');PLS=plNewRun((Math.random()*2**31)|0,b.dataset.bag,st);PLX.runs++;for(const k of PLS.bag)plxSee('b',k);plxSave();plxBlind()});$('plBk').onclick=()=>{plxSnd('tap');plxHome()}}
-function plxResume(){const S=PLS;if(S.phase==='shop')return plxShop();if(S.phase==='play'&&S.deck)return plxPlay(true);plxBlind()}
+function plxResume(){const S=PLS;if(!S.coll){S.coll=(S.pegs||[]).map(p=>({k:p.k,lv:p.lv||0}));if(S.coll.length<60)S.coll=plColl();if(S.phase==='play')S.phase='blind'}if(S.phase==='shop')return plxShop();if(S.phase==='play'&&S.deck)return plxPlay(true);plxBlind()}
 function plxComp(S){const cnt={};for(const o of S.coll)cnt[o.k]=(cnt[o.k]||0)+1;const n=S.coll.length;return`<div class="plcomp">${Object.keys(PLPEG).filter(k=>cnt[k]).map(k=>`<span title="${esc(PLPEG[k].n)}"><canvas data-peg="${k}" width="36" height="36" style="width:18px;height:18px"></canvas><b>${cnt[k]}</b><small>${Math.round(cnt[k]/n*100)}%</small></span>`).join('')}</div>`}
 function plxBossFor(S){if(!S.bossK){const R=S.rnd,P=PLBOSS.filter(b=>S.ante>=3||!['dark','one','flip'].includes(b.k));S.bossK=P[Math.floor(R()*P.length)].k}return PLBOSS.find(b=>b.k===S.bossK)}
 function plxBlind(){const S=PLS;S.phase='blind';plxSave();plxMus('plxShop');const bo=plxBossFor(S);
