@@ -1115,6 +1115,7 @@ body.arena details.arh{border:1px solid rgba(255,255,255,.2)!important;box-shado
 body.nt:not(.pdxon) .rchip.r4,.rchip.curse{background:rgba(157,78,221,.28)!important;border-color:#9d4edd!important}
 
 
+
 /* NT */
 body.nt:not(.pdxon){font-stretch:100%}
 body.nt:not(.pdxon):not(.home) .logo{font-family:Archivo,system-ui,sans-serif;font-weight:900;letter-spacing:-.02em;font-stretch:100%;-webkit-text-stroke:0;text-shadow:none}
@@ -1415,6 +1416,7 @@ body.nt:not(.pdxon) .rwin #bNew,body.nt:not(.pdxon) .rwin #bMn{display:inline-bl
 body.nt:not(.pdxon) .rwin #bNew{margin-right:6px!important}
 .csgo{position:sticky;bottom:0;z-index:6;display:grid;grid-template-columns:1fr 2fr;gap:8px;margin:10px -12px -12px;padding:10px 12px max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(13,17,38,.92) 16px)}
 .csgo .btn{margin:0!important;width:100%!important}
+body.nt:not(.pdxon) .taunt.bossd{background:rgba(13,17,38,.94)!important;color:#EEF2FF!important;border:1px solid rgba(255,255,255,.28)!important}
 /* /NT */
 </style>
 </head>
@@ -3975,7 +3977,7 @@ function saveRun(){try{RUN?localStorage.setItem(RUNK,JSON.stringify(RUN)):localS
 const rpick=a=>a[Math.floor(rr()*a.length)];
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rr()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const rels=()=>relSet(RUN.H.rel);
-const slots=()=>Math.min(6,1+Math.max(1,RUN.act))+(rels().multi?1:0)+(rels().c_blood?1:0);
+const slots=()=>(RUN.loop?6:Math.min(6,1+Math.max(1,RUN.act)))+(rels().multi?1:0)+(rels().c_blood?1:0);
 const xpNeed=lv=>20+lv*18;
 const NR=8,flS=r=>Math.max(1,Math.min(8,r));
 const TIERN=['','Facile','Normale','Difficile'],DROPN={pow:'una scelta di potere',up:'un potenziamento a scelta',rel:'una reliquia a scelta',gold:'oro extra',none:'solo oro ed esperienza'},DROPS={pow:'★',up:'▲',rel:'◆',gold:'●'};
@@ -4022,7 +4024,7 @@ function runBar(){
  const FL=famOf(H),setHtml=Object.entries(FL.L).map(([f,l])=>`<span class="rchip set" style="--fc:${FAMS[f].c}">${esc(FAMS[f].n)} ${ROMAN[l]}: ${esc(FAMS[f].d[l-1])}</span>`).join('');const relHtml=H.rel.map(k=>`<span class="rchip r${rrar(k)}"><b>${esc(RELS[k].n)}</b> ${esc(RELS[k].d)}</span>`).join('')+RCOMBO.filter(c=>R[c[2]]).map(c=>`<span class="rchip combo"><b>${esc(c[3])}</b> ${esc(c[4])}</span>`).join('');
  const nb=Object.keys(FL.L).length;
  return`<div class="rbar"><div class="rtop"><canvas class="rme" data-h="${H.ch||'hero'}"></canvas><div class="rst"><div class="rhp"><i style="width:${Math.round(hp/sp.max*100)}%"></i><b>${hp}/${sp.max}</b></div><div class="rxp"><i style="width:${Math.min(100,Math.round(H.xp/xpNeed(H.lv)*100))}%"></i></div></div><span class="rgold">${RUN.gold}</span><span class="rlv">Lv ${H.lv}</span>${RUN.keys?`<span class="rkey">${ICON.key}${RUN.keys}</span>`:''}${RUN.chest?`<span class="rch" title="Cassa ${CHR[RUN.chest.r].toLowerCase()}">${chestSvg(RUN.chest.r)}</span>`:''}</div>
- <div class="rpows">${Array.from({length:slots()},(_,i)=>{const p=H.pw[i];return p?`<div class="rpw"><canvas data-k="${p.k}" data-f="${p.k2||''}"></canvas><span><b>${esc(powName(p))}</b>${pips(p.l)}</span></div>`:'<div class="rpw empty"><span>Libero</span></div>'}).join('')}</div>
+ <div class="rpows">${Array.from({length:Math.max(slots(),H.pw.length)},(_,i)=>{const p=H.pw[i];return p?`<div class="rpw"><canvas data-k="${p.k}" data-f="${p.k2||''}"></canvas><span><b>${esc(powName(p))}</b>${pips(p.l)}</span></div>`:'<div class="rpw empty"><span>Libero</span></div>'}).join('')}</div>
  <details class="rstat"${statOpen?' open':''}><summary>${nb?`<i class="bdg">${nb} bonus</i>`:''}${H.rel.length?`<i class="bdg">${H.rel.length} ${H.rel.length>1?'reliquie':'reliquia'}</i>`:''}<span>Statistiche e dettagli</span></summary>${setHtml?`<div class="rsets">${setHtml}</div>`:''}${relHtml?`<div class="rrels">${relHtml}</div>`:''}<div class="stg">${heroStats(H).map(s=>`<span>${esc(s[1])}</span><b>${esc(s[2])}</b>`).join('')}</div></details>${RUN.coop?'<div id="coSt" class="cost"></div>':''}</div>`}
 function paintMinis(root){root.querySelectorAll('canvas[data-k]').forEach(c=>mini(c,c.dataset.k,-1,false,c.dataset.f||null));root.querySelectorAll('canvas.rme').forEach(c=>mini(c,c.dataset.h||'hero',0,false))}
 function arenaScreen(html){document.body.classList.add('arena','arscr');setMusic(RUN&&RUN.cur&&RUN.cur.s==='shop'?'shop':'map');showScreen(`<div class="ar">${runBar()}${html}</div>`);paintMinis(scr);if(RUN&&RUN.coop)coBar();{const d=scr.querySelector('.rstat');if(d)d.ontoggle=()=>{statOpen=d.open}}
@@ -4153,7 +4155,7 @@ function restScreen(){const H=RUN.H,sp=heroSpec(H),tr=H.pw.filter(p=>!p.k2&&p.l<
  arenaScreen(`<h2>Riposo</h2><p>Scegli una cosa sola.</p><div class="rest">
  <button class="btn" id="bR1">Riposa<small>Curi ${Math.round(Math.min(sp.max-sp.hp,v3HealAmt(H,v3RestF()*(RUN.flask?2:1))))} vita${RUN.flask?' (borraccia)':''}</small></button>
  <button class="btn alt" id="bR2" ${tr.length?'':'disabled'}>Allenati<small>${tr.length?'Un potere sale di livello':'Nessun potere da allenare'}</small></button>
- <button class="btn alt" id="bR3" ${fu.length>=2?'':'disabled'}>Fondi due poteri<small>${fu.length>=2?'Due poteri al ${ROMAN[v3FuseL()]} diventano uno, liberando uno spazio':'Servono due poteri al livello ${ROMAN[v3FuseL()]}'}</small></button></div>`);
+ <button class="btn alt" id="bR3" ${fu.length>=2?'':'disabled'}>Fondi due poteri<small>${fu.length>=2?'Due poteri al '+ROMAN[v3FuseL()]+' diventano uno, liberando uno spazio':'Servono due poteri al livello '+ROMAN[v3FuseL()]}</small></button></div>`);
  $('bR1').onclick=()=>{v3Heal(H,v3RestF()*(RUN.flask?2:1));RUN.flask=0;sfx('puff');done()};
  $('bR2').onclick=()=>{RUN.cur={s:'train'};saveRun();showCur()};$('bR3').onclick=()=>{RUN.cur={s:'fuse',a:[]};saveRun();showCur()}}
 function trainScreen(){const H=RUN.H;
