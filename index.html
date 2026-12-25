@@ -1494,6 +1494,13 @@ body.nt:not(.pdxon) .rchip.r4,.rchip.curse{background:rgba(157,78,221,.28)!impor
 .btn.big2.fihome{background:#120e1e!important;background-image:repeating-linear-gradient(90deg,#2a2340 0 6px,transparent 6px 12px),repeating-linear-gradient(90deg,#2a2340 0 6px,transparent 6px 12px)!important;background-size:100% 3px,100% 3px!important;background-position:0 4px,0 calc(100% - 4px)!important;background-repeat:no-repeat!important;border:2px solid #ffc23d!important;color:#ffc23d!important;box-shadow:0 3px 0 #05030a!important}
 .btn.big2.fihome b{display:block;font-family:Archivo,system-ui,sans-serif;font-stretch:68%;font-weight:900;letter-spacing:.04em;color:#ffc23d}
 .btn.big2.fihome small{display:block;color:#cfc6e8!important;opacity:1!important}
+#fiw .fi-look{max-width:520px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+#fiw .fi-lprev{display:block;width:288px;height:288px;max-width:100%;margin:12px auto 4px;image-rendering:pixelated;background:radial-gradient(circle at 50% 60%,#2a2340,#0e0b16 70%);border:2px solid var(--line);border-radius:3px}
+#fiw .fi-sw{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#fiw .fi-sw button{appearance:none;font:inherit;font-stretch:75%;font-weight:800;font-size:14px;color:#d9d2f0;background:var(--pan);border:2px solid var(--line);border-radius:3px;padding:6px;display:flex;align-items:center;gap:7px;cursor:pointer}
+#fiw .fi-sw button.on{border-color:var(--amb);color:var(--amb)}
+#fiw .fi-sw i{display:block;width:22px;height:22px;border:2px solid #05030a;flex:0 0 auto}
+#fiw .fi-look .fi-big{margin-top:18px}
 
 /* NT */
 body.nt:not(.pdxon){font-stretch:100%}
@@ -6571,7 +6578,7 @@ function fiDrawChar(c,ch,p,vis,wx,wy,wf,pal){const K=FISK[ch],P=FIPAL[pal||ch];c
   c.fillStyle=P.hr;c.beginPath();c.arc(X(HC[0]-0.5),Y(HC[1]+0.8),K.hr+0.4,Math.PI*0.95,Math.PI*2.15);c.fill();
   poly([[HC[0]-K.hr-0.4,HC[1]+1],[HC[0]-K.hr+0.6,HC[1]-2.6],[HC[0]-1.4,HC[1]+0.4]],P.hr);
   c.fillStyle=P.hrl;c.fillRect(Math.round(X(HC[0]-1)),Math.round(Y(HC[1]+K.hr+0.6)),3,1);
-  face(P.ey);
+  face(P.ey);fiAcc(c,ch,P,HC,K,ln,dot,poly);
   ln([N[0]-2.4,N[1]-0.8],[N[0]+2.2,N[1]-1],2.4,P.scd);ln([N[0]-2.2,N[1]-0.5],[N[0]+2,N[1]-0.7],1.4,P.sc);
   // spada
   const hand=AF[1];const tip=fc(hand,18),gd1=fc(hand,1.6);
@@ -6581,7 +6588,7 @@ function fiDrawChar(c,ch,p,vis,wx,wy,wf,pal){const K=FISK[ch],P=FIPAL[pal||ch];c
   limb(Sh,AF[0],3,P.co,P.cod,P.col);limb(AF[0],AF[1],2.6,P.co,P.cod);dot(hand,1.4,P.sk);
   if(vis)vis.tip=[tip,fc(hand,4)];
  }else if(ch==='bronco'){
-  const bn=chain('bn',[HC[0]-3.6,HC[1]+1.4],3,2.4,0.2);strip(bn,1.8,1.2,P.bn,P.bnd);
+  if(!P.ac){const bn=chain('bn',[HC[0]-3.6,HC[1]+1.4],3,2.4,0.2);strip(bn,1.8,1.2,P.bn,P.bnd)}
   limb(Sh,AB[0],4.4,P.skd,P.ol);limb(AB[0],AB[1],4.4,P.gmd,P.ol);dot(AB[1],3.4,P.gmd);
   limb(H,LB[0],4.6,P.pad,P.ol);limb(LB[0],LB[1],4.2,P.pad,P.ol);limb(LB[1],[LB[1][0]+2.6,LB[1][1]-0.4],3.4,P.bo,P.ol);
   limb(H,LF[0],4.6,P.pa,P.pad);limb(LF[0],LF[1],4.2,P.pa,P.pad);limb(LF[1],[LF[1][0]+2.8,LF[1][1]-0.4],3.6,P.bo,P.ol);
@@ -6593,9 +6600,9 @@ function fiDrawChar(c,ch,p,vis,wx,wy,wf,pal){const K=FISK[ch],P=FIPAL[pal||ch];c
   ln(R(hx-ty*4.6+tx*1.2,hy+tx*4.6+ty*1.2),R(hx+ty*4.6+tx*1.2,hy-tx*4.6+ty*1.2),1.6,P.ovd);
   dot(HC,K.hr,P.sk);dot([HC[0]-1.2,HC[1]-0.6],K.hr-1.4,P.skd);dot([HC[0]+0.4,HC[1]+0.4],K.hr-0.9,P.sk);
   poly([[HC[0]-0.6,HC[1]-1.6],[HC[0]+K.hr+0.6,HC[1]-1.6],[HC[0]+K.hr-1,HC[1]-K.hr-1.4],[HC[0]-1.4,HC[1]-K.hr+0.2]],P.bd);
-  ln([HC[0]-K.hr+0.2,HC[1]+2.2],[HC[0]+K.hr-0.4,HC[1]+2.6],1.5,P.bn);
+  if(!P.ac)ln([HC[0]-K.hr+0.2,HC[1]+2.2],[HC[0]+K.hr-0.4,HC[1]+2.6],1.5,P.bn);
   c.fillStyle=P.skl;c.fillRect(Math.round(X(HC[0]-0.5)),Math.round(Y(HC[1]+K.hr+0.2)),2,1);
-  face(P.ey);
+  face(P.ey);fiAcc(c,ch,P,HC,K,ln,dot,poly);
   limb(Sh,AF[0],4.6,P.sk,P.skd,P.skl);limb(AF[0],AF[1],4.6,P.gm,P.gmd,P.gml);dot(AF[1],3.8,P.gmd);dot([AF[1][0]-0.3,AF[1][1]+0.5],2.9,P.gm);c.fillStyle=P.gml;c.fillRect(Math.round(X(AF[1][0]-1)),Math.round(Y(AF[1][1]+2)),2,1);
   if(vis)vis.tip=[AF[1],AF[0]];
  }else{
@@ -6612,8 +6619,8 @@ function fiDrawChar(c,ch,p,vis,wx,wy,wf,pal){const K=FISK[ch],P=FIPAL[pal||ch];c
   const hp=(sc,dy)=>{const pts=[[HC[0]+4.6,HC[1]+1.4]];for(let k=0;k<tips.length;k++){pts.push([HC[0]+tips[k][0]*sc,HC[1]+tips[k][1]*sc+dy]);if(vals[k])pts.push([HC[0]+vals[k][0],HC[1]+vals[k][1]+dy])}pts.push([HC[0]-4.6,HC[1]-1.6]);pts.push([HC[0]-2,HC[1]+2.6]);pts.push([HC[0]+2.6,HC[1]+3]);return pts};
   poly(hp(1.04,-0.4),P.hrd);poly(hp(0.92,0.2),P.hr);
   c.fillStyle=P.hrl;c.fillRect(Math.round(X(HC[0]-1)),Math.round(Y(HC[1]+7)),2,1);c.fillRect(Math.round(X(HC[0]+1)),Math.round(Y(HC[1]+8)),1,1);
-  ln([HC[0]-K.hr+0.4,HC[1]+2.2],[HC[0]+K.hr-0.2,HC[1]+2.6],1.6,P.ggd);dot([HC[0]+1.6,HC[1]+2.6],1.4,P.gg);
-  face(P.ey);
+  if(!P.ac){ln([HC[0]-K.hr+0.4,HC[1]+2.2],[HC[0]+K.hr-0.2,HC[1]+2.6],1.6,P.ggd);dot([HC[0]+1.6,HC[1]+2.6],1.4,P.gg)}
+  face(P.ey);fiAcc(c,ch,P,HC,K,ln,dot,poly);
   limb(Sh,AF[0],3.4,P.ja,P.jad,P.jal);limb(AF[0],AF[1],3.2,P.ja,P.jad);dot(AF[1],1.6,P.sk);
   if(vis)vis.tip=[AF[1],AB[1]];
  }
@@ -6721,6 +6728,48 @@ function fiChainsDraw(c,F,v,anc,pal){const P=FIPAL[pal];const defs=FICHN[F.ch];i
   for(let k=0;k<n-1;k++){const t=k/(n-1),w=w0+(w1-w0)*t;fiStroke(c,C[k][0],FIFL-C[k][1],C[k+1][0],FIFL-C[k+1][1],w,P[cm])}
   for(let k=0;k<n-1;k+=2){fiStroke(c,C[k][0],FIFL-C[k][1]-0.6,C[k+1][0],FIFL-C[k+1][1]-0.6,1,P[cd])}}}
 
+// ================= FERMO IMMAGINE — personalizzazione =================
+const FIXC={x1:'#4a3420',x2:'#5e4428',x3:'#8a3a3a',x4:'#e8304a',x5:'#f2c330',x6:'#c08a16',x7:'#1c1c24',x8:'#d0d0d8',x9:'#6a6a78'};
+const FISKIN={
+ sera:[{n:'Originale',a:'#45aeac',o:{}},{n:'Cremisi',a:'#c9506a',o:{co:'#8e2b3e',cod:'#561626',col:'#c9506a',sc:'#f4efe2',scd:'#b9ae98',hr:'#7a4e2a',hrl:'#b07a44',pa:'#2f2c36',pad:'#1d1b22'}},
+  {n:'Notte',a:'#9a4ad8',o:{co:'#2c2b3e',cod:'#18172a',col:'#4a4866',sc:'#9a4ad8',scd:'#5e2492',hr:'#d8d8e8',hrl:'#ffffff'}},{n:'Sakura',a:'#f8a8c8',o:{co:'#e07aa6',cod:'#a84878',col:'#f8a8c8',sc:'#f4efe2',scd:'#b9ae98',hr:'#3a2430',hrl:'#6a4458'}},
+  {n:'Avorio',a:'#f2b43c',o:{co:'#e6ddc8',cod:'#a89c84',col:'#fff8e8',sc:'#f2b43c',scd:'#a87818',pa:'#3a3448',pad:'#24202e'}},{n:'Bosco',a:'#5aa85a',o:{co:'#3a7a3a',cod:'#24502a',col:'#5aa85a',sc:'#f08a2a',scd:'#a85a14',hr:'#5a3a1a',hrl:'#8a5a2a'}}],
+ bronco:[{n:'Originale',a:'#e47f42',o:{}},{n:'Blu e oro',a:'#58a0e6',o:{ov:'#2f6fb4',ovd:'#1e4677',ovl:'#58a0e6',bn:'#ec3a52',bnd:'#a51f3d',sk:'#a86a42',skd:'#6e4228',skl:'#c98c5c',gm:'#caa24a',gmd:'#7c5a22',gml:'#f2da8a',pa:'#4a5236',pad:'#30361f',bd:'#1c1414',tk:'#2b2b3a'}},
+  {n:'Nero',a:'#ec3a52',o:{ov:'#2a2a32',ovd:'#16161c',ovl:'#4a4a56',bn:'#ec3a52',bnd:'#a51f3d',gm:'#b8c0cc',gmd:'#6a7280',gml:'#f0f4f8',tk:'#ec3a52'}},{n:'Mimetico',a:'#7a8a4a',o:{ov:'#5a6a3a',ovd:'#3a4626',ovl:'#7a8a4a',bn:'#c8b078',bnd:'#8a7a4a',pa:'#4a3e2a',pad:'#2e261a',tk:'#c8b078'}},
+  {n:'Lottatore',a:'#a858e0',o:{ov:'#7a3ab0',ovd:'#4e2272',ovl:'#a858e0',bn:'#f2c330',bnd:'#c08a16',gm:'#f2c330',gmd:'#a07a10',gml:'#fff0a0',tk:'#f2c330'}},{n:'Neve',a:'#9ad8ff',o:{ov:'#e8eef4',ovd:'#a8b4c4',ovl:'#ffffff',bn:'#4fb8ff',bnd:'#2a78b8',gm:'#9ad8ff',gmd:'#4a88b0',gml:'#e8f8ff',pa:'#4a5468',pad:'#2e3648',tk:'#4fb8ff'}}],
+ elio:[{n:'Originale',a:'#ffe34c',o:{}},{n:'Smeraldo',a:'#58c88e',o:{ja:'#2f8c5c',jad:'#1d5a3b',jal:'#58c88e',hr:'#c4f2ff',hrd:'#6fb6d6',hrl:'#ffffff',gg:'#ff6fb8',pa:'#3a2b42',pad:'#241a2a',sn:'#3c3c4a',snd:'#22222c'}},
+  {n:'Fuoco',a:'#ff7a2a',o:{ja:'#c42a2a',jad:'#7e1818',jal:'#e85a4a',hr:'#ff9a2a',hrd:'#c45a10',hrl:'#ffd08a',gg:'#ffe34c'}},{n:'Ombra',a:'#ff3b5a',o:{ja:'#24222e',jad:'#141218',jal:'#44404e',hr:'#eceaf4',hrd:'#9a98a8',hrl:'#ffffff',gg:'#ff3b5a',sn:'#ff3b5a',snd:'#a01d3a'}},
+  {n:'Mare',a:'#4fd8e8',o:{ja:'#1f7a8a',jad:'#124e5a',jal:'#3fb0c0',hr:'#4f8aff',hrd:'#2a52b8',hrl:'#a8c8ff',gg:'#ffe34c'}},{n:'Pop',a:'#ff6fb8',o:{ja:'#f2c330',jad:'#b08a10',jal:'#ffe27a',hr:'#ff6fb8',hrd:'#c03a80',hrl:'#ffc0e0',gg:'#4fe6ff'}}]};
+const FIACS={sera:['Nessuno','Benda sull\'occhio','Cappello a tesa larga','Cicatrice','Fascia rossa'],bronco:['Bandana','Elmetto','Occhiali scuri','Cicatrice','Testa rasata'],elio:['Occhialini','Cuffie','Cappuccio','Occhiali scuri','Cicatrice']};
+function fiLookKey(ch,lk){lk=lk||[0,0];const s=Math.max(0,Math.min(FISKIN[ch].length-1,lk[0]|0)),a=Math.max(0,Math.min(FIACS[ch].length-1,lk[1]|0));const k=ch+'~'+s+'~'+a;
+ if(!FIPAL[k]){FIPAL[k]=Object.assign({},FIPAL[ch],FISKIN[ch][s].o,FIXC,{ac:a});FIPALQ[k]=Object.entries(FIPAL[k]).filter(([n,v])=>n!=='ol'&&typeof v==='string').map(([n,v])=>fiRGB(v))}return k}
+function fiLookAcc(ch,lk){return(FISKIN[ch][(lk&&lk[0])|0]||FISKIN[ch][0]).a}
+function fiMyLook(ch){return(FIDATA.look&&FIDATA.look[ch])||[0,0]}
+function fiAcc(c,ch,P,HC,K,ln,dot,poly){const a=P.ac|0;if(!a)return;const r=K.hr,x=HC[0],y=HC[1];
+ if(a===3&&ch==='sera'||a===3&&ch==='bronco'||a===4&&ch==='elio'){ln([x+0.4,y+2.6],[x+2.8,y-1.8],1,'#8a3a3a');return}
+ if(ch==='sera'){if(a===1){ln([x-r,y+2.4],[x+r,y+0.6],1,'#1c1c24');dot([x+2,y+0.8],1.4,'#1c1c24')}
+  if(a===2){poly([[x-8,y+2.8],[x+8,y+2.8],[x+7,y+4],[x-7,y+4]],'#4a3420');poly([[x-3.6,y+3.8],[x+3.6,y+3.8],[x+2.8,y+7],[x-2.8,y+7]],'#5e4428');ln([x-3.4,y+4.2],[x+3.4,y+4.2],1,'#e8304a')}
+  if(a===4){ln([x-r,y+2.6],[x+r,y+2.6],1.4,'#e8304a');ln([x-r,y+2.6],[x-r-3,y+0.6],1,'#e8304a');ln([x-r,y+2.2],[x-r-2.6,y-0.8],1,'#e8304a')}}
+ if(ch==='bronco'){if(a===1){dot([x,y+1.6],r+0.8,'#c08a16');dot([x-0.3,y+2],r+0.2,'#f2c330');ln([x-r-2,y+1.2],[x+r+2.4,y+1],1.4,'#c08a16');c.fillStyle='#fff0a0';c.fillRect(Math.round(FIOX+x-1),Math.round(FIOY-(y+r+1.6)),2,1)}
+  if(a===2){ln([x-0.6,y+0.8],[x+r+0.6,y+0.8],1.6,'#1c1c24')}}
+ if(ch==='elio'){if(a===1){c.strokeStyle='#1c1c24';c.lineWidth=1.4;c.beginPath();c.arc(FIOX+x,FIOY-y,r+1.6,Math.PI*1.05,Math.PI*1.95);c.stroke();dot([x-0.6,y+0.2],2,'#1c1c24');dot([x-0.6,y+0.2],1.1,'#e8304a')}
+  if(a===2){poly([[x+r+0.6,y+0.4],[x+r-0.4,y+r+2],[x-1,y+r+3],[x-r-2,y+r],[x-r-3,y-2],[x-r+0.6,y-r]],P.jad);poly([[x+r,y+0.8],[x+r-0.8,y+r+1.2],[x-1,y+r+2],[x-r-1,y+r-0.6],[x-r-1.6,y-1]],P.ja)}
+  if(a===3){ln([x-0.4,y+0.8],[x+r+0.4,y+0.8],1.6,'#1c1c24')}}}
+// ---------- schermata ----------
+function fiLookScr(ch){ch=ch||FIDATA.ch||'sera';const L=fiMyLook(ch);fiMus('fiMenu');
+ fiScreen(`<div class="fi-look"><h2>Personalizza</h2><div class="fi-seg">${['sera','bronco','elio'].map(c=>`<button data-lc="${c}" class="${c===ch?'on':''}">${FICH[c].n}</button>`).join('')}</div>
+ <canvas id="fiLp" class="fi-lprev"></canvas>
+ <h3>Colori</h3><div class="fi-sw">${FISKIN[ch].map((s,k)=>{const P=Object.assign({},FIPAL[ch],s.o);const c1=ch==='sera'?P.co:ch==='bronco'?P.ov:P.ja,c2=ch==='sera'?P.sc:ch==='bronco'?P.bn:P.hr;return`<button data-sk="${k}" class="${k===L[0]?'on':''}"><i style="background:linear-gradient(90deg,${c1} 55%,${c2} 55%)"></i>${esc(s.n)}</button>`}).join('')}</div>
+ <h3>Accessorio</h3><div class="fi-seg">${FIACS[ch].map((n,k)=>`<button data-ak="${k}" class="${k===L[1]?'on':''}">${esc(n)}</button>`).join('')}</div>
+ <button class="fi-b fi-big fi-go" id="fiBk">Fatto</button></div>`,'fi-scr');
+ const set=(i,v)=>{const l=fiMyLook(ch).slice();l[i]=v;FIDATA.look=FIDATA.look||{};FIDATA.look[ch]=l;fiSave();fiSfx('sel');fiLookScr(ch)};
+ document.querySelectorAll('#fiw [data-lc]').forEach(b=>b.onclick=()=>{fiSfx('sel');fiLookScr(b.dataset.lc)});
+ document.querySelectorAll('#fiw [data-sk]').forEach(b=>b.onclick=()=>set(0,+b.dataset.sk));document.querySelectorAll('#fiw [data-ak]').forEach(b=>b.onclick=()=>set(1,+b.dataset.ak));
+ fiQ('#fiBk').onclick=()=>{fiSfx('ok');fiMenuScr()};
+ const cv=fiQ('#fiLp');cv.width=64;cv.height=64;const x=cv.getContext('2d');x.imageSmoothingEnabled=false;const key=fiLookKey(ch,fiMyLook(ch));const atk=Object.keys(FIAN[ch]).filter(k=>!k.endsWith('_b')&&FIM[ch][k]&&FIM[ch][k].on==='g');let t=0,cur=null,cf=0;
+ const loop=()=>{FIRAF=requestAnimationFrame(loop);t++;if(!cur&&t%110===60){cur=atk[(Math.random()*atk.length)|0];cf=0}let p;if(cur){p=fiAnimAt(ch,cur,cf/1.3);cf++;if(cf/1.3>(FIM[ch][cur].F||20)){cur=null}}else p=fiIdle(ch,t);
+  const s=fiSprite(ch,p,{pal:key});x.clearRect(0,0,64,64);x.fillStyle='#1a1530';x.fillRect(0,56,64,8);x.fillStyle='#2a2340';x.fillRect(0,56,64,1);if(s)x.drawImage(s,FIOX-32,FIOY-56,64,64,0,0,64,64)};loop()}
+
 Object.assign(TRK,{
  fiMenu:{bpm:96,sw:0.18,prog:[[45,'m7'],[41,'M7'],[43,'7'],[40,'m7']],bass:[0,null,null,0,null,null,7,null,0,null,12,null,10,null,7,null],stab:[3,7,11,15],ep:1,dk:{k:[0,10],s:[4,12],h:[2,6,10,14]},lead:[[0,76,3],[3,74,1],[4,72,4],[8,69,6],[16,72,2],[18,74,2],[20,76,4],[24,79,8],[32,77,3],[35,76,1],[36,74,4],[40,72,6],[48,71,2],[50,72,2],[52,74,4],[56,76,8]],vol:0.72,lfo:[2,5],lp:2000},
  fiF1:{bpm:138,sw:0,prog:[[45,'m'],[41,'M'],[43,'M'],[40,'m']],bass:[0,0,12,0,0,12,0,10,0,0,12,0,7,0,10,12],stab:[0,3,6,10,14],lw:'sawtooth',drums:3,lead:[[0,81,2],[2,84,2],[4,83,2],[6,81,2],[8,79,4],[12,76,4],[16,77,2],[18,79,2],[20,81,4],[24,76,8],[32,81,2],[34,84,2],[36,86,4],[40,84,4],[44,83,4],[48,81,2],[50,79,2],[52,77,2],[54,76,2],[56,81,8]],vol:0.6},
@@ -6734,44 +6783,77 @@ const FIACC={sera:'#45aeac',bronco:'#e47f42',elio:'#ffe34c'};
 const FICOL=['#5fe3ff','#ff5f96'];const FIACC2={sera:'#c9506a',bronco:'#58a0e6',elio:'#58c88e'};const FISPD=[0.5,1,1.6],FISPN=['Lento','Normale','Veloce'];
 const FICAT=[['atk','Attacca'],['spc','Speciali'],['mov','Muovi'],['def','Difendi']];
 const FIDIFF=['Facile','Normale','Difficile'];
-function fiLoad(){try{FIDATA=JSON.parse(localStorage.getItem(FIK_SAVE)||'null')}catch(e){}FIDATA=Object.assign({w:[0,0,0],l:[0,0,0],ch:'sera',op:'bronco',lvl:0,st:-1,spd:1,lt:0,hb:0,tut:0,par:{},n:0},FIDATA||{})}
+function fiLoad(){try{FIDATA=JSON.parse(localStorage.getItem(FIK_SAVE)||'null')}catch(e){}FIDATA=Object.assign({w:[0,0,0],l:[0,0,0],ch:'sera',op:'bronco',lvl:0,st:-1,spd:1,lt:0,gore:1,look:{},hb:0,tut:0,par:{},n:0},FIDATA||{})}
 function fiSave(){try{localStorage.setItem(FIK_SAVE,JSON.stringify(FIDATA))}catch(e){}}
 function fiRoot(){let r=document.getElementById('fiw');if(!r){r=document.createElement('div');r.id='fiw';document.body.appendChild(r)}r.hidden=false;document.body.classList.add('pdxon','fion');return r}
-function fiScreen(html,cls){fiStopLoop();const r=fiRoot();r.className=cls||'';r.innerHTML=html;r.scrollTop=0;fiPaintMinis(r);return r}
+function fiScreen(html,cls){fiStopLoop();fiAmbStop();const r=fiRoot();r.className=cls||'';r.innerHTML=html;r.scrollTop=0;fiPaintMinis(r);return r}
 function fiQ(s){return document.querySelector('#fiw '+s)}
 function fiOpen(){leaveHome();fiLoad();fiMenuScr()}
-function fiExit(){fiStopLoop();fiNetLeave();const r=document.getElementById('fiw');if(r){r.innerHTML='';r.hidden=true}document.body.classList.remove('pdxon','fion');FIS=null;menu()}
+function fiExit(){fiStopLoop();fiAmbStop();fiNetLeave();const r=document.getElementById('fiw');if(r){r.innerHTML='';r.hidden=true}document.body.classList.remove('pdxon','fion');FIS=null;menu()}
 function fiStopLoop(){cancelAnimationFrame(FIRAF);FIRAF=0;clearTimeout(fiStopLoop.t)}
 function fiMus(n){try{setMusic(n)}catch(e){}}
 function fiNm(){return(typeof myName==='string'&&myName.trim())?myName.trim().slice(0,14):'Tu'}
 // ---------- suoni ----------
-let FINB=null;function fiNoiseBuf(){const a=AC;if(!FINB){const n=a.sampleRate*0.6|0;FINB=a.createBuffer(1,n,a.sampleRate);const d=FINB.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}return FINB}
-function fiN(t,dur,type,f0,f1,vol,q){const a=AC,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=fiNoiseBuf();f.type=type;f.frequency.setValueAtTime(f0,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);f.Q.value=q||1;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(f).connect(g).connect(a.destination);s.start(t,Math.random()*0.3);s.stop(t+dur+0.02)}
-function fiT(t,dur,type,f0,f1,vol){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+0.02)}
+let FINB=null,FIAU=null;
+function fiNoiseBuf(){const a=AC;if(!FINB||FINB.sampleRate!==a.sampleRate){const n=a.sampleRate*1.2|0;FINB=a.createBuffer(1,n,a.sampleRate);const d=FINB.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}return FINB}
+function fiAu(){const a=AC;if(FIAU&&FIAU.a===a)return FIAU;const comp=a.createDynamicsCompressor();comp.threshold.value=-18;comp.knee.value=10;comp.ratio.value=5;comp.attack.value=0.002;comp.release.value=0.2;
+ const out=a.createGain();out.gain.value=0.95;comp.connect(out);out.connect(a.destination);const dry=a.createGain();dry.connect(comp);
+ const rv=a.createConvolver();const n=a.sampleRate*1.9|0,b=a.createBuffer(2,n,a.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);let lp=0;for(let i=0;i<n;i++){lp=lp*0.55+(Math.random()*2-1)*0.45;d[i]=lp*Math.pow(1-i/n,2.8)}}rv.buffer=b;const wet=a.createGain();wet.gain.value=0.9;rv.connect(wet);wet.connect(comp);
+ const sh=a.createWaveShaper();const cv=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/512-1;cv[i]=Math.tanh(x*4)}sh.curve=cv;const shg=a.createGain();shg.gain.value=0.55;sh.connect(shg);shg.connect(dry);
+ FIAU={a,dry,rv,sh};return FIAU}
+function fiBus(o){const A=fiAu();const g=AC.createGain();g.gain.value=1;if(o&&o.d)g.connect(A.sh);else g.connect(A.dry);if(o&&o.r){const s=AC.createGain();s.gain.value=o.r;g.connect(s);s.connect(A.rv)}if(o&&o.p!==undefined&&AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,o.p));p.connect(g);return p}return g}
+function fiN(t,dur,type,f0,f1,vol,q,o){const a=AC,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=fiNoiseBuf();f.type=type;f.frequency.setValueAtTime(f0,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);f.Q.value=q||1;
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+Math.min(0.006,dur*0.2));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(f).connect(g).connect(fiBus(o));s.start(t,Math.random()*0.6);s.stop(t+dur+0.05)}
+function fiT(t,dur,type,f0,f1,vol,o){const a=AC,os=a.createOscillator(),g=a.createGain();os.type=type;os.frequency.setValueAtTime(f0,t);if(f1)os.frequency.exponentialRampToValueAtTime(f1,t+dur);
+ if(o&&o.fm){const m=a.createOscillator(),mg=a.createGain();m.frequency.value=o.fm;mg.gain.value=o.fmd||f0*0.6;m.connect(mg).connect(os.frequency);m.start(t);m.stop(t+dur+0.05)}
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+(o&&o.at||0.004));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);os.connect(g).connect(fiBus(o));os.start(t);os.stop(t+dur+0.05)}
 const FISFX={
- sw:t=>fiN(t,0.09,'bandpass',2600,700,0.22,1.2),swh:t=>{fiN(t,0.16,'bandpass',1400,300,0.3,0.9)},
- hit:t=>{fiT(t,0.1,'sine',180,55,0.5);fiN(t,0.06,'lowpass',2400,600,0.35)},
- hitH:t=>{fiT(t,0.2,'sine',140,38,0.7);fiT(t,0.08,'square',90,40,0.15);fiN(t,0.14,'lowpass',3000,300,0.5)},
- ch:t=>{fiT(t,0.25,'triangle',1760,1700,0.12);fiT(t+0.02,0.3,'triangle',2637,2600,0.07);FISFX.hitH(t)},
- blk:t=>{fiT(t,0.08,'square',980,720,0.07);fiN(t,0.05,'highpass',3000,null,0.18)},
- armor:t=>{fiT(t,0.22,'square',410,380,0.06);fiT(t,0.25,'triangle',1130,1090,0.08);fiN(t,0.05,'highpass',4000,null,0.15)},
- grab:t=>{fiT(t,0.07,'square',220,180,0.08);fiT(t+0.06,0.09,'square',160,120,0.08)},
- thud:t=>{fiT(t,0.18,'sine',110,40,0.6);fiN(t,0.12,'lowpass',800,200,0.35)},
- jump:t=>{fiT(t,0.09,'sine',320,640,0.09);fiN(t,0.05,'highpass',2500,null,0.06)},
- land:t=>fiN(t,0.07,'lowpass',900,300,0.18),
- dash:t=>fiN(t,0.1,'highpass',1800,5000,0.12),
- freeze:t=>{fiN(t,0.03,'highpass',5000,null,0.22);fiT(t,0.04,'square',1500,1400,0.03);fiN(t+0.05,0.02,'highpass',6000,null,0.15)},
- sel:t=>fiT(t,0.025,'square',1250,1250,0.03),ok:t=>{fiT(t,0.06,'square',660,660,0.05);fiT(t+0.06,0.1,'square',990,990,0.05)},
- super:t=>{fiT(t,0.55,'sawtooth',180,1400,0.07);fiT(t,0.55,'square',90,700,0.04);fiN(t+0.3,0.4,'bandpass',4000,8000,0.12,2)},
- ko:t=>{fiT(t,0.8,'sine',120,30,0.8);fiN(t,0.7,'lowpass',2000,100,0.6);fiT(t+0.05,1.2,'triangle',880,860,0.08);fiT(t+0.05,1.2,'triangle',1320,1300,0.05)},
- zap:t=>{fiT(t,0.12,'sawtooth',1400,200,0.06);fiN(t,0.12,'bandpass',3000,6000,0.12,4)},
- orb:t=>{fiT(t,0.2,'sine',300,900,0.08);fiT(t,0.2,'square',600,1800,0.02)},
- boom:t=>{fiT(t,0.35,'sine',90,30,0.7);fiN(t,0.4,'lowpass',3000,150,0.55)},
- thunder:t=>{fiN(t,0.7,'lowpass',5000,120,0.7);fiT(t,0.3,'sawtooth',220,40,0.15)},
- pop:t=>{fiT(t,0.06,'sine',900,300,0.08)},burst:t=>{fiN(t,0.4,'bandpass',300,3000,0.4,0.7);fiT(t,0.4,'sine',200,800,0.12)},
- warn:t=>{fiT(t,0.3,'triangle',500,1500,0.05)},tick:t=>fiT(t,0.02,'square',2200,2200,0.025),
- vs:t=>{fiT(t,0.15,'square',220,220,0.06);fiT(t+0.16,0.3,'square',330,330,0.06);fiN(t,0.3,'bandpass',1200,4000,0.15,1)}};
-function fiSfx(n,d){if(typeof muted!=='undefined'&&muted)return;if(!ac())return;try{FISFX[n]&&FISFX[n](AC.currentTime+(d||0))}catch(e){}}
+ // fruscii d'attacco
+ sw:(t,p)=>{fiN(t,0.11,'bandpass',2400,600,0.24,1.6,{p,r:0.12})},
+ swh:(t,p)=>{fiN(t,0.2,'bandpass',1200,260,0.34,1.2,{p,r:0.15});fiN(t,0.18,'lowpass',500,120,0.2,1,{p})},
+ blade:(t,p)=>{fiN(t,0.12,'bandpass',4200,1400,0.22,2.4,{p,r:0.15});fiT(t+0.02,0.22,'sine',3800,4100,0.025,{p,r:0.4})},
+ // colpi
+ hit:(t,p)=>{fiN(t,0.012,'highpass',4000,null,0.5,1,{p});fiT(t,0.12,'sine',170,52,0.6,{p});fiN(t,0.07,'bandpass',1400,500,0.35,1.4,{p,r:0.12})},
+ hitH:(t,p)=>{fiN(t,0.015,'highpass',3500,null,0.6,1,{p});fiT(t,0.32,'sine',110,34,0.85,{p});fiN(t,0.22,'lowpass',2600,180,0.55,1.2,{p,d:1,r:0.3});fiT(t,0.1,'square',70,40,0.12,{p,d:1})},
+ slash:(t,p)=>{fiN(t,0.01,'highpass',6000,null,0.45,1,{p});fiN(t,0.14,'bandpass',3600,900,0.4,3,{p,r:0.2});fiT(t,0.5,'sine',2960,2900,0.06,{p,r:0.5,fm:13,fmd:40});fiT(t,0.5,'sine',4430,4400,0.035,{p,r:0.5});fiT(t,0.1,'sine',150,60,0.45,{p})},
+ punch:(t,p)=>{fiN(t,0.012,'highpass',3000,null,0.55,1,{p});fiT(t,0.18,'sine',130,40,0.8,{p});fiN(t,0.1,'lowpass',1800,300,0.5,1.4,{p,d:1});fiT(t,0.05,'triangle',900,300,0.12,{p})},
+ zaph:(t,p)=>{fiT(t,0.16,'sawtooth',1600,220,0.08,{p,fm:57,fmd:900,r:0.2});fiN(t,0.14,'bandpass',4500,7000,0.2,5,{p});fiT(t,0.12,'sine',160,55,0.55,{p})},
+ ch:(t,p)=>{fiT(t,0.45,'triangle',1760,1740,0.11,{p,r:0.5});fiT(t+0.015,0.5,'triangle',2637,2620,0.07,{p,r:0.5});FISFX.hitH(t,p)},
+ splat:(t,p)=>{fiN(t,0.16,'lowpass',1600,220,0.32,6,{p,r:0.08});fiN(t+0.03,0.09,'bandpass',900,300,0.2,8,{p});for(let k=0;k<3;k++)fiT(t+0.08+k*0.05+Math.random()*0.03,0.04,'sine',700+Math.random()*500,250,0.04,{p})},
+ gore:(t,p)=>{fiN(t,0.35,'lowpass',1200,120,0.45,7,{p,r:0.2,d:1});fiN(t+0.05,0.25,'bandpass',700,200,0.3,10,{p});for(let k=0;k<6;k++)fiT(t+0.12+k*0.06+Math.random()*0.04,0.05,'sine',600+Math.random()*600,200,0.05,{p})},
+ // difesa
+ blk:(t,p)=>{fiT(t,0.16,'square',1040,980,0.06,{p,r:0.35});fiT(t,0.2,'square',1530,1490,0.04,{p,r:0.35});fiN(t,0.04,'highpass',4500,null,0.3,1,{p})},
+ parry:(t,p)=>{fiT(t,0.6,'triangle',2093,2090,0.12,{p,r:0.6});fiT(t+0.01,0.7,'sine',3136,3130,0.08,{p,r:0.6});fiN(t,0.25,'bandpass',800,5000,0.25,2,{p,r:0.3});fiT(t,0.08,'square',1200,600,0.05,{p})},
+ armor:(t,p)=>{fiT(t,0.35,'square',410,380,0.06,{p,r:0.4,d:1});fiT(t,0.4,'triangle',1130,1090,0.09,{p,r:0.4});fiN(t,0.05,'highpass',4000,null,0.2,1,{p})},
+ clash:(t,p)=>{fiT(t,0.7,'square',1320,1300,0.05,{p,r:0.7});fiT(t,0.8,'triangle',2480,2470,0.08,{p,r:0.7,fm:7,fmd:20});fiN(t,0.05,'highpass',5000,null,0.5,1,{p});fiT(t,0.25,'sine',120,40,0.6,{p})},
+ grab:(t,p)=>{fiN(t,0.06,'bandpass',600,300,0.3,2,{p});fiT(t,0.08,'sine',220,140,0.2,{p})},
+ thud:(t,p)=>{fiT(t,0.3,'sine',95,32,0.85,{p});fiN(t,0.2,'lowpass',900,120,0.45,1,{p,r:0.2})},
+ // movimento
+ jump:(t,p)=>{fiN(t,0.12,'bandpass',800,2600,0.16,1.4,{p});fiT(t,0.05,'sine',200,120,0.1,{p})},
+ land:(t,p)=>{fiN(t,0.08,'lowpass',700,200,0.22,1,{p});fiT(t,0.06,'sine',120,60,0.18,{p})},
+ dash:(t,p)=>{fiN(t,0.22,'bandpass',600,3200,0.22,1.1,{p,r:0.1})},
+ step:(t,p)=>{fiN(t,0.03,'lowpass',500,200,0.08,1,{p})},
+ // interfaccia
+ freeze:t=>{fiN(t,0.03,'highpass',5000,null,0.18,1);fiT(t,0.05,'square',1500,1400,0.025);fiN(t+0.05,0.02,'highpass',6000,null,0.12,1);fiT(t,0.4,'sine',90,60,0.06,{r:0.4})},
+ sel:t=>fiT(t,0.03,'square',1250,1250,0.03),ok:t=>{fiT(t,0.07,'square',660,660,0.05);fiT(t+0.06,0.12,'square',990,990,0.05,{r:0.3})},tick:t=>fiT(t,0.02,'square',2200,2200,0.02),
+ // speciali
+ super:(t,p)=>{fiT(t,0.7,'sawtooth',160,1600,0.06,{p,r:0.4});fiT(t,0.7,'sawtooth',161,1620,0.05,{p,r:0.4});fiN(t,0.7,'bandpass',300,6000,0.2,1.5,{p,r:0.5});for(const f of[220,277,330,440])fiT(t+0.55,1.1,'sawtooth',f,f,0.025,{p,r:0.7,at:0.05})},
+ ko:t=>{fiT(t,1.4,'sine',90,24,0.95);fiN(t,1.2,'lowpass',2400,80,0.7,1,{d:1,r:0.6});fiN(t,0.03,'highpass',5000,null,0.6,1);for(const f of[440,554,659])fiT(t+0.1,2.2,'triangle',f,f*0.99,0.05,{r:0.8,at:0.02})},
+ zap:(t,p)=>{fiT(t,0.14,'sawtooth',1400,200,0.06,{p,fm:61,fmd:700});fiN(t,0.12,'bandpass',3000,6000,0.12,4,{p})},
+ orb:(t,p)=>{fiT(t,0.3,'sine',300,900,0.09,{p,fm:23,fmd:120,r:0.3});fiT(t,0.25,'square',600,1800,0.015,{p})},
+ boom:(t,p)=>{fiT(t,0.5,'sine',80,26,0.9,{p});fiN(t,0.6,'lowpass',3200,120,0.6,1,{p,d:1,r:0.45});fiT(t,0.2,'sawtooth',900,100,0.05,{p,fm:80,fmd:400})},
+ thunder:(t,p)=>{fiN(t,0.04,'highpass',3000,null,0.7,1,{p});fiN(t,1.2,'lowpass',5000,90,0.8,1,{p,d:1,r:0.7});fiT(t,0.4,'sawtooth',220,40,0.15,{p,d:1})},
+ pop:(t,p)=>{fiT(t,0.08,'sine',900,280,0.1,{p})},burst:(t,p)=>{fiN(t,0.5,'bandpass',260,3600,0.45,0.8,{p,r:0.4});fiT(t,0.5,'sine',180,900,0.15,{p});fiT(t,0.05,'sine',140,50,0.5,{p})},
+ warn:(t,p)=>{fiT(t,0.4,'triangle',500,1600,0.05,{p,r:0.4})},
+ vs:t=>{fiT(t,0.18,'square',220,220,0.06,{r:0.3});fiT(t+0.17,0.4,'square',330,330,0.06,{r:0.4});fiN(t,0.4,'bandpass',800,4800,0.15,1,{r:0.3});fiT(t,0.4,'sine',70,40,0.5)}};
+function fiSfx(n,d,x){if(typeof muted!=='undefined'&&muted)return;if(!ac())return;try{let p;if(x!==undefined&&FIS&&FIS.V){p=((x+FIOXW)-FIS.V.x)/(FIS.V.w/2)*0.6}FISFX[n]&&FISFX[n](AC.currentTime+(d||0),p)}catch(e){}}
+// ambiente delle arene
+let FIAMB=null;
+function fiAmbStart(stage){fiAmbStop();if(typeof muted!=='undefined'&&muted)return;if(!ac())return;try{const a=AC,s=a.createBufferSource();s.buffer=fiNoiseBuf();s.loop=true;const f=a.createBiquadFilter(),g=a.createGain(),l=a.createOscillator(),lg=a.createGain();
+ const cfg=[{t:'bandpass',f:420,q:0.6,v:0.035,lf:0.07,ld:180},{t:'lowpass',f:520,q:0.9,v:0.06,lf:0.11,ld:300},{t:'lowpass',f:180,q:2,v:0.07,lf:0.3,ld:40}][stage]||{t:'lowpass',f:400,q:1,v:0.03,lf:0.1,ld:100};
+ f.type=cfg.t;f.frequency.value=cfg.f;f.Q.value=cfg.q;g.gain.value=cfg.v;l.frequency.value=cfg.lf;lg.gain.value=cfg.ld;l.connect(lg).connect(f.frequency);s.connect(f).connect(g).connect(fiAu().dry);s.start();l.start();FIAMB={s,l,g}}catch(e){}}
+function fiAmbStop(){if(FIAMB){try{FIAMB.s.stop();FIAMB.l.stop()}catch(e){}FIAMB=null}}
+
 // ---------- miniature dei personaggi ----------
 function fiIcon(ch,pose,sz,mono){const key='ic'+ch+fiPoseKey(pose)+(mono||'')+sz;fiIcon.c=fiIcon.c||{};if(fiIcon.c[key])return fiIcon.c[key];const s=fiSprite(ch,pose,{mono});const cv=document.createElement('canvas');cv.width=sz;cv.height=sz;const x=cv.getContext('2d');
  if(s)x.drawImage(s,FIOX-sz/2+2,FIOY-pose.hy-sz/2-6,sz,sz,0,0,sz,sz);return fiIcon.c[key]=cv.toDataURL()}
@@ -6779,7 +6861,7 @@ function fiMovePose(ch,id){const M=FIM[ch][id];if(id==='walk')return fiWalk(ch,4
  if(id==='jump'||id==='ajump')return fiPO(ch,Object.assign({},FIGEN.rise,{ax:FIBASE[ch].ax-2,ay:FIBASE[ch].ay+4}));if(id==='guard'||id==='aguard')return fiPO(ch,FIGEN.guard[ch]);
  if(id==='wait'||id==='await')return fiPO(ch,{});if(id==='tel'||id==='tgl')return fiAnimAt(ch,id,1);if(id==='getup')return fiPO(ch,FIGEN.crouch);if(id==='rollf'||id==='rollb'){const p=fiPO(ch,FIGEN.ball);p.r=id==='rollf'?60:-60;return p}
  const f=M.hits?M.hits[0].a+1:M.ctr?5:Math.floor((M.F||10)/2);return fiAnimAt(ch,id,f)||fiPO(ch,{})}
-function fiPaintMinis(r){r.querySelectorAll('canvas[data-fic]').forEach(cv=>{const ch=cv.dataset.fic,sc=+cv.dataset.sc||3;const s=fiSprite(ch,cv.dataset.pose==='win'?fiPO(ch,FIGEN.win[ch]):fiPO(ch,{}),{});cv.width=64;cv.height=64;const x=cv.getContext('2d');x.imageSmoothingEnabled=false;if(s){if(cv.dataset.flip)x.setTransform(-1,0,0,1,64,0);x.drawImage(s,FIOX-32,FIOY-58,64,64,0,0,64,64)}})}
+function fiPaintMinis(r){r.querySelectorAll('canvas[data-fic]').forEach(cv=>{const ch=cv.dataset.fic,sc=+cv.dataset.sc||3;const s=fiSprite(ch,cv.dataset.pose==='win'?fiPO(ch,FIGEN.win[ch]):fiPO(ch,{}),{pal:cv.dataset.pal||ch});cv.width=64;cv.height=64;const x=cv.getContext('2d');x.imageSmoothingEnabled=false;if(s){if(cv.dataset.flip)x.setTransform(-1,0,0,1,64,0);x.drawImage(s,FIOX-32,FIOY-58,64,64,0,0,64,64)}})}
 // ---------- logo ----------
 function fiLogo(cv){cv.width=112;cv.height=48;const c=cv.getContext('2d');c.fillStyle='#0e0b16';c.fillRect(0,0,112,48);
  for(let x=3;x<112;x+=7){c.fillStyle='#2a2340';c.fillRect(x,2,4,3);c.fillRect(x,43,4,3)}
@@ -6789,12 +6871,12 @@ function fiLogo(cv){cv.width=112;cv.height=48;const c=cv.getContext('2d');c.fill
 function fiMenuScr(){fiMus('fiMenu');const D=FIDATA,w=D.w[0]+D.w[1]+D.w[2];
  fiScreen(`<div class="fi-menu"><canvas id="fiLogo" class="fi-logo"></canvas>
  <p class="fi-lead">Un picchiaduro a turni. Il tempo si ferma, tu e l'avversario scegliete una mossa nello stesso momento, poi la scena riparte e si vede chi aveva indovinato.</p>
- <div class="fi-trio">${['sera','bronco','elio'].map((c,k)=>`<canvas data-fic="${c}" ${k===2?'data-flip=1':''}></canvas>`).join('')}</div>
+ <div class="fi-trio">${['sera','bronco','elio'].map((c,k)=>`<canvas data-fic="${c}" data-pal="${fiLookKey(c,fiMyLook(c))}" ${k===2?'data-flip=1':''}></canvas>`).join('')}</div>
  <button class="fi-b fi-big ${D.lt?'':'fi-go'}" id="fiTut">Allenamento guidato<small>${D.lt?'Ripassa le basi in 7 lezioni brevi':'Parti da qui: 7 lezioni da 1 minuto'}</small></button>
  <button class="fi-b fi-big ${D.lt?'fi-go':''}" id="fiBot">Contro il bot<small>${w?`${w} vittorie finora`:'Tre livelli: parti da Facile'}</small></button>
  <button class="fi-b fi-big fi-alt" id="fiNet">Online con un amico<small>Crea una stanza e manda il codice</small></button>
- <div class="fi-row"><button class="fi-b" id="fiHow">Regole in breve</button><button class="fi-b" id="fiOut">Esci</button></div></div>`,'fi-scr');
- fiLogo(fiQ('#fiLogo'));fiQ('#fiTut').onclick=()=>{fiSfx('sel');fiTutStart(0)};fiQ('#fiBot').onclick=()=>{fiSfx('sel');fiSelScr()};fiQ('#fiNet').onclick=()=>{fiSfx('sel');fiNetScr()};fiQ('#fiHow').onclick=()=>{fiSfx('sel');fiHowScr()};fiQ('#fiOut').onclick=()=>{fiSfx('sel');fiExit()}}
+ <div class="fi-row"><button class="fi-b" id="fiLook">Personalizza</button><button class="fi-b" id="fiHow">Regole in breve</button></div><div class="fi-row"><button class="fi-b" id="fiGore">Sangue: ${D.gore?'sì':'no'}</button><button class="fi-b" id="fiOut">Esci</button></div></div>`,'fi-scr');
+ fiLogo(fiQ('#fiLogo'));fiQ('#fiTut').onclick=()=>{fiSfx('sel');fiTutStart(0)};fiQ('#fiBot').onclick=()=>{fiSfx('sel');fiSelScr()};fiQ('#fiNet').onclick=()=>{fiSfx('sel');fiNetScr()};fiQ('#fiHow').onclick=()=>{fiSfx('sel');fiHowScr()};fiQ('#fiLook').onclick=()=>{fiSfx('sel');fiLookScr()};fiQ('#fiGore').onclick=()=>{D.gore=D.gore?0:1;fiSave();fiSfx('sel');fiQ('#fiGore').textContent='Sangue: '+(D.gore?'sì':'no')};fiQ('#fiOut').onclick=()=>{fiSfx('sel');fiExit()}}
 function fiHowHtml(){return`<div class="fi-how"><h2>Regole in breve</h2>
  <ol class="fi-steps"><li><b>Il tempo si ferma</b> ogni volta che tu o l'avversario potete fare qualcosa di nuovo.</li>
  <li><b>Scegli la tua mossa.</b> Sopra ogni pulsante c'è scritto cosa succede se l'avversario non cambia idea: <i class="ok">Colpisce</i>, <i class="mid">Lo para</i>, <i class="bad">Ti colpisce</i>, <i>A vuoto</i>. Il fantasma azzurro te lo fa vedere.</li>
@@ -6804,7 +6886,7 @@ function fiHowHtml(){return`<div class="fi-how"><h2>Regole in breve</h2>
  <ul class="fi-tips"><li>Se colpisci, lui resta <b>stordito</b> per qualche frame: se colpisci ancora prima che si riprenda fai una combo.</li><li>Quando ti colpiscono puoi solo scegliere <b>dove spingerti</b>: lontano da lui la combo finisce prima. Con la barra arancione piena hai l'<b>Esplosione</b>.</li><li>Un <b>frame</b> è un sessantesimo di secondo: numeri piccoli vogliono dire mosse veloci.</li><li>Le mosse <b>corazzate</b> incassano un colpo senza fermarsi, quelle <b>intoccabili</b> passano attraverso tutto. La barra viola serve per le <b>super</b>.</li></ul>
  <button class="fi-b fi-big" id="fiBk">Ho capito</button></div>`}
 function fiHowScr(){fiScreen(fiHowHtml(),'fi-scr');fiQ('#fiBk').onclick=()=>{fiSfx('sel');fiMenuScr()}}
-function fiCard(ch,on,id){const C=FICH[ch];return`<button class="fi-card${on?' on':''}" data-${id}="${ch}" style="--ac:${FIACC[ch]}"><canvas data-fic="${ch}"></canvas><b>${C.n}</b><small>${C.t}</small></button>`}
+function fiCard(ch,on,id){const C=FICH[ch];return`<button class="fi-card${on?' on':''}" data-${id}="${ch}" style="--ac:${FIACC[ch]}"><canvas data-fic="${ch}" ${id==='me'?`data-pal="${fiLookKey(ch,fiMyLook(ch))}"`:''}></canvas><b>${C.n}</b><small>${C.t}</small></button>`}
 function fiStats(ch){const C=FICH[ch],L=['Velocità','Potenza','Portata','Difficoltà'];return`<div class="fi-stats">${C.st.map((v,k)=>`<div><span>${L[k]}</span><i>${'<em></em>'.repeat(v)}${'<u></u>'.repeat(5-v)}</i></div>`).join('')}</div>`}
 function fiSelScr(){const D=FIDATA;const draw=()=>{const C=FICH[D.ch];
  fiScreen(`<div class="fi-sel"><h2>Scegli il lottatore</h2><div class="fi-cards">${['sera','bronco','elio'].map(c=>fiCard(c,c===D.ch,'me')).join('')}</div>
@@ -6813,24 +6895,25 @@ function fiSelScr(){const D=FIDATA;const draw=()=>{const C=FICH[D.ch];
  <h3>Bot</h3><div class="fi-seg">${FIDIFF.map((n,k)=>`<button data-lv="${k}" class="${k===D.lvl?'on':''}">${n}</button>`).join('')}</div>
  <h3>Arena</h3><div class="fi-seg">${['Casuale',...FISTAGE.map(s=>s.n)].map((n,k)=>`<button data-st="${k-1}" class="${k-1===D.st?'on':''}">${n}</button>`).join('')}</div>
  <div class="fi-row"><button class="fi-b" id="fiBk">Indietro</button><button class="fi-b fi-go" id="fiGo">Combatti</button></div></div>`,'fi-scr');
- fiQ('#fiBk').onclick=()=>{fiSfx('sel');fiMenuScr()};fiQ('#fiGo').onclick=()=>{fiSfx('ok');fiSave();fiBegin({mode:'bot',ch:[D.ch,D.op],lvl:D.lvl,stage:D.st<0?Math.floor(Math.random()*FISTAGE.length):D.st,names:[fiNm(),'Bot '+FIDIFF[D.lvl].toLowerCase()]})};
+ fiQ('#fiBk').onclick=()=>{fiSfx('sel');fiMenuScr()};fiQ('#fiGo').onclick=()=>{fiSfx('ok');fiSave();fiBegin({mode:'bot',ch:[D.ch,D.op],lk:[fiMyLook(D.ch),[(Math.random()*FISKIN[D.op].length)|0,(Math.random()*FIACS[D.op].length)|0]],lvl:D.lvl,stage:D.st<0?Math.floor(Math.random()*FISTAGE.length):D.st,names:[fiNm(),'Bot '+FIDIFF[D.lvl].toLowerCase()]})};
  document.querySelectorAll('#fiw [data-me]').forEach(b=>b.onclick=()=>{D.ch=b.dataset.me;fiSfx('sel');draw()});document.querySelectorAll('#fiw [data-op]').forEach(b=>b.onclick=()=>{D.op=b.dataset.op;fiSfx('sel');draw()});
  document.querySelectorAll('#fiw [data-lv]').forEach(b=>b.onclick=()=>{D.lvl=+b.dataset.lv;fiSfx('sel');draw()});document.querySelectorAll('#fiw [data-st]').forEach(b=>b.onclick=()=>{D.st=+b.dataset.st;fiSfx('sel');draw()})};draw()}
 // ---------- partita ----------
 function fiBegin(cfg){fiStopLoop();const S=fiNew(cfg.ch[0],cfg.ch[1]);const me=cfg.me||0;
- const mir=cfg.ch[0]===cfg.ch[1];FIS={cfg,S,me,mode:cfg.mode,pal:[cfg.ch[0],mir?cfg.ch[1]+'2':cfg.ch[1]],acc:[FIACC[cfg.ch[0]],mir?FIACC2[cfg.ch[1]]:FIACC[cfg.ch[1]]],bdg:{},sum:null,rev:null,ph:'intro',pt:0,rt:0,vis:[{ch:{},t:0,vx:0},{ch:{},t:0,vx:0}],fx:[],txt:[],sh:0,hold:0,flash:0,dark:0,slow:0,zoom:null,play:null,pv:null,sel:null,cat:'atk',par:{},oc:null,last:null,hpd:[S.p[0].hp,S.p[1].hp],trail:[[],[]],cut:null,tn:0,ko:0,stage:cfg.stage};
+ const LK=fiLooksFor(cfg);FIS={cfg,S,me,mode:cfg.mode,pal:LK.pal,acc:LK.acc,bdg:{},sum:null,rev:null,ph:'intro',pt:0,rt:0,vis:[{ch:{},t:0,vx:0},{ch:{},t:0,vx:0}],fx:[],txt:[],sh:0,hold:0,flash:0,dark:0,slow:0,zoom:null,play:null,pv:null,sel:null,cat:'atk',par:{},oc:null,last:null,hpd:[S.p[0].hp,S.p[1].hp],trail:[[],[]],cut:null,tn:0,ko:0,stage:cfg.stage};
  const r=fiScreen(`<div class="fi-fight"><div class="fi-view" id="fiV"><canvas id="fiC" width="512" height="288"></canvas><div class="fi-tip" id="fiTip" hidden></div></div>
   <div class="fi-bar"><span id="fiTn" class="fi-tn"></span><span id="fiOs" class="fi-os"></span><button id="fiRp" class="fi-ib" aria-label="Rivedi il turno">↺</button><button id="fiSpd" class="fi-ib" aria-label="Velocità del film">${FISPN[FIDATA.spd]||'Normale'}</button><button id="fiHb" class="fi-ib${FIDATA.hb?' on':''}">Hitbox</button><button id="fiMn" class="fi-ib" aria-label="Menu">❚❚</button></div>
   <div class="fi-panel" id="fiP"></div></div>`,'fi-fightscr');
- FIS.cv=fiQ('#fiC');FIS.cx=FIS.cv.getContext('2d');FIS.wb=document.createElement('canvas');FIS.wb.width=FIWBW;FIS.wb.height=FIWBH;FIS.wx=FIS.wb.getContext('2d');FIS.hud=document.createElement('canvas');FIS.hud.width=FIW;FIS.hud.height=FIHt;FIS.hx=FIS.hud.getContext('2d');{const L=fiStageLayers(FIS.stage);FIS.bg=L.bg;FIS.fg=L.fg}FIS.decals=[];FIS.punch=0;FIS.film={fr:[],evs:[]};FIS.cam=null;
+ FIS.cv=fiQ('#fiC');FIS.cx=FIS.cv.getContext('2d');FIS.wb=document.createElement('canvas');FIS.wb.width=FIWBW;FIS.wb.height=FIWBH;FIS.wx=FIS.wb.getContext('2d');FIS.hud=document.createElement('canvas');FIS.hud.width=FIW;FIS.hud.height=FIHt;FIS.hx=FIS.hud.getContext('2d');{const L=fiStageLayers(FIS.stage);FIS.bg=L.bg;FIS.fg=L.fg}FIS.decals=[];FIS.stains=[];FIS.wounds=[[],[]];FIS.punch=0;FIS.film={fr:[],evs:[]};FIS.cam=null;
  fiQ('#fiSpd').onclick=()=>{FIDATA.spd=((FIDATA.spd|0)+1)%3;fiSave();fiQ('#fiSpd').textContent=FISPN[FIDATA.spd];fiSfx('sel')};
  fiQ('#fiHb').onclick=()=>{FIDATA.hb=FIDATA.hb?0:1;fiSave();fiQ('#fiHb').classList.toggle('on',!!FIDATA.hb);fiSfx('sel')};
  fiQ('#fiMn').onclick=()=>{fiSfx('sel');fiPause()};fiQ('#fiRp').onclick=()=>{const G=FIS;if(!G||G.ph!=='choose'||!G.lastPlay||G.myDone&&G.mode==='net')return;fiSfx('sel');G.replay=1;G.play={fr:G.lastPlay.fr,evs:G.lastPlay.evs,i:0,acc:0,cur:null};G.ph='play';fiPanel()};
- fiQ('#fiP').addEventListener('click',e=>{if(e.target.closest('.fi-lx'))fiLesQuit()});window.onresize=fiFit;fiFit();fiMus(FISTAGE[FIS.stage].mus);fiPanel();fiSfx('vs');FIRAF=requestAnimationFrame(fiLoop)}
+ fiQ('#fiP').addEventListener('click',e=>{if(e.target.closest('.fi-lx'))fiLesQuit()});window.onresize=fiFit;fiFit();fiMus(FISTAGE[FIS.stage].mus);fiAmbStart(FIS.stage);fiPanel();fiSfx('vs');FIRAF=requestAnimationFrame(fiLoop)}
+function fiLooksFor(cfg){const c0=cfg.ch[0],c1=cfg.ch[1];let l0=(cfg.lk&&cfg.lk[0])||[0,0],l1=(cfg.lk&&cfg.lk[1])||[0,0];if(c0===c1&&(l0[0]|0)===(l1[0]|0))l1=[((l1[0]|0)+1)%FISKIN[c1].length,l1[1]|0];return{pal:[fiLookKey(c0,l0),fiLookKey(c1,l1)],acc:[fiLookAcc(c0,l0),fiLookAcc(c1,l1)]}}
 function fiFit(){if(!FIS||!FIS.cv)return;const v=fiQ('#fiV');if(!v)return;const land=innerWidth>innerHeight*1.15;const dpr=Math.min(3,devicePixelRatio||1);
  let W=land?Math.min(v.clientWidth,(innerHeight-60)*16/9):v.clientWidth;FIS.cv.style.width=W+'px';FIS.cv.style.height=W*9/16+'px';const pw=Math.min(1600,Math.round(W*dpr));FIS.cv.width=pw;FIS.cv.height=Math.round(pw*9/16);FIS.cx=FIS.cv.getContext('2d');FIS.cx.imageSmoothingEnabled=false}
-function fiPause(){if(!FIS)return;const o=document.createElement('div');o.className='fi-ov';o.innerHTML=`<div class="fi-box"><h2>Pausa</h2>${FIS.mode==='net'?'<p>La partita online continua: l\'avversario aspetta la tua mossa.</p>':''}<button class="fi-b fi-big" id="fiRes">Riprendi</button><button class="fi-b" id="fiHw">Come si gioca</button><button class="fi-b" id="fiQt">${FIS.mode==='net'?'Abbandona la partita':'Torna al menu'}</button></div>`;
- fiRoot().appendChild(o);o.querySelector('#fiRes').onclick=()=>{fiSfx('sel');o.remove()};o.querySelector('#fiHw').onclick=()=>{fiSfx('sel');o.querySelector('.fi-box').innerHTML=fiHowHtml();o.querySelector('#fiBk').onclick=()=>{fiSfx('sel');o.remove()}};
+function fiPause(){if(!FIS)return;const o=document.createElement('div');o.className='fi-ov';o.innerHTML=`<div class="fi-box"><h2>Pausa</h2>${FIS.mode==='net'?'<p>La partita online continua: l\'avversario aspetta la tua mossa.</p>':''}<button class="fi-b fi-big" id="fiRes">Riprendi</button><button class="fi-b" id="fiHw">Come si gioca</button><button class="fi-b" id="fiGr">Sangue: ${FIDATA.gore?'sì':'no'}</button><button class="fi-b" id="fiQt">${FIS.mode==='net'?'Abbandona la partita':'Torna al menu'}</button></div>`;
+ fiRoot().appendChild(o);o.querySelector('#fiRes').onclick=()=>{fiSfx('sel');o.remove()};o.querySelector('#fiGr').onclick=()=>{FIDATA.gore=FIDATA.gore?0:1;fiSave();o.querySelector('#fiGr').textContent='Sangue: '+(FIDATA.gore?'sì':'no');fiSfx('sel')};o.querySelector('#fiHw').onclick=()=>{fiSfx('sel');o.querySelector('.fi-box').innerHTML=fiHowHtml();o.querySelector('#fiBk').onclick=()=>{fiSfx('sel');o.remove()}};
  o.querySelector('#fiQt').onclick=()=>{fiSfx('sel');if(FIS&&FIS.mode==='net'){fiNetPub({quit:1});fiNetLeave()}FIS=null;fiMenuScr()}}
 // ---------- ciclo ----------
 function fiLoop(){FIRAF=requestAnimationFrame(fiLoop);if(!FIS)return;const G=FIS;G.rt++;G.pt++;
@@ -7000,28 +7083,33 @@ function fiOverPanel(){const G=FIS;const w=G.S.win,mine=w===G.me,draw=w<0;const 
  fiQ('#fiAg').onclick=()=>{fiSfx('ok');if(G.mode==='net'){G.rmMine=1;fiNetPub({rm:G.gid});fiOverPanel();fiNetCheckRm();return}fiBegin(Object.assign({},G.cfg,{stage:FIDATA.st<0?Math.floor(Math.random()*FISTAGE.length):FIDATA.st}))};
  fiQ('#fiCh').onclick=()=>{fiSfx('sel');if(G.mode==='net'){FIS=null;fiLobby()}else fiSelScr()};fiQ('#fiMe').onclick=()=>{fiSfx('sel');if(G.mode==='net')fiNetLeave();FIS=null;fiMenuScr()}}
 function fiFilm(){const G=FIS;if(!G||!G.film.fr.length)return;G.ph='film';G.ft=0;G.fend=0;G.fpause=0;G.play={fr:G.film.fr,evs:G.film.evs,i:0,acc:0,cur:G.film.fr[0]};G.hpd=[G.film.fr[0].p[0].mhp,G.film.fr[0].p[1].mhp];
- G.fx=[];G.txt=[];G.decals=[];G.combo=null;G.cz=null;G.imp=null;G.sl=null;G.fl=null;G.cut=null;G.hold=0;G.slow=0;G.trail=[[],[]];for(const v of G.vis)v.ch={};G.cam=null;fiMus(FISTAGE[G.stage].mus);
+ G.fx=[];G.txt=[];G.decals=[];G.stains=[];G.wounds=[[],[]];G.tilt=null;G.redf=0;G.combo=null;G.cz=null;G.imp=null;G.sl=null;G.fl=null;G.cut=null;G.hold=0;G.slow=0;G.trail=[[],[]];for(const v of G.vis)v.ch={};G.cam=null;fiMus(FISTAGE[G.stage].mus);
  const P=fiQ('#fiP');P.innerHTML=`<div class="fi-film"><b>Il film della partita</b><span>${FICH[G.S.p[0].ch].n} contro ${FICH[G.S.p[1].ch].n} · ${FISTAGE[G.stage].n}</span><div class="fi-row"><button class="fi-b" id="fiFp">Pausa</button><button class="fi-b" id="fiFr">Da capo</button><button class="fi-b" id="fiFx">Chiudi</button></div></div>`;
  fiQ('#fiFp').onclick=()=>{G.fpause=!G.fpause;fiQ('#fiFp').textContent=G.fpause?'Riprendi':'Pausa';fiSfx('sel')};fiQ('#fiFr').onclick=()=>{fiSfx('sel');fiFilm()};fiQ('#fiFx').onclick=()=>{fiSfx('sel');G.ph='over';fiOverPanel()}}
 // ---------- effetti ----------
+const FIBL=['#e8304a','#b0102a','#b0102a','#7a0a1e','#5a0614'];
+function fiBlood(x,y,dir,n,pw,up){if(!FIDATA.gore)return;for(let k=0;k<n;k++){const s=0.6+Math.random()*pw;const a=(Math.random()-0.5)*1.3;const vx=dir*Math.cos(a)*s*1.3+(Math.random()-0.5)*0.6,vy=Math.sin(a)*s*0.8+Math.random()*(up||1.8);fiP(x+(Math.random()-0.5)*4,y+(Math.random()-0.5)*4,vx,vy,60+Math.random()*40|0,FIBL[(Math.random()*FIBL.length)|0],{g:0.17,bl:1,dr:0.985,z:Math.random()<0.6})}}
 function fiP(x,y,vx,vy,l,c,o){FIS.fx.push(Object.assign({x,y,vx,vy,l,l0:l,c,g:0.12,s:1},o||{}))}
 function fiTx(x,y,s,c,sc,l){FIS.txt.push({x,y,s,c,sc:sc||1,l:l||50,l0:l||50})}
-function fiStepFx(fr){const G=FIS;for(const p of G.fx){p.x+=p.vx;p.y+=p.vy;p.vy-=p.g;p.vx*=p.dr||0.98;p.l--}G.fx=G.fx.filter(p=>p.l>0);for(const t of G.txt){t.l--;t.y+=0.25}G.txt=G.txt.filter(t=>t.l>0);
+function fiStepFx(fr){const G=FIS;for(const p of G.fx){p.x+=p.vx;p.y+=p.vy;p.vy-=p.g;p.vx*=p.dr||0.98;p.l--;if(p.bl){if(p.y<=0){p.l=0;if(G.stains.length<700)G.stains.push({x:Math.round(p.x),y:0,w:1+(Math.random()*3|0),c:Math.random()<0.5?'#5a0614':'#7a0a1e'})}else if(p.x<=FI.WL-14||p.x>=FI.WR+14){p.l=0;if(G.stains.length<700)G.stains.push({x:p.x<240?FI.WL-14:FI.WR+14,y:Math.round(p.y),w:1+(Math.random()*2|0),c:'#6a0818',wall:1})}}}G.fx=G.fx.filter(p=>p.l>0);
+ if(FIDATA.gore)for(let i=0;i<2;i++){const F=fr.p[i];if(F.hp<F.mhp*0.45&&F.hp>0&&G.wounds[i].length&&Math.random()<0.04){const w=G.wounds[i][(Math.random()*G.wounds[i].length)|0];fiP(F.x+F.f*w.lx,F.y+w.ly,0,0,80,'#7a0a1e',{g:0.12,bl:1,z:1})}
+  const M=fiM(F);if(F.st==='move'&&M&&M.hits&&F.mf===M.fa-1){fiSfx(F.ch==='sera'?'blade':F.ch==='bronco'?'swh':'sw',0,F.x)}if(F.st==='move'&&(F.mv==='walk')&&G.rt%12===0)fiSfx('step',0,F.x)}for(const t of G.txt){t.l--;t.y+=0.25}G.txt=G.txt.filter(t=>t.l>0);
  for(const o of fr.pr){if(o.k==='orb'&&G.rt%2===0)fiP(o.x+(Math.random()-0.5)*6,o.y+(Math.random()-0.5)*6,-o.vx*0.2,0.2,10,Math.random()<0.5?'#6fe8ff':'#ffffff',{g:0});if(o.k==='bolt'&&o.age===o.act){fiSfx('thunder');G.sh=6;G.flash=4;for(let k=0;k<16;k++)fiP(o.x,0,(Math.random()-0.5)*5,Math.random()*4,20,k%2?'#ffffff':'#6fe8ff')}}
  for(let i=0;i<2;i++){const F=fr.p[i];if(F.st==='move'&&(F.mv==='dash'||F.mv==='rollf'||F.mv==='rollb'||F.mv==='car'||F.mv==='aff')&&F.y<1&&G.rt%3===0)fiP(F.x-F.f*6,1,-F.f*0.4,0.4,14,'#8a7fa8',{g:0.02});
   if(F.ch==='elio'&&(G.rt%9===0)&&Math.random()<0.5)fiP(F.x+F.f*(6+Math.random()*6),F.y+16+Math.random()*10,(Math.random()-0.5),0.6,6,'#bff6ff',{g:0,z:1})}}
 function fiEvents(ev,fr){const G=FIS;if(!ev)return;for(const e of ev){const F=e.i!==undefined?fr.p[e.i]:null;
- switch(e.k){case'hit':{const big=e.hv||e.d>=90;G.punch=Math.min(1,0.3+e.d/110);G.pp={x:e.x,y:e.y};if(big||e.ch||e.sl){G.imp={t:0,n:e.sl||e.d>=130?6:4,x:e.x,y:e.y,seed:Math.random()*6,dir:e.dir};G.fl={l:22,x:e.x,y:e.y}}if(big||e.n>=4)G.sl={l:18,dir:e.dir,a:0.32};if(G.ph==='film'&&(big||e.ch))G.slow=Math.max(G.slow,20);if(e.sl)G.decals.push({k:'crater',x:e.x+e.dir*10,l:900});fiSfx(e.ch?'ch':big?'hitH':'hit');if(e.z)fiSfx('zap');G.hold=Math.min(14,4+(e.d/12|0)+(e.ch?3:0));G.sh=Math.max(G.sh,big?5:2);G.vis[e.i].fl=e.ch?'#ffd23d':'#ffffff';G.vis[e.i].flt=4;
+ switch(e.k){case'hit':{const big=e.hv||e.d>=90;G.punch=Math.min(1,0.3+e.d/110);G.pp={x:e.x,y:e.y};if(big||e.ch||e.sl){G.imp={t:0,n:e.sl||e.d>=130?6:4,x:e.x,y:e.y,seed:Math.random()*6,dir:e.dir};G.fl={l:22,x:e.x,y:e.y}}if(big||e.n>=4)G.sl={l:18,dir:e.dir,a:0.32};if(G.ph==='film'&&(big||e.ch))G.slow=Math.max(G.slow,20);if(e.sl)G.decals.push({k:'crater',x:e.x+e.dir*10,l:900});{const ac=e.a!==undefined?fr.p[e.a].ch:null;fiSfx(e.ch?'ch':ac==='sera'?'slash':ac==='bronco'?(big?'hitH':'punch'):ac==='elio'?'zaph':big?'hitH':'hit',0,e.x);if(big&&ac!=='bronco')fiSfx('hitH',0.01,e.x);if(e.z)fiSfx('zap',0,e.x);
+  if(FIDATA.gore&&e.d>0){fiBlood(e.x,e.y,e.dir,Math.min(46,6+(e.d/4|0)+(ac==='sera'?8:0)),big?3.4:2.2,ac==='bronco'?1.2:2);if(e.d>=40)fiSfx('splat',0.02,e.x);const T=fr.p[e.i];const W=G.wounds[e.i];if(W.length<16)W.push({lx:Math.max(-4,Math.min(4,(e.x-T.x)*T.f*0.5+(Math.random()-0.5)*4)),ly:Math.max(12,Math.min(30,e.y-T.y+(Math.random()-0.5)*6)),c:ac==='sera'?2:1});if(ac==='sera')G.fx.push({k:'slash',x:e.x,y:e.y,a:-0.6+Math.random()*1.2,l:9,l0:9,r:big?30:20})}}G.hold=Math.min(14,4+(e.d/12|0)+(e.ch?3:0));G.sh=Math.max(G.sh,big?5:2);G.vis[e.i].fl=e.ch?'#ffd23d':'#ffffff';G.vis[e.i].flt=4;
   const n=big?16:9;for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,s=1+Math.random()*(big?3.4:2.2);fiP(e.x,e.y,Math.cos(a)*s+e.dir*1,Math.sin(a)*s+0.6,8+Math.random()*10|0,k%3===0?'#ffffff':e.z?'#6fe8ff':k%3===1?'#ffd23d':'#ff7a3d',{g:0.08})}
   G.fx.push({k:'spark',x:e.x,y:e.y,l:7,l0:7,r:big?13:9,c:e.z?'#6fe8ff':'#ffe9a0'});if(big||e.sl)G.fx.push({k:'ring',x:e.x,y:e.y,l:10,l0:10,r:4,c:'#ffffff'});
   if(e.ch)fiTx(e.x,e.y+16,'CONTRO!','#ffd23d',1,46);if(e.sl){G.sh=8;fiSfx('thud')}if(e.n>=3)G.combo={i:e.i,n:e.n,l:70};break}
- case'block':fiSfx('blk');G.hold=3;G.fx.push({k:'shield',x:e.x,y:e.y,l:9,l0:9,c:'#7fc8ff'});for(let k=0;k<5;k++)fiP(e.x,e.y,(Math.random()-0.5)*3,Math.random()*2,8,'#bfe6ff');break;
+ case'block':fiSfx('blk',0,e.x);G.hold=3;G.fx.push({k:'shield',x:e.x,y:e.y,l:9,l0:9,c:'#7fc8ff'});for(let k=0;k<5;k++)fiP(e.x,e.y,(Math.random()-0.5)*3,Math.random()*2,8,'#bfe6ff');break;
  case'armor':fiSfx('armor');G.hold=5;G.vis[e.i].fl='#ff9a3d';G.vis[e.i].flt=5;fiTx(e.x,e.y+14,'CORAZZA','#ff9a3d',1,40);G.sh=3;break;
  case'grab':fiSfx('grab');fiTx(e.x,e.y+22,'PRESA!','#efe9ff',1,40);G.hold=4;break;
- case'parry':fiSfx('ch');fiTx(e.x,e.y+16,'PARATA PERFETTA','#7fc8ff',1,50);G.hold=10;G.flash=2;G.fx.push({k:'shield',x:e.x,y:e.y,l:12,l0:12,c:'#ffffff'});G.punch=0.6;G.pp={x:e.x,y:e.y};break;
+ case'parry':fiSfx('parry',0,e.x);fiTx(e.x,e.y+16,'PARATA PERFETTA','#7fc8ff',1,50);G.hold=10;G.flash=2;G.fx.push({k:'shield',x:e.x,y:e.y,l:12,l0:12,c:'#ffffff'});G.punch=0.6;G.pp={x:e.x,y:e.y};break;
  case'tech':fiSfx('blk');fiTx(e.x,e.y+20,'SCAMPATA','#bfe6ff',1,44);G.hold=6;break;
  case'counter':fiSfx('ch');fiTx(e.x,e.y+14,'CONTRO!','#ffd23d',1,46);G.hold=10;G.flash=3;break;
- case'super':fiSfx('super');G.fl={l:60,x:fr.p[e.i].x,y:fr.p[e.i].y+20,sup:1};G.sl={l:70,dir:fr.p[e.i].f,a:0.4};G.cut={i:e.i,t:0,n:44,ch:fr.p[e.i].ch,name:FIM[fr.p[e.i].ch][fr.p[e.i].mv||'sup'].n};break;
+ case'super':fiSfx('super');G.fl={l:60,x:fr.p[e.i].x,y:fr.p[e.i].y+20,sup:1,col:G.acc[e.i]};G.cz={x:fr.p[e.i].x,y:fr.p[e.i].y+16,w:140,l:40};G.sl={l:70,dir:fr.p[e.i].f,a:0.4};G.cut={i:e.i,t:0,n:44,ch:fr.p[e.i].ch,name:FIM[fr.p[e.i].ch][fr.p[e.i].mv||'sup'].n};break;
  case'jump':fiSfx('jump');for(let k=0;k<5;k++)fiP(e.x+(k-2)*2,1,(k-2)*0.4,0.5,10,'#8a7fa8',{g:0.03});break;
  case'dash':fiSfx('dash');G.sl={l:12,dir:fr.p[e.i].f*(e.b?-1:1),a:0.16};for(let k=0;k<6;k++)fiP(e.x-(fr.p[e.i].f)*(e.b?-4:4),1,-(fr.p[e.i].f)*(e.b?-1:1)*Math.random()*1.5,Math.random()*0.8,12,'#8a7fa8',{g:0.02});break;
  case'land':if(e.h){fiSfx('thud');G.sh=Math.max(G.sh,3)}else fiSfx('land');for(let k=0;k<6;k++)fiP(e.x+(k-2.5)*3,1,(k-2.5)*0.5,0.3,10,'#8a7fa8',{g:0.02});break;
@@ -7032,15 +7120,17 @@ function fiEvents(ev,fr){const G=FIS;if(!ev)return;for(const e of ev){const F=e.
  case'tele':fiSfx('zap');for(const[x,y]of[[e.x,e.y||0],[e.x2,e.y2!==undefined?e.y2:(e.y||0)]])for(let k=0;k<10;k++)fiP(x+(Math.random()-0.5)*10,y+Math.random()*34,(Math.random()-0.5)*1.5,Math.random(),12,k%2?'#6fe8ff':'#ffe34c',{g:0});break;
  case'warn':fiSfx('warn');break;case'pop':fiSfx('pop');for(let k=0;k<8;k++)fiP(e.x,e.y,(Math.random()-0.5)*3,(Math.random()-0.5)*3,9,'#6fe8ff',{g:0});break;
  case'burst':fiSfx('burst');G.flash=3;G.fx.push({k:'ring',x:e.x,y:e.y,l:14,l0:14,r:6,c:'#ffd23d'});G.fx.push({k:'ring',x:e.x,y:e.y,l:10,l0:10,r:2,c:'#ffffff'});fiTx(e.x,e.y+18,'ESPLOSIONE','#ffd23d',1,44);G.hold=8;break;
- case'ko':fiSfx('ko');G.slow=70;G.flash=4;G.sh=8;G.cz={x:e.x,y:e.y,w:150,l:120};G.imp={t:0,n:8,x:e.x,y:e.y,seed:Math.random()*6};G.fl={l:80,x:e.x,y:e.y};G.ko=1;break
- case'clash':fiSfx('blk');fiSfx('hitH');G.hold=10;G.sh=6;G.punch=0.9;G.pp={x:e.x,y:e.y};G.imp={t:0,n:4,x:e.x,y:e.y,seed:Math.random()*6};G.fl={l:20,x:e.x,y:e.y};fiTx(e.x,e.y+20,'SCONTRO!','#ffd23d',1,50);G.fx.push({k:'ring',x:e.x,y:e.y,l:12,l0:12,r:4,c:'#ffffff'});for(let k=0;k<22;k++){const a=Math.random()*Math.PI*2,sp=2+Math.random()*3;fiP(e.x,e.y,Math.cos(a)*sp,Math.sin(a)*sp+1,10+Math.random()*10|0,k%2?'#ffd23d':'#ffffff',{g:0.1})}break}}}
+ case'ko':fiSfx('ko');if(FIDATA.gore){fiSfx('gore',0.05,e.x);const kd=fr.p[e.i].x>fr.p[1-e.i].x?1:-1;fiBlood(e.x,e.y,kd,90,4.5,3.2);fiBlood(e.x,e.y,-kd,30,2,2.4);G.redf=30}{const kc=fr.p[1-e.i].ch;fiTx(e.x,Math.min(e.y+22,60),kc==='sera'?'TAGLIO FATALE':kc==='bronco'?'FRANTUMATO':'FULMINATO','#ff3b3b',2,150)}G.tilt={l:140,a:(Math.random()<0.5?-1:1)*0.06};G.slow=80;G.flash=4;G.sh=10;G.cz={x:e.x,y:e.y,w:140,l:130};G.imp={t:0,n:8,x:e.x,y:e.y,seed:Math.random()*6};G.fl={l:80,x:e.x,y:e.y};G.ko=1;break
+ case'clash':fiSfx('clash',0,e.x);G.hold=10;G.sh=6;G.punch=0.9;G.pp={x:e.x,y:e.y};G.imp={t:0,n:4,x:e.x,y:e.y,seed:Math.random()*6};G.fl={l:20,x:e.x,y:e.y};fiTx(e.x,e.y+20,'SCONTRO!','#ffd23d',1,50);G.fx.push({k:'ring',x:e.x,y:e.y,l:12,l0:12,r:4,c:'#ffffff'});for(let k=0;k<22;k++){const a=Math.random()*Math.PI*2,sp=2+Math.random()*3;fiP(e.x,e.y,Math.cos(a)*sp,Math.sin(a)*sp+1,10+Math.random()*10|0,k%2?'#ffd23d':'#ffffff',{g:0.1})}break}}}
 function fiTrail(fr){const G=FIS;for(let i=0;i<2;i++){const v=G.vis[i],F=fr.p[i];if(!v.tip)continue;const tp=[[F.x+F.f*v.tip[0][0],F.y+v.tip[0][1]],[F.x+F.f*v.tip[1][0],F.y+v.tip[1][1]]];G.trail[i].unshift(tp);if(G.trail[i].length>5)G.trail[i].pop()}}
 // ---------- rendering ----------
 function fiShadow(c,x,y,w){const s=Math.max(0.35,1-y/90);const ww=Math.round(w*s),yy=FIFL+1;c.fillStyle='rgba(8,5,16,0.45)';c.fillRect(Math.round(x-ww/2),yy,ww,2);c.fillRect(Math.round(x-ww/2+2),yy+2,Math.max(0,ww-4),1)}
 function fiDrawF(c,F,i,opt){opt=opt||{};const G=FIS;const pose=opt.pose||fiPose(F,G.rt,null);if(pose.vis===0)return null;const v=opt.ghost?null:G.vis[i];const pal=G.pal?G.pal[i]:F.ch;
  const fl=(v&&v.flt>0)?v.fl:null;const s=fiSprite(F.ch,pose,opt.ghost?{pal,mono:opt.mono,key:fiPoseKey(pose)}:{pal,ext:1,key:fiPoseKey(pose),flash:fl});if(!s)return null;
  if(v){fiChainsDraw(c,F,v,s.anc,pal);v.tip=s.tip}
- const sx=Math.round(F.x),sy=FIFL-Math.round(F.y);c.save();if(opt.a!==undefined)c.globalAlpha=opt.a;if(F.f<0){c.translate(sx,0);c.scale(-1,1);c.drawImage(s,-FIOX,sy-FIOY)}else c.drawImage(s,sx-FIOX,sy-FIOY);c.restore();if(v&&v.flt>0)v.flt--;if(v)v.step=0;return s}
+ let sx=Math.round(F.x);const sy=FIFL-Math.round(F.y);if(v&&G.hold>0&&(F.st==='hit'||F.st==='block'))sx+=(G.rt%2?1:-1);c.save();if(opt.a!==undefined)c.globalAlpha=opt.a;if(F.f<0){c.translate(sx,0);c.scale(-1,1);c.drawImage(s,-FIOX,sy-FIOY)}else c.drawImage(s,sx-FIOX,sy-FIOY);c.restore();
+ if(v&&FIDATA.gore&&G.wounds&&pose.r===0&&F.st!=='kd'&&F.st!=='down'&&F.st!=='ko'){for(const w of G.wounds[i]){const wx=sx+Math.round(F.f*w.lx),wy=sy-Math.round(w.ly*(pose.hy/16));c.fillStyle='#7a0a1e';c.fillRect(wx,wy,w.c===2?3:2,1);c.fillStyle='#e8304a';c.fillRect(wx,wy,1,1)}}
+ if(v&&v.flt>0)v.flt--;if(v)v.step=0;return s}
 function fiDrawPr(c,o,a){const x=Math.round(o.x),y=FIFL-Math.round(o.y);const t=FIS.rt;
  if(o.k==='orb'){fiDisc(c,x,y,5,'#1d4fa8');fiDisc(c,x,y,4,'#2b8cff');fiDisc(c,x,y,3,'#6fe8ff');fiDisc(c,x-1,y-1,1,'#ffffff');for(let k=0;k<3;k++){const an=t*0.3+k*2.1;fiLine(c,x+Math.cos(an)*3,y+Math.sin(an)*3,x+Math.cos(an)*7,y+Math.sin(an+0.5)*7,k%2?'#ffffff':'#6fe8ff')}}
  else if(o.k==='boom'){const r=6+o.age*4;fiDisc(c,x,y,Math.max(2,r-6),o.age<3?'#ffffff':'#6fe8ff');fiRing(c,x,y,r,'#ffffff');fiRing(c,x,y,r+2,'#2b8cff',3)}
@@ -7050,7 +7140,7 @@ function fiRender(){const G=FIS;if(!G||!G.cx)return;const S=G.S,film=G.ph==='fil
  const V=fiCamUpd(G,snap);G.V=V;const c=G.wx;const imp=G.imp&&G.imp.t<G.imp.n?G.imp:null;c.setTransform(1,0,0,1,0,0);
  if(imp){fiImpact(c,snap,imp);imp.t++}else{
  const ox=Math.round((1-0.45)*V.x+0.45*FIWBW/2-FIBGW/2);c.drawImage(G.bg,ox,0);c.fillStyle='rgba(6,4,16,0.32)';c.fillRect(0,0,FIWBW,FIFL);c.drawImage(G.fg,0,0);FISTAGE[G.stage].anim(c,G.ph==='choose'?Math.floor(G.rt*0.15):G.rt,ox);
- c.translate(FIOXW,0);fiDecals(c);
+ c.translate(FIOXW,0);fiDecals(c);for(const st of G.stains){c.fillStyle=st.c;if(st.wall)c.fillRect(st.x,FIFL-st.y,1,st.w+1);else c.fillRect(st.x-(st.w>>1),FIFL+1+(st.x*7%3),st.w,1)}
  for(let i=0;i<2;i++){const F=snap.p[i];fiShadow(c,F.x,F.y,FICH[F.ch].hw+6)}
  // fantasmi d'anteprima
  if(G.ph==='choose'&&G.pv&&G.pv.fr.length){const pv=G.pv,n=pv.fr.length;const k=Math.min(n-1,Math.floor((pv.k%(n*2+50))/2));const fr=pv.fr[k];const o=1-G.me;
@@ -7061,7 +7151,9 @@ function fiRender(){const G=FIS;if(!G||!G.cx)return;const S=G.S,film=G.ph==='fil
  // scie
  for(let i=0;i<2;i++){const tr=G.trail[i];if(G.ph!=='play'||tr.length<2)continue;const F=snap.p[i];if(F.st!=='move')continue;const d=Math.hypot(tr[0][0][0]-tr[1][0][0],tr[0][0][1]-tr[1][0][1]);if(d<4)continue;
   for(let k=0;k<tr.length-1;k++){const a=tr[k],b=tr[k+1];const col=k===0?'#ffffff':k===1?(F.ch==='bronco'?'#ffd0a0':F.ch==='elio'?'#bff6ff':'#c8f4ff'):(F.ch==='bronco'?'#e47f42':F.ch==='elio'?'#6fe8ff':'#5fb8d8');
-   for(let s=0;s<=1;s+=0.2){const tx=a[0][0]+(b[0][0]-a[0][0])*s,ty=a[0][1]+(b[0][1]-a[0][1])*s,bx=a[1][0]+(b[1][0]-a[1][0])*s,by=a[1][1]+(b[1][1]-a[1][1])*s;if(F.ch==='sera')fiLine(c,tx,FIFL-ty,bx,FIFL-by,col);else fiPx(c,tx-1,FIFL-ty-1,col,2,2)}}}
+   if(F.ch==='sera'){c.fillStyle=col;c.beginPath();c.moveTo(a[0][0],FIFL-a[0][1]);c.lineTo(b[0][0],FIFL-b[0][1]);c.lineTo(b[1][0]*0.4+b[0][0]*0.6,FIFL-(b[1][1]*0.4+b[0][1]*0.6));c.lineTo(a[1][0]*0.4+a[0][0]*0.6,FIFL-(a[1][1]*0.4+a[0][1]*0.6));c.closePath();c.fill()}
+   else for(let s=0;s<=1;s+=0.2){const tx=a[0][0]+(b[0][0]-a[0][0])*s,ty=a[0][1]+(b[0][1]-a[0][1])*s;fiPx(c,tx-1,FIFL-ty-1,col,F.ch==='bronco'?3:2,F.ch==='bronco'?3:2)}}
+  if(F.ch==='bronco'&&d>5){const a=tr[0][0];for(let k=0;k<3;k++){const yy=FIFL-a[1]+(k-1)*3;fiLine(c,a[0]-F.f*(6+k*3),yy,a[0]-F.f*(16+k*5),yy,'#ffe0c0')}}}
  // immagini residue
  if(G.ph==='play'&&G.play){const P=G.play;for(let i=0;i<2;i++){const F=snap.p[i];const fast=F.st==='move'&&(F.mv==='dash'&&(F.par||1)>0||F.mv==='aff'||F.mv==='car'||(F.mv==='sup'&&F.mf>=12&&F.mf<=22)||F.mv==='adv'||F.mv==='aton'||F.mv==='bas');if(!fast)continue;
   for(const back of[6,3]){const fr=P.fr[P.i-1-back];if(!fr)continue;fiDrawF(c,fr.p[i],i,{ghost:1,mono:G.acc[i],a:back===6?0.25:0.4,pose:fiPose(fr.p[i],G.rt)})}}}
@@ -7072,14 +7164,15 @@ function fiRender(){const G=FIS;if(!G||!G.cx)return;const S=G.S,film=G.ph==='fil
  if(G.ph==='choose'&&FIDATA.hb&&!G.pv)fiHitboxes(c,S);
  // particelle
  for(const p of G.fx){if(p.k==='spark'){const t=1-p.l/p.l0,r=p.r*(0.4+t*0.8);for(let k=0;k<8;k++){const a=k*Math.PI/4+0.3;const r0=r*0.3*(k%2?1:1.5),r1=r*(k%2?0.7:1.15)*(1-t*0.5);fiLine(c,p.x+Math.cos(a)*r0,FIFL-p.y-Math.sin(a)*r0,p.x+Math.cos(a)*r1,FIFL-p.y-Math.sin(a)*r1,t<0.4?'#ffffff':p.c)}if(t<0.3)fiDisc(c,p.x,FIFL-p.y,3,'#ffffff');p.l--;continue}
+  if(p.k==='slash'){const t=1-p.l/p.l0,r=p.r*(0.5+t*0.6);const dx=Math.cos(p.a)*r,dy=Math.sin(p.a)*r;fiLine(c,p.x-dx,FIFL-p.y-dy,p.x+dx,FIFL-p.y+dy,t<0.4?'#ffffff':'#ff3b5a');fiLine(c,p.x-dx,FIFL-p.y-dy+1,p.x+dx,FIFL-p.y+dy+1,'#b0102a');p.l--;continue}
   if(p.k==='ring'){const t=1-p.l/p.l0;fiRing(c,p.x,FIFL-p.y,p.r+t*22,p.c,t>0.5?2:0);p.l--;continue}
   if(p.k==='shield'){const t=1-p.l/p.l0,r=6+t*5;fiRing(c,p.x,FIFL-p.y,r,t<0.5?'#ffffff':p.c,3);fiRing(c,p.x,FIFL-p.y,r-2,p.c,2);p.l--;continue}
-  const a=p.l/p.l0;fiPx(c,p.x,FIFL-p.y,a<0.3&&p.c!=='#ffffff'?'#5a4f78':p.c,p.z?1:a>0.6?2:1,p.z?1:a>0.6?2:1)}
+  const a=p.l/p.l0;fiPx(c,p.x,FIFL-p.y,a<0.3&&p.c!=='#ffffff'&&!p.bl?'#5a4f78':p.c,p.z?1:a>0.6?2:1,p.z?1:a>0.6?2:1)}
  G.fx=G.fx.filter(p=>!p.k||p.l>0);
  for(const t of G.txt){const a=t.l/t.l0;if(a<0.15&&(t.l%2))continue;const w=fiTW(t.s,t.sc);fiTxt(c,t.s,Math.round(t.x-w/2),Math.round(FIFL-t.y-(1-a)*6),t.c,t.sc,'#0e0b16')}
  c.setTransform(1,0,0,1,0,0)}
  const X=G.cx,OW=G.cv.width,OH=G.cv.height;X.imageSmoothingEnabled=false;let sx=0,sy=0;if(G.sh>0){sx=(Math.random()-0.5)*G.sh;sy=(Math.random()-0.5)*G.sh;if(G.ph==='play'||film||G.rt%2)G.sh=Math.max(0,G.sh-0.5)}
- X.fillStyle='#07050d';X.fillRect(0,0,OW,OH);X.drawImage(G.wb,V.x-V.w/2+sx,V.y-V.h/2+sy,V.w,V.h,0,0,OW,OH);
+ X.fillStyle='#07050d';X.fillRect(0,0,OW,OH);if(G.tilt&&G.tilt.l>0){G.tilt.l--;const an=G.tilt.a*Math.min(1,G.tilt.l/20);X.save();X.translate(OW/2,OH/2);X.rotate(an);X.scale(1.08,1.08);X.translate(-OW/2,-OH/2);X.drawImage(G.wb,V.x-V.w/2+sx,V.y-V.h/2+sy,V.w,V.h,0,0,OW,OH);X.restore()}else X.drawImage(G.wb,V.x-V.w/2+sx,V.y-V.h/2+sy,V.w,V.h,0,0,OW,OH);if(G.redf>0){X.fillStyle='rgba(180,10,30,'+(G.redf/30*0.35).toFixed(3)+')';X.fillRect(0,0,OW,OH);G.redf--}
  if(G.ph==='choose'){X.fillStyle='rgba(8,5,18,0.2)';X.fillRect(0,0,OW,OH)}
  fiScreenFx(X,OW,OH,V);
  if(G.flash>0){X.fillStyle='rgba(255,255,255,'+(G.flash*0.13)+')';X.fillRect(0,0,OW,OH);G.flash--}
@@ -7096,8 +7189,8 @@ function fiCamUpd(G,snap){const T=fiCamT(G,snap);if(!G.cam)G.cam=Object.assign({
 function fiW2S(V,OW,OH,x,y){return[(x+FIOXW-(V.x-V.w/2))/V.w*OW,(FIFL-y-(V.y-V.h/2))/V.h*OH]}
 function fiScreenFx(X,OW,OH,V){const G=FIS,u=Math.max(1,Math.round(OH/144));
  if(G.sl&&G.sl.l>0){const L=G.sl;L.l--;const a=(L.a||0.3)*Math.min(1,L.l/8);X.fillStyle='rgba(255,255,255,'+a.toFixed(3)+')';for(let k=0;k<30;k++){const r1=((k*7919)%997)/997,r2=((k*4111)%991)/991;const y=Math.round(r1*OH/u)*u,len=OW*(0.15+r2*0.35),sp=OW*(0.04+r2*0.05);let x=((G.rt*sp+r2*OW*3)%(OW+len))-len;if(L.dir<0)x=OW-x-len;X.fillRect(x|0,y,len|0,u)}}
- if(G.fl&&G.fl.l>0){const F=G.fl;F.l--;const[cx,cy]=fiW2S(V,OW,OH,F.x,F.y);const a=Math.min(0.55,F.l/14*0.55);X.fillStyle='rgba(255,255,255,'+a.toFixed(3)+')';const R=Math.hypot(OW,OH);const r0=Math.min(OW,OH)*(F.sup?0.34:0.26);
-  for(let k=0;k<48;k++){const an=k/48*Math.PI*2+((k*37)%11)*0.02+G.rt*0.01;const w=0.012+((k*13)%7)*0.003;const rr=r0*(0.85+((k*29+G.rt)%13)/30);X.beginPath();X.moveTo(cx+Math.cos(an-w)*R,cy+Math.sin(an-w)*R);X.lineTo(cx+Math.cos(an)*rr,cy+Math.sin(an)*rr);X.lineTo(cx+Math.cos(an+w)*R,cy+Math.sin(an+w)*R);X.fill()}}}
+ if(G.fl&&G.fl.l>0){const F=G.fl;F.l--;const[cx,cy]=fiW2S(V,OW,OH,F.x,F.y);const a=Math.min(0.55,F.l/14*0.55);X.fillStyle=F.col?F.col:'rgba(255,255,255,'+a.toFixed(3)+')';X.globalAlpha=F.col?a:1;const R=Math.hypot(OW,OH);const r0=Math.min(OW,OH)*(F.sup?0.34:0.26);
+  for(let k=0;k<48;k++){const an=k/48*Math.PI*2+((k*37)%11)*0.02+G.rt*0.01;const w=0.012+((k*13)%7)*0.003;const rr=r0*(0.85+((k*29+G.rt)%13)/30);X.beginPath();X.moveTo(cx+Math.cos(an-w)*R,cy+Math.sin(an-w)*R);X.lineTo(cx+Math.cos(an)*rr,cy+Math.sin(an)*rr);X.lineTo(cx+Math.cos(an+w)*R,cy+Math.sin(an+w)*R);X.fill()}X.globalAlpha=1}}
 function fiImpact(c,snap,imp){const inv=imp.t<Math.ceil(imp.n/2);c.fillStyle=inv?'#000000':'#ffffff';c.fillRect(0,0,FIWBW,FIWBH);c.translate(FIOXW,0);const col=inv?'#ffffff':'#000000';const cx=imp.x,cy=FIFL-imp.y;
  c.fillStyle=col;for(let k=0;k<36;k++){const a=k/36*Math.PI*2+imp.seed+((k*17)%5)*0.03;const w=0.02+((k*7)%5)*0.008;const r0=14+((k*31)%20);c.beginPath();c.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);c.lineTo(cx+Math.cos(a-w)*400,cy+Math.sin(a-w)*400);c.lineTo(cx+Math.cos(a+w)*400,cy+Math.sin(a+w)*400);c.fill()}
  c.fillRect(0,FIFL+1,FIWBW,1);for(let i=0;i<2;i++)fiDrawF(c,snap.p[i],i,{ghost:1,mono:inv?'#ffffff':'#000000'});fiDisc(c,cx,cy,inv?5:3,col);c.setTransform(1,0,0,1,0,0)}
@@ -7205,7 +7298,7 @@ function fiNetScr(err){fiMus('fiMenu');fiScreen(`<div class="fi-net"><h2>Online 
  fiQ('#fiNew').onclick=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let c='';for(let i=0;i<4;i++)c+=a[Math.floor(Math.random()*a.length)];go(c,true)};
  fiQ('#fiJoin').onclick=()=>{const c=(fiQ('#fiCode').value||'').trim().toLowerCase();if(!/^[a-z0-9]{4}$/.test(c)){fiQ('#fiErr').textContent='Il codice ha 4 caratteri.';return}go(c,false)}}
 function fiNetConnect(code,host,then){const run=()=>{if(!window.mqtt){then(false);return}fiNetLeave();FINET={code,host,r:makeRelay('fi-'+code),peer:null,ch:FIDATA.ch,rd:0,seen:0,st:-1,mv:{},lobby:false,goSeen:null};
-  FINET.un=FINET.r.onPeers(e=>fiNetPeers(e.peers));fiNetPub({fi:1,pid:PID,n:fiNm(),role:host?'h':'g',ch:FINET.ch,rd:0});then(true)};
+  FINET.un=FINET.r.onPeers(e=>fiNetPeers(e.peers));fiNetPub({fi:1,pid:PID,n:fiNm(),role:host?'h':'g',ch:FINET.ch,lk:fiMyLook(FINET.ch),rd:0});then(true)};
  if(window.mqtt)run();else loadMQTT().then(run)}
 function fiNetPub(p){if(FINET)try{FINET.r.presence(p)}catch(e){}}
 function fiNetLeave(){if(!FINET)return;try{FINET.un&&FINET.un()}catch(e){}try{FINET.r.p2pLeave()}catch(e){}FINET=null}
@@ -7216,23 +7309,23 @@ function fiNetPeers(ps){if(!FINET)return;const m=ps.filter(p=>!p.isMe&&p.presenc
  if(FINET.lobby&&!FIS){fiLobby();return}
  if(FIS&&FIS.mode==='net')fiNetGame(was)}
 function fiLobby(){if(!FINET)return;FINET.lobby=true;FIS=null;const P=FINET.peer,host=FINET.host;
- const card=(nm,ch,me,rd)=>`<div class="fi-lp${me?' me':''}" style="--ac:${FIACC[ch]}"><canvas data-fic="${ch}" ${me?'':'data-flip=1'}></canvas><b>${esc(nm)}${me?' (tu)':''}</b><small>${FICH[ch].n}</small>${rd?'<i>pronto</i>':''}</div>`;
+ const card=(nm,ch,me,rd,lk)=>`<div class="fi-lp${me?' me':''}" style="--ac:${FIACC[ch]}"><canvas data-fic="${ch}" data-pal="${fiLookKey(ch,lk)}" ${me?'':'data-flip=1'}></canvas><b>${esc(nm)}${me?' (tu)':''}</b><small>${FICH[ch].n}</small>${rd?'<i>pronto</i>':''}</div>`;
  const pch=P&&FICH[P.ch]?P.ch:'sera';const st=host?FINET.st:(P&&Number.isInteger(P.st)?P.st:-1);
  const r=fiScreen(`<div class="fi-lobby"><h2>Stanza</h2><div class="fi-code" id="fiCp">${esc(FINET.code.toUpperCase())}</div><p class="fi-lead">${P?'Siete in due. Scegliete i lottatori.':'Manda il codice al tuo amico e tieni aperta questa pagina.'}</p>
  <div class="fi-row"><button class="fi-b" id="fiShare">Condividi il codice</button></div>
- <div class="fi-pair">${card(fiNm(),FINET.ch,true,!host&&FINET.rd)}<span class="fi-vs">VS</span>${P?card(String(P.n||'Amico').slice(0,14),pch,false,!!P.rd&&P.role==='g'):'<div class="fi-lp wait"><b>In attesa…</b></div>'}</div>
+ <div class="fi-pair">${card(fiNm(),FINET.ch,true,!host&&FINET.rd,fiMyLook(FINET.ch))}<span class="fi-vs">VS</span>${P?card(String(P.n||'Amico').slice(0,14),pch,false,!!P.rd&&P.role==='g',P.lk):'<div class="fi-lp wait"><b>In attesa…</b></div>'}</div>
  <h3>Il tuo lottatore</h3><div class="fi-cards fi-sm">${['sera','bronco','elio'].map(c=>fiCard(c,c===FINET.ch,'me')).join('')}</div>
  <h3>Arena</h3>${host?`<div class="fi-seg">${['Casuale',...FISTAGE.map(s=>s.n)].map((n,k)=>`<button data-st="${k-1}" class="${k-1===st?'on':''}">${n}</button>`).join('')}</div>`:`<p class="fi-note">Sceglie chi ha creato la stanza: <b>${st<0?'casuale':FISTAGE[st].n}</b></p>`}
  ${host?`<button class="fi-b fi-big fi-go" id="fiGo" ${P&&P.rd?'':'disabled'}>${P?P.rd?'Combattete!':'Aspetto che sia pronto':'Aspetto l\'amico'}</button>`:`<button class="fi-b fi-big ${FINET.rd?'':'fi-go'}" id="fiRd">${FINET.rd?'Non sono più pronto':'Sono pronto'}</button>`}
  <button class="fi-b fi-ghost" id="fiX">Esci dalla stanza</button></div>`,'fi-scr');
  fiQ('#fiX').onclick=()=>{fiSfx('sel');fiNetLeave();fiNetScr()};
  fiQ('#fiShare').onclick=()=>{const t='Sfidami a FERMO IMMAGINE dentro PALLE! Codice stanza: '+FINET.code.toUpperCase();if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(FINET.code.toUpperCase());fiQ('#fiShare').textContent='Codice copiato'}catch(e){}}};
- r.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>{FINET.ch=b.dataset.me;FIDATA.ch=FINET.ch;fiSave();fiNetPub({ch:FINET.ch});fiSfx('sel');fiLobby()});
+ r.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>{FINET.ch=b.dataset.me;FIDATA.ch=FINET.ch;fiSave();fiNetPub({ch:FINET.ch,lk:fiMyLook(FINET.ch)});fiSfx('sel');fiLobby()});
  r.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{FINET.st=+b.dataset.st;fiNetPub({st:FINET.st});fiSfx('sel');fiLobby()});
  if(fiQ('#fiRd'))fiQ('#fiRd').onclick=()=>{FINET.rd=FINET.rd?0:1;fiNetPub({rd:FINET.rd});fiSfx('sel');fiLobby()};
- if(fiQ('#fiGo'))fiQ('#fiGo').onclick=()=>{const P=FINET.peer;if(!P||!P.rd)return;fiSfx('ok');const go={id:Math.random().toString(36).slice(2,9),h:PID,g:P.pid,ch:[FINET.ch,FICH[P.ch]?P.ch:'sera'],st:FINET.st<0?Math.floor(Math.random()*FISTAGE.length):FINET.st,names:[fiNm(),String(P.n||'Amico').slice(0,14)]};fiNetPub({go});fiNetBegin(go)}}
+ if(fiQ('#fiGo'))fiQ('#fiGo').onclick=()=>{const P=FINET.peer;if(!P||!P.rd)return;fiSfx('ok');const go={id:Math.random().toString(36).slice(2,9),h:PID,g:P.pid,ch:[FINET.ch,FICH[P.ch]?P.ch:'sera'],st:FINET.st<0?Math.floor(Math.random()*FISTAGE.length):FINET.st,names:[fiNm(),String(P.n||'Amico').slice(0,14)],lk:[fiMyLook(FINET.ch),P.lk||[0,0]]};fiNetPub({go});fiNetBegin(go)}}
 function fiNetBegin(go){if(!FINET)return;FINET.lobby=false;FINET.mv={};FINET.rd=0;fiNetPub({rd:0,rm:null,mv:{},gid:go.id,quit:null});const me=go.h===PID?0:1;
- fiBegin({mode:'net',ch:go.ch,stage:go.st,me,names:go.names});FIS.gid=go.id;FIS.go=go}
+ fiBegin({mode:'net',ch:go.ch,stage:go.st,me,names:go.names,lk:go.lk});FIS.gid=go.id;FIS.go=go}
 function fiNetTurn(){const G=FIS;G.peerMv=undefined;G.tmr=G.need||fiNeed(G.S,G.me)?Date.now()+45000:0;
  if(FINET&&FINET.host)fiNetPub({sn:{t:G.tn,g:G.gid,h:fiHash(G.S),s:fiSer(G.S)}});
  if(!fiNeed(G.S,G.me))fiNetSend(null,1)}
@@ -7243,7 +7336,7 @@ function fiNetMaybe(){const G=FIS;if(!G||G.mode!=='net'||G.ph!=='choose'||!G.myD
 function fiNetGame(was){const G=FIS,P=FINET&&FINET.peer;if(!G)return;
  if(P&&P.quit&&P.gid===G.gid&&G.ph!=='over'){G.S.end=1;G.S.win=G.me;fiOver();const el=fiQ('.fi-end p');if(el)el.textContent='L\'avversario ha abbandonato la partita.';return}
  if(G.ph==='choose')fiNetMaybe();if(G.ph==='over')fiNetCheckRm();fiOppStatus()}
-function fiNetCheckRm(){const G=FIS,P=FINET&&FINET.peer;if(!G||!P||!FINET.host)return;if(G.rmMine&&P.rm===G.gid){const go={id:Math.random().toString(36).slice(2,9),h:PID,g:P.pid,ch:G.go.ch,st:FINET.st<0?Math.floor(Math.random()*FISTAGE.length):FINET.st,names:G.go.names};fiNetPub({go});fiNetBegin(go)}}
+function fiNetCheckRm(){const G=FIS,P=FINET&&FINET.peer;if(!G||!P||!FINET.host)return;if(G.rmMine&&P.rm===G.gid){const go={id:Math.random().toString(36).slice(2,9),h:PID,g:P.pid,ch:G.go.ch,st:FINET.st<0?Math.floor(Math.random()*FISTAGE.length):FINET.st,names:G.go.names,lk:G.go.lk};fiNetPub({go});fiNetBegin(go)}}
 function fiSer(S){return JSON.stringify({t:S.t,turn:S.turn,p:S.p,pr:S.pr,nid:S.nid,koF:S.koF,end:S.end,win:S.win,lh:S.lh||0})}
 function fiDeser(s){const o=JSON.parse(s);o.ev=[];return o}
 function fiNetWatch(){const G=FIS;if(!G||G.mode!=='net'||!FINET)return;if(G.ph==='choose'&&G.need&&!G.myDone&&G.tmr&&Date.now()>G.tmr){fiConfirm()}
