@@ -1737,6 +1737,30 @@ body.nt:not(.pdxon) .rchip.r4,.rchip.curse{background:rgba(157,78,221,.28)!impor
 #fiw .fi-rep small{display:block;font-size:11px;color:var(--mu);font-weight:600;max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #fiw .fi-q.fi-q3{letter-spacing:-2px}
 
+#fiw .fi-stg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#fiw .fi-stc{appearance:none;font:inherit;display:flex;flex-direction:column;gap:0;padding:0;background:var(--pan);border:2px solid var(--line);border-radius:4px;overflow:hidden;cursor:pointer;color:#d9d2f0;text-align:left}
+#fiw .fi-stc b{font-stretch:75%;font-weight:800;font-size:14px;padding:5px 8px 6px;line-height:1.15}
+#fiw .fi-stc.on{border-color:var(--amb);box-shadow:0 0 0 2px var(--amb)}#fiw .fi-stc.on b{color:var(--amb)}
+#fiw .fi-stc:disabled{cursor:default}#fiw .fi-stc:disabled img{filter:grayscale(1) brightness(.45)}#fiw .fi-stc:disabled b{opacity:.55}
+#fiw .fi-sth{position:relative;display:block;aspect-ratio:16/9;background:#0d0a17 repeating-linear-gradient(45deg,#15112a 0 6px,#0d0a17 6px 12px)}
+#fiw .fi-sth img{display:block;width:100%;height:100%;image-rendering:pixelated}
+#fiw .fi-sth em{position:absolute;inset:auto 0 0 0;font-style:normal;font-size:12px;font-weight:800;padding:3px 8px;background:rgba(13,10,23,.82);color:#d9d2f0}
+#fiw .fi-rndth{display:grid;place-items:center}#fiw .fi-rndth i{font-style:normal;font-size:40px;font-weight:900;color:var(--amb)}
+#fiw .fi-vs{display:flex;flex-direction:column;gap:8px}
+#fiw .fi-vsp{position:relative;border:2px solid var(--line);border-radius:4px;overflow:hidden;background:#0d0a17}
+#fiw .fi-vsp canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+#fiw .fi-vsn{position:absolute;left:10px;bottom:8px;display:flex;flex-direction:column;text-shadow:0 2px 0 #0d0a17}
+#fiw .fi-vsn b{font-stretch:72%;font-size:26px;line-height:1;color:#fff}#fiw .fi-vsn span{font-size:12px;color:#efe9ff}
+#fiw .fi-vst{background:var(--pan);border:2px solid var(--line);border-radius:4px;padding:6px 10px 8px}
+#fiw .fi-vsh{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--mu);padding-bottom:4px}
+#fiw .fi-vsh span:first-child{color:#6ff0ff}#fiw .fi-vsh span:last-child{color:#ff6fa8}
+#fiw .fi-vsr{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;row-gap:2px;padding:3px 0}
+#fiw .fi-vsr b{font-stretch:72%;font-size:18px;line-height:1}#fiw .fi-vsr b:last-of-type{text-align:right}
+#fiw .fi-vsr span{text-align:center;font-size:12px;color:var(--mu)}
+#fiw .fi-vsb{grid-column:1/-1;display:flex;height:4px;gap:2px}#fiw .fi-vsb i{display:block;height:100%;min-width:2px}
+#fiw .fi-vsb i:first-child{background:#6ff0ff}#fiw .fi-vsb i:last-child{background:#ff6fa8}
+#fiw .fi-vsb i.z{background:var(--line)!important}
+
 /* NT */
 body.nt:not(.pdxon){font-stretch:100%}
 body.nt:not(.pdxon):not(.home) .logo{font-family:Archivo,system-ui,sans-serif;font-weight:900;letter-spacing:-.02em;font-stretch:100%;-webkit-text-stroke:0;text-shadow:none}
@@ -7887,7 +7911,7 @@ function fiSelScr(){const D=FIDATA;if(!FICH[D.ch])D.ch='sera';if(!FICH[D.op])D.o
  <div class="fi-desc" style="--ac:${mir||rm?'#c9b8ff':FIACC[D.ch]}">${desc}</div>
  <h3>Avversario</h3><div class="fi-cards fi-sm fi-ten">${FIROS.map(c=>fiCard(c,!D.opR&&c===D.op,'op')).join('')}${fiRndCard('?','op',D.opR===1,'Casuale')}${fiRndCard('=','op',mir,'Specchio','uguale a te')}</div>
  <h3>Bot</h3><div class="fi-seg">${FIDIFF.map((n,k)=>`<button data-lv="${k}" class="${k===D.lvl?'on':''}">${n}</button>`).join('')}</div>
- <h3>Arena</h3><div class="fi-seg">${['Casuale',...FISTAGE.map(s=>s.n)].map((n,k)=>{const lk=k>0&&!fiStageOk(k-1);return`<button data-st="${k-1}" class="${k-1===D.st?'on':''}" ${lk?'disabled':''}>${lk?'🔒 '+n+' · liv. '+FISTUNL[k-1]:n}</button>`}).join('')}</div>
+ <h3>Arena</h3>${fiStageGrid(D)}
  <div class="fi-row"><button class="fi-b" id="fiBk">Indietro</button><button class="fi-b fi-go" id="fiGo" ${own?'':'disabled'}>${own?'Combatti':'Bloccato'}</button></div></div>`,'fi-scr');
  fiQ('#fiBk').onclick=()=>{fiSfx('sel');fiMenuScr()};
  fiQ('#fiGo').onclick=()=>{const pool=FIROS.filter(fiOwn);let a,b;if(mir){a=b=fiPickR(pool)}else{a=D.chR?fiPickR(pool):D.ch;b=D.opR===1?fiPickR(FIROS):D.op}if(!fiOwn(a))return;fiSfx('ok');fiSave();
@@ -8074,7 +8098,7 @@ function fiOver(){const G=FIS;G.ph='over';G.endT=1;G.op=null;const w=G.S.win,min
 function fiOverPanel(anim){const G=FIS;const P=fiQ('#fiP');if(!P)return;const R=G.R;const mine=G.S.win===G.me,lad=G.lad&&FIDATA.lad;
  let btns;if(lad){const done=FIDATA.lad.i>=FIDATA.lad.L.length;btns=`<div class="fi-row">${mine?`<button class="fi-b fi-go" id="fiLc">${done?'Fine della scalata':'Avanti nella scalata'}</button>`:`<button class="fi-b fi-go" id="fiLr">Riprova l'incontro</button>`}<button class="fi-b" id="fiFilm">Guarda il film</button></div><button class="fi-b fi-ghost" id="fiMe">Menu</button>`}
  else btns=`<button class="fi-b fi-big fi-go" id="fiFilm">Guarda il film<small>Tutto il combattimento senza pause</small></button><div class="fi-row">${G.mode==='net'?`<button class="fi-b" id="fiAg">${G.rmMine?'Aspetto l\'altro…':'Rivincita'}</button>`:`<button class="fi-b" id="fiAg">Rivincita</button>`}<button class="fi-b" id="fiCh">${G.mode==='net'?'Torna alla stanza':'Cambia lottatori'}</button></div><button class="fi-b fi-ghost" id="fiMe">Menu</button>`;
- P.innerHTML=(R?fiResultHtml(G,R):'')+btns;if(R)fiAnimXp(R);
+ P.innerHTML=(R?fiResultHtml(G,R):'')+btns;if(R)fiAnimXp(R);fiVsPortrait(G);
  const on=(id,f)=>{const b=fiQ(id);if(b)b.onclick=f};
  on('#fiFilm',()=>{fiSfx('ok');fiFilm()});on('#fiMe',()=>{fiSfx('sel');if(G.mode==='net')fiNetLeave();FIS=null;fiMenuScr()});
  on('#fiLc',()=>{fiSfx('ok');FIS=null;fiLadScr(FIDATA.lad.i>=FIDATA.lad.L.length?'Hai battuto la tua Ombra. Sei in cima.':'Vittoria! Prossimo avversario:')});
@@ -8096,7 +8120,7 @@ function fiStepFx(fr){const G=FIS;for(const p of G.fx){p.x+=p.vx;p.y+=p.vy;p.vy-
  for(const o of fr.pr){if(FIPRP[o.k])FIPRP[o.k](o,G);if(o.k==='orb'&&G.rt%2===0)fiP(o.x+(Math.random()-0.5)*6,o.y+(Math.random()-0.5)*6,-o.vx*0.2,0.2,10,Math.random()<0.5?'#6fe8ff':'#ffffff',{g:0});if(o.k==='bolt'&&o.age===o.act){fiSfx('thunder');G.sh=6;G.flash=4;for(let k=0;k<16;k++)fiP(o.x,0,(Math.random()-0.5)*5,Math.random()*4,20,k%2?'#ffffff':'#6fe8ff')}}
  for(let i=0;i<2;i++){const F=fr.p[i];if(F.st==='move'&&(F.mv==='dash'||F.mv==='rollf'||F.mv==='rollb'||F.mv==='car'||F.mv==='aff')&&F.y<1&&G.rt%3===0)fiP(F.x-F.f*6,1,-F.f*0.4,0.4,14,'#8a7fa8',{g:0.02});
   fiAura(F,G);if(F.ch==='elio'&&(G.rt%9===0)&&Math.random()<0.5)fiP(F.x+F.f*(6+Math.random()*6),F.y+16+Math.random()*10,(Math.random()-0.5),0.6,6,'#bff6ff',{g:0,z:1})}}
-function fiEvents(ev,fr){const G=FIS;if(!ev)return;for(const e of ev){const F=e.i!==undefined?fr.p[e.i]:null;
+function fiEvents(ev,fr){const G=FIS;if(!ev)return;for(const e of ev){const F=e.i!==undefined?fr.p[e.i]:null;fiCrowdEv(e,G);
  switch(e.k){case'hit':{const big=e.hv||e.d>=90;G.punch=Math.min(1,0.3+e.d/110);G.pp={x:e.x,y:e.y};if(big||e.ch||e.sl){G.imp={t:0,n:e.sl||e.d>=130?6:4,x:e.x,y:e.y,seed:Math.random()*6,dir:e.dir};G.fl={l:22,x:e.x,y:e.y}}if(big||e.n>=4)G.sl={l:18,dir:e.dir,a:0.32};if(G.ph==='film'&&(big||e.ch))G.slow=Math.max(G.slow,20);if(e.sl)G.decals.push({k:'crater',x:e.x+e.dir*10,l:900});{const ac=e.a!==undefined?fr.p[e.a].ch:null;const AC=ac?FICH[ac]:{};fiSfx(e.ch?'ch':(big&&AC.hsH)||AC.hs||(big?'hitH':'hit'),0,e.x);if(big&&!AC.hsH)fiSfx('hitH',0.01,e.x);if(e.z)fiSfx('zap',0,e.x);
   if(FIDATA.gore&&e.d>0){fiBlood(e.x,e.y,e.dir,Math.min(46,6+(e.d/4|0)+(AC.bl||0)),big?3.4:2.2,AC.bp||2);if(e.d>=40)fiSfx('splat',0.02,e.x);const T=fr.p[e.i];const W=G.wounds[e.i];if(W.length<16)W.push({lx:Math.max(-4,Math.min(4,(e.x-T.x)*T.f*0.5+(Math.random()-0.5)*4)),ly:Math.max(12,Math.min(30,e.y-T.y+(Math.random()-0.5)*6)),c:AC.blade?2:1});if(AC.blade)G.fx.push({k:'slash',x:e.x,y:e.y,a:-0.6+Math.random()*1.2,l:9,l0:9,r:big?30:20})}}G.hold=Math.min(14,4+(e.d/12|0)+(e.ch?3:0));G.sh=Math.max(G.sh,big?5:2);G.vis[e.i].fl=e.ch?'#ffd23d':'#ffffff';G.vis[e.i].flt=4;
   const n=big?16:9;for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,s=1+Math.random()*(big?3.4:2.2);fiP(e.x,e.y,Math.cos(a)*s+e.dir*1,Math.sin(a)*s+0.6,8+Math.random()*10|0,k%3===0?'#ffffff':e.z?'#6fe8ff':k%3===1?'#ffd23d':'#ff7a3d',{g:0.08})}
@@ -8124,11 +8148,11 @@ function fiEvents(ev,fr){const G=FIS;if(!ev)return;for(const e of ev){const F=e.
  case'clash':fiSfx('clash',0,e.x);G.hold=10;G.sh=6;G.punch=0.9;G.pp={x:e.x,y:e.y};G.imp={t:0,n:4,x:e.x,y:e.y,seed:Math.random()*6};G.fl={l:20,x:e.x,y:e.y};fiTx(e.x,e.y+20,'SCONTRO!','#ffd23d',1,50);G.fx.push({k:'ring',x:e.x,y:e.y,l:12,l0:12,r:4,c:'#ffffff'});for(let k=0;k<22;k++){const a=Math.random()*Math.PI*2,sp=2+Math.random()*3;fiP(e.x,e.y,Math.cos(a)*sp,Math.sin(a)*sp+1,10+Math.random()*10|0,k%2?'#ffd23d':'#ffffff',{g:0.1})}break}}}
 function fiTrail(fr){const G=FIS;for(let i=0;i<2;i++){const v=G.vis[i],F=fr.p[i];if(!v.tip)continue;const tp=[[F.x+F.f*v.tip[0][0],F.y+v.tip[0][1]],[F.x+F.f*v.tip[1][0],F.y+v.tip[1][1]]];G.trail[i].unshift(tp);if(G.trail[i].length>5)G.trail[i].pop()}}
 // ---------- rendering ----------
-function fiShadow(c,x,y,w){const s=Math.max(0.35,1-y/90);const ww=Math.round(w*s),yy=FIFL+1;c.fillStyle='rgba(8,5,16,0.45)';c.fillRect(Math.round(x-ww/2),yy,ww,2);c.fillRect(Math.round(x-ww/2+2),yy+2,Math.max(0,ww-4),1)}
+// fiShadow: vedi vis.js
 function fiDrawF(c,F,i,opt){opt=opt||{};const G=FIS;const pose=opt.pose||fiPose(F,G.rt,null);if(pose.vis===0)return null;const v=opt.ghost?null:G.vis[i];const pal=G.pal?G.pal[i]:F.ch;
  const fl=(v&&v.flt>0)?v.fl:null;const s=fiSprite(F.ch,pose,opt.ghost?{pal,mono:opt.mono,key:fiPoseKey(pose)}:{pal,ext:1,key:fiPoseKey(pose),flash:fl});if(!s)return null;
  if(v){fiChainsDraw(c,F,v,s.anc,pal);v.tip=s.tip}
- let sx=Math.round(F.x);const sy=FIFL-Math.round(F.y);if(v&&G.hold>0&&(F.st==='hit'||F.st==='block'))sx+=(G.rt%2?1:-1);c.save();if(opt.a!==undefined)c.globalAlpha=opt.a;if(F.f<0){c.translate(sx,0);c.scale(-1,1);c.drawImage(s,-FIOX,sy-FIOY)}else c.drawImage(s,sx-FIOX,sy-FIOY);c.restore();
+ let sx=Math.round(F.x);const sy=FIFL-Math.round(F.y);if(v&&G.hold>0&&(F.st==='hit'||F.st==='block'))sx+=(G.rt%2?1:-1);const si=opt.ghost?s:fiTintSpr(s);if(!opt.ghost)fiRefl(c,si,F,sx);c.save();if(opt.a!==undefined)c.globalAlpha=opt.a;if(F.f<0){c.translate(sx,0);c.scale(-1,1);c.drawImage(si,-FIOX,sy-FIOY)}else c.drawImage(si,sx-FIOX,sy-FIOY);c.restore();
  if(v&&FIDATA.gore&&G.wounds&&pose.r===0&&F.st!=='kd'&&F.st!=='down'&&F.st!=='ko'){for(const w of G.wounds[i]){const wx=sx+Math.round(F.f*w.lx),wy=sy-Math.round(w.ly*(pose.hy/16));c.fillStyle='#7a0a1e';c.fillRect(wx,wy,w.c===2?3:2,1);c.fillStyle='#e8304a';c.fillRect(wx,wy,1,1)}}
  if(v&&v.flt>0)v.flt--;if(v)v.step=0;return s}
 function fiDrawPr(c,o,a,snap){const x=Math.round(o.x),y=FIFL-Math.round(o.y);const t=FIS.rt;
@@ -8140,7 +8164,7 @@ function fiDrawPr(c,o,a,snap){const x=Math.round(o.x),y=FIFL-Math.round(o.y);con
 function fiRender(){const G=FIS;if(!G||!G.cx)return;const S=G.S,film=G.ph==='film';const snap=((G.ph==='play'||film)&&G.play&&G.play.cur)?G.play.cur:S;
  const V=fiCamUpd(G,snap);G.V=V;const c=G.wx;const imp=G.imp&&G.imp.t<G.imp.n?G.imp:null;c.setTransform(1,0,0,1,0,0);
  if(imp){fiImpact(c,snap,imp);imp.t++}else{
- fiZoneSync(snap);const ox=Math.round((1-0.45)*V.x+0.45*FIWBW/2-FIBGW/2);c.drawImage(G.bg,ox,0);c.fillStyle='rgba(6,4,16,0.32)';c.fillRect(0,0,FIWBW,FIFL);c.drawImage(G.fg,0,0);FISTAGE[G.stage].anim(c,G.ph==='choose'?Math.floor(G.rt*0.15):G.rt,ox);
+ fiZoneSync(snap);const ox=Math.round((1-0.45)*V.x+0.45*FIWBW/2-FIBGW/2);c.drawImage(G.bg,ox,0);c.fillStyle='rgba(6,4,16,0.32)';c.fillRect(0,0,FIWBW,FIFL);c.drawImage(G.fg,0,0);FISTAGE[G.stage].anim(c,G.ph==='choose'?Math.floor(G.rt*0.15):G.rt,ox);fiCrowdDraw(c,G.rt);
  c.translate(FIOXW,0);fiDecals(c);fiWallCracks(c,snap);for(const st of G.stains){c.fillStyle=st.c;if(st.wall)c.fillRect(st.x,FIFL-st.y,1,st.w+1);else c.fillRect(st.x-(st.w>>1),FIFL+1+(st.x*7%3),st.w,1)}
  for(let i=0;i<2;i++){const F=snap.p[i];fiShadow(c,F.x,F.y,FICH[F.ch].hw+6)}
  // fantasmi d'anteprima
@@ -8382,7 +8406,7 @@ function fiSqDraw(c,q){const t=(FIS&&FIS.pt)||0;for(let w=0;w<2;w++){const x0=w?
   for(let y=FIFL-4;y>10;y-=14){const o=((y+t*0.6)|0)%14;c.fillStyle='#4a1030';c.fillRect(w?e+2:e-6,y-o,4,2)}
   const p=0.55+0.45*Math.sin(t*0.25);c.fillStyle='rgba(255,70,110,'+p.toFixed(2)+')';c.fillRect(w?e:e-2,0,2,FIFL+1);c.fillStyle='#ffd0dc';c.fillRect(w?e:e-1,0,1,FIFL+1)}}
 
-function fiSqHud(h,snap){const G=FIS;if(!snap||snap.zone===undefined)return;const q=snap.sq||0,n=snap.nc||0;let s=null,col='#ff9aae';
+function fiSqHud(h,snap){const G=FIS;if(!snap||snap.zone===undefined||G.ph==='over')return;const q=snap.sq||0,n=snap.nc||0;let s=null,col='#ff9aae';
  if(q>0){s='MURI IN AVANTI - DANNI +'+Math.round(q/4.5)+'%';col=(G.rt>>4)%2?'#ff5a7a':'#ffb0c0'}else if(n>=2&&n<5){s='NESSUN CONTATTO: MURI TRA '+(5-n);col='#c8bfe0'}
  if(!s)return;const w=fiTW(s,1),x=Math.round(128-w/2);h.fillStyle='rgba(14,11,22,0.8)';h.fillRect(x-3,30,w+6,9);fiTxt(h,s,x,32,col,1,null)}
 
@@ -8470,6 +8494,78 @@ function fiCamCine(G,snap,T){if(G.ph==='intro'){const k=fiEase((G.pt-60)/50);con
   return{x:cx+(T.x-cx)*k,y:(FIFL-22)+(T.y-(FIFL-22))*k,w:w0+(T.w-w0)*k}}
  if(G.endT&&G.S.win>=0){const F=snap.p[G.S.win];const k=fiEase((G.endT-120)/50);const cx=F.x+FIOXW;return{x:cx+(T.x-cx)*k,y:(FIFL-24)+(T.y-(FIFL-24))*k,w:104+(T.w-104)*k}}return null}
 
+// ---------- resa visiva: anteprime arene, luce d'ambiente, riflessi, pubblico, schermata di fine ----------
+
+// --- 1. anteprime delle arene per la scelta ---
+const FITHB={};
+function fiStageThumb(i){if(FITHB[i])return FITHB[i];const L=fiStageLayers(i);const W=document.createElement('canvas');W.width=FIWBW;W.height=FIWBH;const c=W.getContext('2d');c.imageSmoothingEnabled=false;
+ const cx=256,ox=Math.round(0.55*cx+0.45*FIWBW/2-FIBGW/2);c.drawImage(L.bg,ox,0);c.fillStyle='rgba(6,4,16,0.32)';c.fillRect(0,0,FIWBW,FIFL);c.drawImage(L.fg,0,0);try{FISTAGE[i].anim(c,60,ox)}catch(e){}
+ const T=document.createElement('canvas');T.width=192;T.height=108;const t=T.getContext('2d');t.imageSmoothingEnabled=false;t.drawImage(W,cx-176,300-198,352,198,0,0,192,108);
+ return FITHB[i]=T.toDataURL()}
+// riempie le immagini mancanti un'arena per volta, senza bloccare lo schermo
+function fiThumbFill(){const imgs=[...document.querySelectorAll('#fiw .fi-stg img[data-th]')].filter(im=>!im.src||im.dataset.ok!=='1');if(!imgs.length)return;
+ const im=imgs[0];const i=+im.dataset.th;const go=()=>{if(!document.body.contains(im))return;im.src=fiStageThumb(i);im.dataset.ok='1';setTimeout(fiThumbFill,16)};if(FITHB[i])go();else setTimeout(go,30)}
+function fiStageGrid(D){const cards=[`<button data-st="-1" class="fi-stc ${D.st===-1?'on':''}"><span class="fi-sth fi-rndth"><i>?</i></span><b>Casuale</b></button>`];
+ FISTAGE.forEach((s,k)=>{const lk=!fiStageOk(k);cards.push(`<button data-st="${k}" class="fi-stc ${k===D.st?'on':''}" ${lk?'disabled':''}><span class="fi-sth"><img data-th="${k}" ${FITHB[k]?`src="${FITHB[k]}" data-ok="1"`:''} alt="">${lk?`<em>Livello ${FISTUNL[k]}</em>`:''}</span><b>${esc(s.n)}</b></button>`)});
+ setTimeout(fiThumbFill,0);return`<div class="fi-stg">${cards.join('')}</div>`}
+
+// --- 2. luce d'ambiente sui lottatori ---
+const FITINT={tetti:['#4a5ad0',0.14],molo:['#ff8a4a',0.14],fonderia:['#ff5a1a',0.18],vetta:['#bcd6ff',0.12],grugliasco:['#ffd09a',0.08],molino:['#fff2c8',0.05],gioielleria:['#ff2a50',0.15],tokyo:['#ff3aa8',0.14],metro:['#c8f0ff',0.09],sala:['#8a4aff',0.18],cimitero:['#4affc0',0.13]};
+const FITC=new WeakMap();
+function fiTintSpr(s){const G=FIS;if(!G)return s;const id=FISTAGE[G.stage].id,T=FITINT[id];if(!T)return s;let m=FITC.get(s);if(m&&m.id===id)return m.cv;
+ const cv=document.createElement('canvas');cv.width=s.width;cv.height=s.height;const c=cv.getContext('2d');c.drawImage(s,0,0);c.globalCompositeOperation='source-atop';c.globalAlpha=T[1];c.fillStyle=T[0];c.fillRect(0,0,cv.width,cv.height);
+ // luce dal basso e dall'alto: un filo più chiaro sopra, più scuro sotto
+ c.globalAlpha=0.10;const g=c.createLinearGradient(0,0,0,cv.height);g.addColorStop(0,'#ffffff');g.addColorStop(0.5,'rgba(255,255,255,0)');g.addColorStop(1,'#000010');c.fillStyle=g;c.fillRect(0,0,cv.width,cv.height);
+ FITC.set(s,{id,cv});return cv}
+
+// --- 3. riflessi sui pavimenti lucidi e ombre morbide ---
+const FIREFL={tokyo:0.3,gioielleria:0.24,metro:0.13,sala:0.12,vetta:0.1};
+function fiRefl(c,si,F,sx){const G=FIS;const a=FIREFL[FISTAGE[G.stage].id];if(!a)return;const y=F.y||0;if(y>50)return;c.save();c.beginPath();c.rect(-40,FIFL+1,FIWBW+80,FIWBH-FIFL);c.clip();c.globalAlpha=a*(1-y/50);
+ const fy=FIFL+1+Math.round(y);c.translate(sx,fy);c.scale(F.f<0?-1:1,-1);c.drawImage(si,-FIOX,-FIOY+Math.round(y)-1);c.restore()}
+function fiShadow(c,x,y,w){const s=Math.max(0.3,1-y/90);const ww=Math.round(w*s),yy=FIFL+1,a=0.5*s+0.1;x=Math.round(x);
+ c.fillStyle=`rgba(8,5,16,${(a*0.35).toFixed(3)})`;c.fillRect(x-(ww>>1)-4,yy,ww+8,3);
+ c.fillStyle=`rgba(8,5,16,${(a*0.55).toFixed(3)})`;c.fillRect(x-(ww>>1),yy,ww,2);c.fillRect(x-(ww>>1)+3,yy+2,Math.max(0,ww-6),1);
+ c.fillStyle=`rgba(8,5,16,${(a*0.5).toFixed(3)})`;c.fillRect(x-(ww>>2),yy,ww>>1,2)}
+
+// --- 4. pubblico che esulta sui colpi forti ---
+const FICROWD={
+ grugliasco:{base:256,spans:[[20,170],[330,500]],n:22,clothes:['#d8343a','#2a5bb8','#f2c230','#2a8a4a','#e8eef6','#8a3aa8','#f07a2a'],flag:1},
+ sala:{base:262,spans:[[0,150],[360,512]],n:12,clothes:['#ff3b8a','#3bd8ff','#5dfc8b','#ffd23d','#e8eef6','#2a2a3a']},
+ tokyo:{base:262,spans:[[60,160],[350,450]],n:7,clothes:['#2a2a3a','#e8eef6','#3a4a6a','#d8343a'],umb:1},
+ molo:{base:262,spans:[[0,120],[400,512]],n:8,clothes:['#2a5bb8','#e8eef6','#d8343a','#f2c230']},
+ fonderia:{base:262,spans:[[0,110],[410,512]],n:7,clothes:['#3a4a5a','#6a5a3a','#f2c230']}};
+const FICRSK=['#f2c8a0','#e0a878','#c08458','#8a5a3a','#f6d8b8'];
+function fiCrowdMake(id){const C=FICROWD[id];if(!C)return null;const r=fiRng(id.length*131+7);const P=[];
+ for(let k=0;k<C.n;k++){const sp=C.spans[k%C.spans.length];P.push({x:sp[0]+r()*(sp[1]-sp[0])|0,h:20+(r()*7|0),sk:FICRSK[(r()*FICRSK.length)|0],cl:C.clothes[(r()*C.clothes.length)|0],hr:['#2a1a12','#5a3a1a','#1a1a1a','#c8a060','#8a8a8a'][(r()*5)|0],ph:r()*6.28,sp:0.8+r()*0.6,fl:C.flag&&r()<0.35?C.clothes[(r()*C.clothes.length)|0]:null,um:C.umb&&r()<0.6})}
+ P.sort((a,b)=>a.h-b.h);return P}
+function fiCrowdEv(e,G){if(!G)return;if((e.k==='hit'&&(e.hv||e.d>=80||e.ch||(e.n||0)>=4))||e.k==='ko'||e.k==='wbreak'||e.k==='super'||e.k==='parry'||e.k==='clash')G.cheer=Math.max(G.cheer||0,e.k==='ko'?150:70)}
+function fiCrowdDraw(c,t){const G=FIS;if(!G)return;const id=FISTAGE[G.stage].id;const C=FICROWD[id];if(!C)return;if(!G.crowd||G.crowd.id!==id)G.crowd={id,P:fiCrowdMake(id)};
+ const ch=G.cheer>0;if(G.cheer>0&&G.ph!=='choose')G.cheer--;
+ for(const p of G.crowd.P){const b=C.base,x=p.x;const jump=ch?Math.max(0,Math.round(Math.sin(t*0.25*p.sp+p.ph)*3)):Math.round(Math.max(0,Math.sin(t*0.03*p.sp+p.ph)-0.9)*6);const y=b-jump;
+  const h=p.h,leg=Math.round(h*0.4),tor=Math.round(h*0.38);
+  if(p.um&&!ch){c.fillStyle='#1a1a22';c.fillRect(x+2,y-h-5,1,6);c.fillStyle=p.cl==='#2a2a3a'?'#3a4a8a':'#2a2a3a';c.fillRect(x-4,y-h-7,13,2);c.fillRect(x-2,y-h-9,9,2)}
+  c.fillStyle='#2a2a3a';c.fillRect(x,y-leg,2,leg);c.fillRect(x+3,y-leg,2,leg);
+  c.fillStyle=p.cl;c.fillRect(x-1,y-leg-tor,7,tor);c.fillStyle='rgba(0,0,0,0.18)';c.fillRect(x+4,y-leg-tor,2,tor);
+  const hy=y-leg-tor-5;c.fillStyle=p.sk;c.fillRect(x,hy,5,5);c.fillStyle=p.hr;c.fillRect(x,hy,5,2);
+  if(ch){c.fillStyle=p.cl;const a=Math.sin(t*0.4+p.ph)>0?1:0;c.fillRect(x-2,hy-4+a,1,8);c.fillRect(x+6,hy-4+(1-a),1,8);c.fillStyle=p.sk;c.fillRect(x-2,hy-5+a,1,1);c.fillRect(x+6,hy-5+(1-a),1,1);
+   if(p.fl){c.fillStyle='#5a4a3a';c.fillRect(x+6,hy-12+(1-a),1,8);c.fillStyle=p.fl;c.fillRect(x+7,hy-12+(1-a)+Math.round(Math.sin(t*0.3)),6,4)}}
+  else{c.fillStyle=p.cl;c.fillRect(x-2,y-leg-tor+1,1,tor-2);c.fillRect(x+6,y-leg-tor+1,1,tor-2)}}}
+
+// --- 5. schermata di fine: ritratto di chi vince e confronto delle statistiche ---
+function fiMatchStats(G){const st=[0,1].map(()=>({dmg:0,hits:0,cb:0,blk:0,ch:0,grab:0,sup:0,par:0}));const E=(G.film&&G.film.evs)||[];
+ for(const fe of E)if(fe)for(const e of fe){if(e.k==='hit'){const a=e.a!==undefined?e.a:1-e.i;const s=st[a];s.dmg+=e.d||0;s.hits++;s.cb=Math.max(s.cb,e.n||1);if(e.ch)s.ch++}
+  else if(e.k==='block'&&st[e.i])st[e.i].blk++;else if(e.k==='grab'&&st[e.i])st[e.i].grab++;else if(e.k==='super'&&st[e.i])st[e.i].sup++;else if(e.k==='parry'&&st[e.i])st[e.i].par++}
+ return st}
+function fiVsHtml(G){const st=fiMatchStats(G),me=G.me,op=1-me;const w=G.S.win;const nm=i=>esc(FICH[G.S.p[i].ch].n);
+ const rows=[['Danni inflitti','dmg'],['Colpi a segno','hits'],['Combo più lunga','cb'],['Colpi parati','blk'],['Contrattacchi','ch'],['Prese','grab'],['Parate perfette','par']];
+ const bar=(a,b)=>{if(!a&&!b)return'<i class="z" style="width:100%"></i>';const t=a+b;return`<i style="width:${(a/t*100).toFixed(1)}%"></i><i style="width:${(b/t*100).toFixed(1)}%"></i>`};
+ return`<div class="fi-vs"><div class="fi-vsp"><canvas id="fiRpo" width="240" height="150"></canvas><div class="fi-vsn">${w<0?'Pareggio':`<b>${nm(w)}</b><span>vince ${G.S.koF||G.S.p[1-w].hp<=0?'per KO':'ai punti'} in ${G.tn} turni</span>`}</div></div>
+ <div class="fi-vst"><div class="fi-vsh"><span>${nm(me)} (tu)</span><span>${nm(op)}</span></div>${rows.map(([l,k])=>`<div class="fi-vsr"><b>${st[me][k]}</b><span>${l}</span><b>${st[op][k]}</b><div class="fi-vsb">${bar(st[me][k],st[op][k])}</div></div>`).join('')}</div></div>`}
+function fiVsPortrait(G){const cv=fiQ('#fiRpo');if(!cv)return;const X=cv.getContext('2d');const w=G.S.win<0?G.me:G.S.win;const F=G.S.p[w];const sc=4;
+ const id=(G.cos&&G.cos[w]&&G.cos[w].p)||'cl';const op=fiHiSprite(F.ch,G.pal[w],fiWinPose(F.ch,id,0),sc);let t=0;
+ const tick=()=>{if(!document.body.contains(cv))return;t++;X.clearRect(0,0,cv.width,cv.height);X.save();fiPanelBg(X,0,cv.width,0,cv.height,14,G.acc[w],t,1);fiDrawBust(X,op,sc,cv.width*0.5,cv.height*0.56,cv.height*1.02*(1+Math.sin(t*0.03)*0.01),w!==G.me,1);X.restore();
+  if(t<400)requestAnimationFrame(tick)};tick()}
+
 // ================= HUSS — progressione =================
 const FITITLE=[[1,'Recluta'],[2,'Allievo'],[4,'Sfidante'],[6,'Duellante'],[9,'Veterano'],[12,'Maestro'],[16,'Leggenda']];
 const FISKU=[1,2,3,5,7,9],FIACU=[1,2,4,6,8],FISTUNL=[1,1,1,4,1,1,2,3,5,6,1];
@@ -8535,7 +8631,7 @@ function fiXpBar(cls,cur,need,lv,label){return`<div class="fi-xpb ${cls||''}"><d
 function fiResultHtml(G,R){const ms=R.ms,on=FICH[G.S.p[1-G.me].ch].n;
  const stats=[['Combo massima',ms.maxcb||0],['Danni inflitti',ms.dmg],['Danni subiti',ms.taken],['Parate perfette',ms.parry],['Turni',G.tn],['Durata',(G.film.fr.length/60).toFixed(1)+'s']];
  return`<div class="fi-res ${R.win?'win':R.draw?'':'lose'}"><div class="fi-rh"><h2>${R.draw?'Pareggio':R.win?'Vittoria':'Sconfitta'}</h2><span>${esc(FICH[G.S.p[G.me].ch].n)} contro ${esc(on)}${G.cfg.boss?' (Ombra)':''}</span></div>
- <div class="fi-rst">${stats.map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('')}</div>
+ ${fiVsHtml(G)}
  <div class="fi-rxp"><div class="fi-rxph"><b>+${R.xp} XP</b></div><ul>${R.B.map(([n,v])=>`<li><span>${esc(n)}</span><b>+${v}</b></li>`).join('')}${R.newCh.map(c=>`<li class="ch"><span>Sfida: ${esc(c.n)}</span><b>+${c.xp}</b></li>`).join('')}</ul>
  <div id="fiRxpA"></div><div id="fiRxpB"></div></div>
  ${R.rl?`<div class="fi-rrl"><div class="fi-rxph"><b>+${R.rl} rulli</b><span>ora ne hai ${fiPro().rl}</span></div><ul>${R.RL.map(([n,v])=>`<li><span>${esc(n)}</span><b>+${v}</b></li>`).join('')}</ul>${fiNextBuy()}</div>`:''}
