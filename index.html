@@ -6709,9 +6709,9 @@ function fiZoneGo(S,i,ev){const F=S.p[i],O=S.p[1-i];const dir=F.vx<0?-1:1;S.zone
 // ---------- se nessuno si tocca, l'arena si stringe ----------
 const FICT=['hit','block','grab','armor','counter','parry','clash','tech'];
 function fiSqueeze(S,ct,ch){const d=Math.abs(S.p[0].x-S.p[1].x);
- // chi sta lottando da vicino non viene mai stretto: i muri avanzano solo se si resta lontani senza toccarsi
- if(ct||d<100){S.nc=0;if(S.sq)S.sq=Math.max(0,S.sq-(ct?20:8));return}
- if(!ch||!(ch[0]||ch[1]))return;S.nc=(S.nc||0)+1;if(S.nc>=5){const before=S.sq||0;S.sq=Math.min(180,before+20);if(S.sq!==before&&before===0)S.ev.push({k:'squeeze',x:240})}}
+ // dopo 10 turni senza toccarsi i muri avanzano; un contatto li fa arretrare
+ if(ct){S.nc=0;if(S.sq)S.sq=Math.max(0,S.sq-20);return}
+ if(!ch||!(ch[0]||ch[1]))return;S.nc=(S.nc||0)+1;if(S.nc>=10){const before=S.sq||0;S.sq=Math.min(180,before+20);if(S.sq!==before&&before===0)S.ev.push({k:'squeeze',x:240})}}
 
 function fiWL(S){return FI.WL0+((S&&S.sq)||0)}function fiWR(S){return FI.WR0-((S&&S.sq)||0)}
 
@@ -8408,7 +8408,7 @@ function fiSqDraw(c,q){const t=(FIS&&FIS.pt)||0;for(let w=0;w<2;w++){const x0=w?
   const p=0.55+0.45*Math.sin(t*0.25);c.fillStyle='rgba(255,70,110,'+p.toFixed(2)+')';c.fillRect(w?e:e-2,0,2,FIFL+1);c.fillStyle='#ffd0dc';c.fillRect(w?e:e-1,0,1,FIFL+1)}}
 
 function fiSqHud(h,snap){const G=FIS;if(!snap||snap.zone===undefined||G.ph==='over')return;const q=snap.sq||0,n=snap.nc||0;let s=null,col='#ff9aae';
- if(q>0){s='MURI IN AVANTI - DANNI +'+Math.round(q/4.5)+'%';col=(G.rt>>4)%2?'#ff5a7a':'#ffb0c0'}else if(n>=2&&n<5){s='NESSUN CONTATTO: MURI TRA '+(5-n);col='#c8bfe0'}
+ if(q>0){s='MURI IN AVANTI - DANNI +'+Math.round(q/4.5)+'%';col=(G.rt>>4)%2?'#ff5a7a':'#ffb0c0'}else if(n>=5&&n<10){s='NESSUN CONTATTO: MURI TRA '+(10-n);col='#c8bfe0'}
  if(!s)return;const w=fiTW(s,1),x=Math.round(128-w/2);h.fillStyle='rgba(14,11,22,0.8)';h.fillRect(x-3,30,w+6,9);fiTxt(h,s,x,32,col,1,null)}
 
 // ---------- passaggio di zona: la vittima vola attraverso il muro e la telecamera la segue ----------
