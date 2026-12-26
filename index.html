@@ -7196,50 +7196,66 @@ function fiGlyph(c,r,x,y,col){// segni stile insegna giapponese, inventati
  c.fillStyle=col;const n=3+(r()*3|0);for(let k=0;k<n;k++){const v=r();if(v<0.4)c.fillRect(x+(r()*5|0),y+(r()*7|0),r()<0.5?6:4,1);else if(v<0.8)c.fillRect(x+(r()*6|0),y+(r()*3|0),1,r()<0.5?7:5);else c.fillRect(x+1,y+3,5,1)}}
 function fiTreeBlob(c,r,x,base,h,w,cols){for(let k=0;k<h*2;k++){const yy=base-h+(r()*h|0),xx=x+((r()-0.5)*w*(1-Math.abs(yy-(base-h*0.55))/h))|0;const s=2+(r()*4|0);c.fillStyle=cols[(r()*cols.length)|0];c.fillRect(xx,yy,s,s)}}
 
+// carretto del Palio con la gru sopra: due ruote, stoffe col colore della borgata, la gru di cartapesta
+function fiGruCart(c,x,b,k,cl){const S=(v)=>Math.round(v*k);const q=(dx,dy,w,h,col)=>fiSq(c,x+S(dx),b+S(dy),Math.max(1,S(w)),Math.max(1,S(h)),col);
+ q(-6,-22,54,6,'#6a4426');q(-6,-22,54,1,'#8a5e36');q(-20,-18,16,2,'#6a4426');
+ for(let k2=0;k2<6;k2++)q(-4+k2*9,-16,8,8,k2%2?cl:'#f2e8d0');
+ for(const wx of[2,36]){fiDisc(c,x+S(wx+5),b-S(6),Math.max(2,S(7)),'#3a2414');fiDisc(c,x+S(wx+5),b-S(6),Math.max(1,S(5)),'#8a5e36');fiDisc(c,x+S(wx+5),b-S(6),1,'#3a2414');for(let a=0;a<4;a++){const an=a*Math.PI/4;fiLine(c,x+S(wx+5)-Math.cos(an)*S(5),b-S(6)-Math.sin(an)*S(5),x+S(wx+5)+Math.cos(an)*S(5),b-S(6)+Math.sin(an)*S(5),'#3a2414')}}
+ // la gru di cartapesta: zampe lunghe, corpo grigio chiaro, coda nera a ciuffo, collo lungo, testa nera con la corona rossa
+ q(18,-42,2,20,'#2a2e34');q(27,-42,2,20,'#2a2e34');q(16,-23,6,1,'#2a2e34');q(25,-23,6,1,'#2a2e34');
+ for(let y=-8;y<=8;y++){const hw=Math.sqrt(1-(y/8)**2)*15;q(24-hw,-50+y,hw*2,1,y<-3?'#f2f5f8':y<4?'#dfe5ea':'#c4ccd4')}
+ for(let k2=0;k2<7;k2++)q(6+k2*0.6,-52+k2*2,10-k2*0.8,2,'#2a2e34');q(4,-46,4,3,'#2a2e34');
+ for(let k2=0;k2<18;k2++)q(14+k2,-52+Math.round(Math.sin(k2/18*Math.PI)*-3),1,1,'#9aa4ae');
+ for(let k2=0;k2<34;k2++){const nx=34+Math.sin(k2/34*Math.PI*1.2)*4;q(nx,-56-k2,4,1,k2>20?'#2a2e34':'#eef2f5')}
+ q(34,-96,8,6,'#2a2e34');q(35,-98,5,3,'#d8343a');q(39,-94,2,2,'#ffffff');q(42,-94,12,2,'#c89a40');q(42,-92,9,1,'#a87a30')}
+
 FISTAGE.push(
-// ===== GRUGLIASCO: Parco Culturale Le Serre, Villa Boriglione, le serre, lo chapiteau blu del circo e le gru =====
-{id:'grugliasco',n:'Le Serre di Grugliasco',mus:'fiF5',
- bg(c){const W=FIBGW,r=fiRng(31);fiGradW(c,W,0,250,['#2b3566','#4c5a92','#8a84ac','#d99c86','#f3bf8c','#fbdcae']);
-  // le Alpi a ovest, col Monviso
-  for(let x=0;x<W;x++){const m=Math.max(0,30-Math.abs(x-238)*0.55);const h=26+Math.sin(x*0.021)*10+Math.sin(x*0.067+1)*5+m;c.fillStyle='#8c8fb2';c.fillRect(x,218-h|0,1,h|0);c.fillStyle='#f1eef4';c.fillRect(x,218-h|0,1,Math.max(1,h*0.25)|0)}
-  for(let x=0;x<W;x++){const h=10+Math.sin(x*0.04+2)*4;c.fillStyle='#a28aa0';c.fillRect(x,226-h|0,1,h|0)}
-  // città lontana nella foschia
-  for(let x=0;x<W;x+=6+(r()*8|0)){const h=6+r()*16|0;fiSq(c,x,232-h,5+(r()*6|0),h,'#9c7f92')}
-  // alberi esotici del parco
-  const tree=(x,h,w)=>{fiSq(c,x-1,254-h*0.4,3,h*0.4,'#3a2a22');fiTreeBlob(c,r,x,254-h*0.3,h,w,['#2f4a34','#3c5c3c','#264030','#4a6a40'])};
-  for(let x=10;x<W;x+=26+(r()*20|0))tree(x,40+r()*30,30+r()*16);
-  // la serra di vetro e ferro
-  {const x0=120,x1=232,b=254;fiSq(c,x0,b-8,x1-x0,8,'#8a5a44');for(let x=x0;x<x1;x++){const t=(x-x0)/(x1-x0),h=34+Math.sin(t*Math.PI)*22;fiSq(c,x,b-8-h,1,h,(x-x0)%8?'#9cc8c2':'#2f3a34');c.fillStyle='rgba(255,255,255,0.35)';if((x-x0)%8===3)c.fillRect(x,b-8-h,1,h*0.6)}
-   for(let y=b-14;y>b-60;y-=7){for(let x=x0;x<x1;x++){const t=(x-x0)/(x1-x0),h=34+Math.sin(t*Math.PI)*22;if(b-8-h<y)c.fillStyle='#2f3a34',c.fillRect(x,y,1,1)}}
-   for(let x=x0;x<x1;x++){const t=(x-x0)/(x1-x0),h=34+Math.sin(t*Math.PI)*22;fiPx(c,x,b-8-h,'#2f3a34')}fiSq(c,170,b-26,12,18,'#2f3a34');fiSq(c,172,b-24,8,16,'#5a8a7a')}
-  // Villa Boriglione: facciata ocra, due piani, corpo centrale col timpano
-  {const x0=290,w=150,b=256,h=58;fiSq(c,x0,b-h,w,h,'#d8a258');fiSq(c,x0,b-h,w,2,'#f0c27a');fiSq(c,x0+w-6,b-h,6,h,'#b98444');
-   fiSq(c,x0-4,b-h-8,w+8,8,'#8c4a34');fiSq(c,x0-4,b-h-8,w+8,1,'#b0644a');
-   fiSq(c,x0+52,b-h-14,46,h+14,'#e2ad62');fiSq(c,x0+52,b-h-14,46,2,'#f6cc88');
-   for(let k=0;k<12;k++){fiSq(c,x0+48+k*2,b-h-15-k,54-k*4,1,'#c98c4c')}fiDisc(c,x0+75,b-h-20,3,'#f6e6c8');
-   for(let fl=0;fl<2;fl++)for(let k=0;k<9;k++){const wx=x0+6+k*16,wy=b-h+8+fl*24;if(wx>x0+48&&wx<x0+98&&fl===1&&k===4)continue;fiSq(c,wx,wy,8,13,'#f2e6cc');fiSq(c,wx+1,wy+1,6,11,'#3a4a3a');fiSq(c,wx+1,wy+1,6,1,'#5c7650');fiSq(c,wx+3,wy+1,1,11,'#2a3426')}
-   fiSq(c,x0+68,b-18,14,18,'#5a3a26');fiSq(c,x0+69,b-17,12,17,'#7a4e30');fiSq(c,x0+60,b-2,30,2,'#c8b090');
-   for(let k=0;k<9;k++)fiSq(c,x0+52+k*5,b-h+4,2,2,'#f6cc88')}
-  // lo chapiteau blu del circo
-  {const cx=560,b=254;for(let y=0;y<44;y++){const w=10+y*1.35;for(let x=-w;x<=w;x++){const st=Math.floor((x+w)/(w*2)*8)%2;c.fillStyle=y<2?'#e8eef6':st?'#2a5bb8':'#1e4596';c.fillRect(cx+x|0,b-60+y,1,1)}}
-   fiSq(c,cx-70,b-16,140,16,'#1e4596');for(let x=-70;x<70;x+=10)fiSq(c,cx+x,b-16,5,16,'#2a5bb8');fiSq(c,cx-10,b-14,20,14,'#ffd07a');fiSq(c,cx-8,b-12,16,12,'#2a1a40');fiSq(c,cx,b-74,1,14,'#3a2a22')}
-  // stendardi dei sette borghi del Palio della Gru
-  const col=['#d8343a','#f2c230','#2a8a4a','#2a5bb8','#e8eef6','#8a3aa8','#f07a2a'];for(let k=0;k<7;k++){const x=250+k*30;fiSq(c,x,206,1,24,'#3a2a22');fiSq(c,x+1,206,9,12,col[k]);fiSq(c,x+1,218,5,3,col[k])}},
- fg(c){const W=FIWBW;// viale di ghiaia e siepi
-  fiSq(c,0,246,W,22,'#2c4a2c');for(let x=0;x<W;x+=3){const h=2+((x*7)%5);fiSq(c,x,246-h,3,h,x%2?'#3c5c38':'#2c4a2c')}for(let k=0;k<160;k++)fiPx(c,(k*61)%W,248+((k*13)%18),k%3?'#4a7044':'#1e361e');
-  fiSq(c,0,268,W,32,'#b49a78');fiSq(c,0,268,W,1,'#d8c4a0');fiSq(c,0,269,W,1,'#9a7e5e');for(let k=0;k<420;k++)fiPx(c,(k*37)%W,270+((k*53)%30),k%4?'#9a7e5e':'#d2bc96');
-  // lampioni con la corda dei gagliardetti
-  for(const x of[34,474]){fiSq(c,x,176,3,92,'#1e2420');fiSq(c,x-4,262,11,6,'#1e2420');fiSq(c,x-5,170,13,7,'#1e2420');fiSq(c,x-3,172,9,4,'#ffe08a')}
-  // la gru, simbolo della città, su un piedistallo
-  {const x=440,b=268;fiSq(c,x,b-20,26,20,'#8a8478');fiSq(c,x,b-20,26,2,'#b0aa9c');fiSq(c,x+2,b-17,22,1,'#6e685e');const g='#cfd6dc',d='#2a2e34';
-   fiSq(c,x+11,b-34,1,14,d);fiSq(c,x+15,b-34,1,14,d);for(let k=0;k<12;k++)fiSq(c,x+6+k*0.3,b-44+k*0.2,16-k*0.6,1,g);fiSq(c,x+4,b-42,4,4,'#2a2e34');
-   for(let k=0;k<16;k++)fiPx(c,x+20+Math.sin(k*0.25)*2,b-46-k,g);fiSq(c,x+20,b-64,4,3,g);fiSq(c,x+21,b-65,2,1,'#d8343a');fiSq(c,x+24,b-63,6,1,'#c8a050')}},
- anim(c,t,ox){// gru in volo a stormo
-  for(let k=0;k<7;k++){const s=t*0.28,x=ox+((s+k*9)%(FIBGW+160))-80-Math.abs(k-3)*9,y=60+Math.abs(k-3)*6+Math.sin(t*0.05+k)*1.5;const f=Math.floor(t/9+k)%2;c.fillStyle='#3a3048';c.fillRect(x|0,y|0,4,1);c.fillRect(x-3|0,y-(f?2:0)|0,3,1);c.fillRect(x+4|0,y-(f?2:0)|0,3,1);c.fillRect(x+4|0,y|0,2,1)}
-  // corda coi gagliardetti tra i lampioni
-  const col=['#d8343a','#f2c230','#2a8a4a','#2a5bb8','#e8eef6','#8a3aa8','#f07a2a'];for(let x=38;x<474;x+=2){const u=(x-38)/436,y=174+Math.sin(u*Math.PI)*22|0;fiPx(c,x,y,'#3a3430')}
-  for(let k=0;k<20;k++){const x=50+k*22,u=(x-38)/436,y=175+Math.sin(u*Math.PI)*22|0,sw=Math.round(Math.sin(t*0.08+k)*1.5);c.fillStyle=col[k%7];c.fillRect(x,y,6,2);c.fillRect(x+1+sw,y+2,4,2);c.fillRect(x+2+sw,y+4,2,2)}
-  for(const x of[34,474]){c.fillStyle='rgba(255,224,138,0.12)';c.fillRect(x-10,166,23,16)}}},
+// ===== GRUGLIASCO: centro storico, piazza San Cassiano, la Torre Civica e il campanile, le bandierine e i carri del Palio della Gru =====
+{id:'grugliasco',n:'Centro di Grugliasco',mus:'fiF5',
+ bg(c){const W=FIBGW,r=fiRng(31);fiGradW(c,W,0,250,['#3a5aa0','#5a7cc0','#86a2d4','#c8bcc8','#f0c89a','#f8dcae']);
+  for(let k=0;k<4;k++){const x=60+k*170,y=30+(k%2)*18;c.fillStyle='rgba(255,246,230,0.7)';c.fillRect(x,y,46,5);c.fillRect(x+8,y-4,26,4);c.fillRect(x+4,y+5,36,2)}
+  // tetti lontani
+  for(let x=0;x<W;x+=18+(r()*14|0)){const h=8+r()*14|0;fiSq(c,x,206-h,16,h+20,'#b89a90');for(let k=0;k<6;k++)fiSq(c,x+k,206-h-k*0.6,16-k*2,1,'#8a5a4a')}
+  // la chiesa di San Cassiano: facciata tardo barocca con il timpano curvo e l'affresco
+  {const x0=278,w=96,b=250;fiSq(c,x0,b-92,w,92,'#e8cfa8');fiSq(c,x0+w-6,b-92,6,92,'#cdb08a');
+   for(let k=0;k<5;k++)fiSq(c,x0+6+k*20,b-92,5,92,'#f4e2c0');fiSq(c,x0-3,b-94,w+6,4,'#d6b890');fiSq(c,x0-3,b-48,w+6,3,'#d6b890');
+   for(let y=0;y<26;y++){const hw=Math.round(Math.sqrt(Math.max(0,1-(y/26)**2))*(w/2-6));fiSq(c,x0+w/2-hw,b-94-26+y,hw*2,1,y<2?'#d6b890':'#e8cfa8')}
+   fiSq(c,x0+w/2-1,b-128,2,10,'#5a4a3a');fiSq(c,x0+w/2-4,b-125,8,2,'#5a4a3a');
+   fiDisc(c,x0+w/2,b-104,6,'#5a6a8a');fiDisc(c,x0+w/2,b-104,4,'#c8a050');
+   fiSq(c,x0+w/2-12,b-80,24,22,'#c8b496');fiSq(c,x0+w/2-10,b-78,20,18,'#7a8ab0');fiDisc(c,x0+w/2,b-72,4,'#e8d0b0');fiSq(c,x0+w/2-4,b-68,8,8,'#c84a4a');fiDisc(c,x0+w/2,b-72,6,'rgba(255,220,120,0.35)');
+   fiSq(c,x0+w/2-10,b-36,20,36,'#5a3a26');for(let y=0;y<10;y++){const hw=Math.round(Math.sqrt(1-(y/10)**2)*10);fiSq(c,x0+w/2-hw,b-46+y,hw*2,1,'#5a3a26')}fiSq(c,x0+w/2-1,b-36,2,36,'#3a2416');
+   for(const dx of[14,w-22])for(const dy of[-80,-36]){fiSq(c,x0+dx,b+dy,8,14,'#7a8ab0');for(let y=0;y<4;y++)fiSq(c,x0+dx+y,b+dy-4+y,8-y*2,1,'#d6b890')}}
+  // il campanile della parrocchiale
+  {const x0=388,w=28,b=250;fiSq(c,x0,b-150,w,150,'#c88a62');fiSq(c,x0+w-4,b-150,4,150,'#a86e4c');for(let y=b-140;y<b;y+=22)fiSq(c,x0-1,y,w+2,2,'#e2c09a');
+   fiSq(c,x0+6,b-140,16,18,'#3a2a2a');for(let y=0;y<6;y++)fiSq(c,x0+6+y,b-146+y,16-y*2,1,'#3a2a2a');fiSq(c,x0+12,b-134,4,6,'#c8a050');
+   fiDisc(c,x0+14,b-104,7,'#f4ecd8');fiDisc(c,x0+14,b-104,6,'#fffaf0');fiSq(c,x0+14,b-109,1,5,'#2a2a2a');fiSq(c,x0+14,b-104,4,1,'#2a2a2a');
+   for(let y=0;y<18;y++){const hw=Math.round((1-y/18)*15*(0.6+0.4*Math.sin(y/18*Math.PI)));fiSq(c,x0+14-hw,b-152-y,hw*2+1,1,y%4?'#7a8a8a':'#9aaaa8')}fiSq(c,x0+13,b-180,2,10,'#2a2a2a');fiSq(c,x0+10,b-177,8,2,'#2a2a2a')}
+  // la Torre Civica medievale, in mattoni, con i merli
+  {const x0=150,w=34,b=250;fiSq(c,x0,b-140,w,140,'#a8583c');for(let y=b-140;y<b;y+=4)for(let x=x0+((y/4)%2?0:3);x<x0+w;x+=7)fiSq(c,x,y,1,4,'#8a4630');fiSq(c,x0+w-5,b-140,5,140,'#8a4630');
+   for(let k=0;k<5;k++)fiSq(c,x0-2+k*8,b-152,5,12,'#a8583c');fiSq(c,x0-3,b-140,w+6,3,'#8a4630');for(let k=0;k<6;k++)fiSq(c,x0+1+k*6,b-136,3,4,'#6a3424');
+   fiSq(c,x0+12,b-118,10,16,'#2a1a1a');for(let y=0;y<5;y++)fiSq(c,x0+12+y,b-123+y,10-y*2,1,'#2a1a1a');fiDisc(c,x0+17,b-88,6,'#f4ecd8');fiSq(c,x0+17,b-92,1,4,'#2a2a2a');fiSq(c,x0+17,b-88,3,1,'#2a2a2a');
+   fiSq(c,x0+13,b-26,8,26,'#3a2416')}
+  // case della piazza con i portici
+  const house=(x,w,h,col,sh)=>{const b=256;fiSq(c,x,b-h,w,h,col);fiSq(c,x,b-h,w,1,'#fff2dc');for(let k=0;k<6;k++)fiSq(c,x-2+k*0.5,b-h-4+k*0.7,w+4-k,1,'#9a5a44');
+   for(let fl=0;fl<2;fl++)for(let wx=x+4;wx<x+w-8;wx+=12){const wy=b-h+8+fl*16;fiSq(c,wx-2,wy,2,10,sh);fiSq(c,wx,wy,6,10,'#3a3440');fiSq(c,wx+6,wy,2,10,sh);if(fl===0)fiSq(c,wx-2,wy+10,10,1,'#2a2a2a')}
+   for(let ax=x+2;ax<x+w-10;ax+=14){fiSq(c,ax,b-20,12,20,'#4a3a3a');for(let y=0;y<6;y++){const hw=Math.round(Math.sqrt(1-(y/6)**2)*6);fiSq(c,ax+6-hw,b-26+y,hw*2,1,'#4a3a3a')}fiSq(c,ax+12,b-26,2,26,col)}};
+  house(40,98,62,'#e8b878','#3a6a4a');house(200,74,56,'#e8a898','#4a5a7a');house(432,88,60,'#f0d48a','#3a6a4a');house(522,96,64,'#d8a07a','#6a4a3a');house(620,84,58,'#ecc0a0','#3a6a4a');
+  // un carro del palio lontano, parcheggiato sotto i portici
+  fiGruCart(c,604,254,0.7,'#2a8a4a')},
+ fg(c){const W=FIWBW;// selciato in porfido della piazza
+  fiSq(c,0,256,W,12,'#8a7a6e');fiSq(c,0,256,W,1,'#b0a090');for(let x=0;x<W;x+=10)fiSq(c,x,257,1,11,'#7a6a5e');
+  fiSq(c,0,268,W,32,'#9a8476');fiSq(c,0,268,W,1,'#c0ac98');
+  for(let y=270;y<300;y+=5)for(let x=((y/5)%2)*4;x<W;x+=8){fiSq(c,x,y,7,4,((x*7+y*3)%11)<4?'#8a7266':'#a68e7e');fiPx(c,x,y,'#b8a090',3,1)}
+  for(let x=0;x<W;x++)fiPx(c,x,283+Math.round(Math.sin(x*0.05)*2),'#c8b8a4');
+  // il carro del palio in primo piano, a forma di gru
+  fiGruCart(c,452,268,1,'#d8343a')},
+ anim(c,t,ox){// file di bandierine a zig zag sopra la piazza
+  const col=['#d8343a','#f2c230','#2a8a4a','#2a5bb8','#e8eef6','#8a3aa8','#f07a2a'];
+  for(let row=0;row<3;row++){const y0=120+row*24,x0=-10,x1=FIWBW+10;for(let x=x0;x<x1;x+=2){const u=(x-x0)/(x1-x0);fiPx(c,x,y0+Math.sin(u*Math.PI)*(18+row*4)+Math.sin(u*Math.PI*4+row)*3,'#3a3430')}
+   for(let k=0;k<28;k++){const x=x0+8+k*19+row*6,u=(x-x0)/(x1-x0),y=Math.round(y0+1+Math.sin(u*Math.PI)*(18+row*4)+Math.sin(u*Math.PI*4+row)*3),sw=Math.round(Math.sin(t*0.09+k*0.7+row)*1.2);c.fillStyle=col[(k+row*2)%7];c.fillRect(x,y,7,2);c.fillRect(x+1+sw,y+2,5,2);c.fillRect(x+2+sw,y+4,3,2);c.fillRect(x+3+sw,y+6,1,1)}}
+  // piccioni
+  for(let k=0;k<3;k++){const x=ox+((t*0.5+k*260)%(FIBGW+60))-30,y=80+k*16+Math.sin(t*0.08+k)*3,f=Math.floor(t/6+k)%2;c.fillStyle='#4a4a56';c.fillRect(x|0,y|0,3,2);c.fillRect(x-2|0,y-f|0,2,1);c.fillRect(x+3|0,y-f|0,2,1)}
+}},
 
 // ===== GIOIELLERIA: di notte, a negozio chiuso =====
 {id:'gioielleria',n:'Gioielleria',mus:'fiF6',
