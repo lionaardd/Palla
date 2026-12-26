@@ -6708,8 +6708,9 @@ function fiZoneGo(S,i,ev){const F=S.p[i],O=S.p[1-i];const dir=F.vx<0?-1:1;S.zone
 
 // ---------- se nessuno si tocca, l'arena si stringe ----------
 const FICT=['hit','block','grab','armor','counter','parry','clash','tech'];
-function fiSqueeze(S,ct,ch){if(ct){S.nc=0;if(S.sq)S.sq=Math.max(0,S.sq-6);return}
- // conta solo i turni in cui qualcuno ha scelto davvero (non i turni di sola attesa durante le combo)
+function fiSqueeze(S,ct,ch){const d=Math.abs(S.p[0].x-S.p[1].x);
+ // chi sta lottando da vicino non viene mai stretto: i muri avanzano solo se si resta lontani senza toccarsi
+ if(ct||d<100){S.nc=0;if(S.sq)S.sq=Math.max(0,S.sq-(ct?20:8));return}
  if(!ch||!(ch[0]||ch[1]))return;S.nc=(S.nc||0)+1;if(S.nc>=5){const before=S.sq||0;S.sq=Math.min(180,before+20);if(S.sq!==before&&before===0)S.ev.push({k:'squeeze',x:240})}}
 
 function fiWL(S){return FI.WL0+((S&&S.sq)||0)}function fiWR(S){return FI.WR0-((S&&S.sq)||0)}
