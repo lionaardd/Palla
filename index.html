@@ -6729,8 +6729,8 @@ Object.assign(FICH,{
   desc:'Un\'ancora alla catena: la lancia, la richiama e ti trascina dove vuole lui.',st:[2,5,4,4]},
  vespro:{n:'Vespro',t:'Strega',hp:580,hw:13,hh:35,pw:15,walk:2.1,dash:6.6,jv:6.4,jx:0.8,pref:120,k:0.98,
   desc:'Rune nascoste a terra e fiamme che piovono dall\'alto. Vince se tu non arrivi.',st:[2,3,5,5]},
- ruggine:{n:'Ruggine',t:'Automa',hp:675,hw:16,hh:38,pw:19,walk:1.9,dash:6.4,jv:6,jx:0.72,pref:64,k:1.06,wpk:['fist'],
-  desc:'Pugni a razzo, una calamita nel petto e un raggio che taglia l\'arena.',st:[2,4,4,4]}
+ ruggine:{n:'Ruggine',t:'Automa',hp:690,hw:16,hh:38,pw:19,walk:1.9,dash:6.4,jv:6,jx:0.72,pref:64,k:1.06,wpk:['fist'],
+  desc:'Un automa da mischia: razzi alla schiena per piombarti addosso, un trapano che non ti lascia respirare e una calamita che ti tira a sé.',st:[3,4,3,3]}
 });
 // estetica e audio per personaggio (usati dall'interfaccia)
 Object.assign(FICH.sera,{ac:'#45aeac',sw:'blade',hs:'slash',ko:'TAGLIO FATALE',tr:['#c8f4ff','#5fb8d8'],bl:8,blade:1});
@@ -6858,15 +6858,18 @@ FIM.ruggine=Object.assign(fiCommon(FICH.ruggine,'gthr'),{
  pis:{n:'Pistone',c:'atk',on:'g',F:16,hits:[fiH(5,7,19,26,22,12,50,15,9,2.2,0)],desc:'Pugno a pistone, dritto e solido.'},
  ant:{n:'Antenna',c:'atk',on:'g',F:26,invA:[2,9],hits:[fiH(6,10,10,34,18,36,70,22,12,1,5.2)],desc:'Spunta un\'antenna dalla testa: lancia e ferma i salti.'},
  raz:{n:'Pugno a razzo',c:'spc',on:'g',F:32,req:(S,i)=>!S.p[i].ao,desc:'Spari il pugno come un razzo: pesante e fa rimbalzare sul muro. Finché non torna, niente secondo razzo.'},
- cal:{n:'Calamita',c:'spc',on:'g',F:32,req:(S,i)=>!fiPrj(S,i,'mag'),desc:'Una sfera magnetica lenta: se lo prende, lo tira verso di te e resta stordito a lungo.'},
+ cal:{n:'Calamita',c:'spc',on:'g',F:30,desc:'Il nucleo diventa una calamita: lo trascini verso di te di qualche passo, ovunque sia. Non fa danno e non si para: si evita solo stando in aria.'},
+ rea:{n:'Reattori',c:'spc',on:'g',F:38,pinv:[5,20],v:fiSeg([[6,18,6,null],[19,22,1.2,null]]),hits:[fiH(19,23,14,26,24,34,88,24,14,1.2,5.4)],desc:'Accendi i razzi alla schiena e parti a tutta: attraversi i proiettili e lo lanci in aria con un montante. Se para, sei molto scoperto.'},
+ tri:{n:'Trapano',c:'spc',on:'g',F:30,v:fiSeg([[6,20,0.5,null]]),hits:[fiH(8,9,20,26,22,12,16,12,12,0.4,0),fiH(12,13,20,26,22,12,16,12,12,0.4,0),fiH(16,17,20,26,22,12,16,12,12,0.4,0),fiH(20,21,21,26,24,14,42,20,12,2.6,0.6)],desc:'Il braccio diventa una trivella: quattro colpi di fila. Anche se para resti in vantaggio, perfetto per mettergli pressione.'},
  vap:{n:'Vapore',c:'spc',on:'g',F:36,arm:[2,14],hits:[fiH(10,14,0,22,58,46,70,20,12,3.6,2.4,{away:1,kd:1})],desc:'Sfiati vapore tutto intorno. Corazzato: ottimo quando ti stanno addosso.'},
  sup:{n:'Sovraccarico',c:'spc',on:'g',F:60,cost:100,sup:1,inv:[0,12],desc:'Super: un raggio dal petto che attraversa tutta l\'arena. Costa una barra.'},
  apis:{n:'Pistone aereo',c:'atk',on:'a',F:18,lr:3,hits:[fiH(5,9,14,16,20,14,55,15,9,2.2,0.4)],desc:'Pugno a pistone in salto.'},
+ area:{n:'Reattori aerei',c:'spc',on:'a',F:26,lr:6,pinv:[4,16],v:(F,mf)=>{if(mf>=4&&mf<=16){F.vx=F.f*5.4;F.vy=0.2;return 1}return 0},hits:[fiH(6,16,14,18,24,22,62,18,10,3.2,1.2)],desc:'In aria accendi i razzi e sfrecci in avanti colpendo di spalla. Passi attraverso i proiettili.'},
  abom:{n:'Bomba',c:'atk',on:'a',F:60,lr:12,eol:1,v:(F,mf)=>{if(mf<3){F.vx*=0.5;F.vy=0.8;return 1}F.vx*=0.9;F.vy=-6.5;return 1},hits:[fiH(3,59,0,4,26,18,90,20,12,2.4,1.8,{kd:1,away:1})],desc:'Precipiti di peso. Se manca, ci metti un po\' a rialzarti.'},
  gthr:{n:'Pressa',c:'x',on:'x',F:40,inv:[0,40],rel:20,hold:{f:[[0,16,2],[12,16,20],[20,18,2]],b:[[0,16,2],[12,0,26],[20,-18,2]]},hit:fiH(20,20,0,0,0,0,130,40,0,2.8,4.2,{kd:1,slam:1})},
 });
 FIM.ruggine.raz.act={10:(S,i,F,O,ev)=>{fiShoot(S,i,{k:'fist',x:F.x+F.f*16,y:F.y+26,vx:F.f*6,vy:0,l:72,w:14,h:10,cl:1,pw:2,pc:'#ffb070',hit:fiPh(68,22,12,3.4,1.2,{wb:1})});ev.push({k:'rocket',x:F.x,i})}};
-FIM.ruggine.cal.act={10:(S,i,F,O,ev)=>{fiShoot(S,i,{k:'mag',x:F.x+F.f*16,y:F.y+24,vx:F.f*2.6,vy:0,l:92,w:18,h:18,cl:1,pw:1,once:1,pc:'#ff5a7a',hit:fiPh(30,29,12,4.4,1.8,{pull:1})});ev.push({k:'mag',x:F.x,i})}};
+{const ca={};for(let f=10;f<=27;f++)ca[f]=(S,i,F,O,ev)=>{if(f===10)ev.push({k:'magf',i,x:F.x});if(fiAir(O)||O.st==='kd')return;const d=O.x-F.x;if(Math.abs(d)<30)return;O.x-=Math.sign(d)*2.2};FIM.ruggine.cal.act=ca;}
 {const sa={};[16,20,24,28,32].forEach(f=>sa[f]=(S,i,F)=>{fiShoot(S,i,{k:'beam',x:F.x+F.f*104,y:F.y+27,vx:0,vy:0,l:4,w:184,h:12,pw:9,pc:'#ffb070',f:F.f,hit:fiPh(32,18,8,0.6,0.3)})});
  sa[36]=(S,i,F)=>{fiShoot(S,i,{k:'beam',x:F.x+F.f*104,y:F.y+27,vx:0,vy:0,l:8,w:184,h:16,pw:9,big:1,pc:'#ffb070',f:F.f,hit:fiPh(80,32,14,4,3.4,{kd:1})})};sa[14]=(S,i,F,O,ev)=>ev.push({k:'laser',x:F.x,i});FIM.ruggine.sup.act=sa}
 for(const c of['zara','nebbia','dalia','rocca','ancora','vespro','ruggine'])fiPrep(c);
@@ -7756,7 +7759,10 @@ function fiAccG(c,ch,P,HC,K,ln,dot,poly,a){const r=K.hr,x=HC[0],y=HC[1];const nm
   pis:[[0,{}],[3,{ax:6,ay:25,tl:0}],[5,{hx:2,ax:24,ay:26,tl:12,fx:10,e:2}],[8,{hx:2,ax:23,ay:26,tl:11,fx:10}],[15,{}]],
   ant:[[0,{hy:13,tl:14}],[5,{hy:12,tl:16,ax:10,ay:20}],[6,{hy:18,tl:-6,ax:10,ay:42,cx:6,cy:40,fy:2,e:2}],[10,{hy:18.5,tl:-8,ax:10,ay:43,cx:6,cy:41,fy:3}],[18,{hy:16,tl:0,ax:11,ay:32}],[25,{}]],
   raz:[[0,{}],[6,{hx:-2,tl:-10,ax:-2,ay:26,cx:8,cy:24}],[9,{hx:-2,tl:-12,ax:-3,ay:27,cx:8,cy:24}],[10,{hx:3,tl:16,ax:24,ay:27,fx:11,e:2}],[18,{hx:3,tl:14,ax:22,ay:26,fx:11}],[31,{}]],
-  cal:[[0,{}],[5,{tl:-8,ax:2,ay:30,cx:-4,cy:30}],[10,{hx:-1,tl:-12,ax:-2,ay:34,cx:-8,cy:32,e:2}],[20,{hx:-1,tl:-12,ax:-2,ay:34,cx:-8,cy:32}],[31,{}]],
+  cal:[[0,{}],[5,{tl:-6,ax:14,ay:30,cx:12,cy:28}],[10,{hx:-1,tl:-10,ax:20,ay:30,cx:18,cy:30,fx:8,bx:-10,e:2}],[27,{hx:-1,tl:-12,ax:20,ay:30,cx:18,cy:30,fx:8,bx:-10,e:2}],[29,{}]],
+  rea:[[0,{}],[4,{hy:13,tl:16,ax:4,ay:22,cx:-2,cy:22,fx:8,bx:-8}],[6,{hy:14,tl:28,ax:10,ay:24,cx:4,cy:22,fx:10,bx:-12,by:2,e:2}],[18,{hy:14,tl:30,ax:12,ay:24,cx:6,cy:22,fx:10,bx:-12,by:2}],[19,{hy:18,tl:-8,ax:10,ay:46,cx:4,cy:30,fx:4,fy:3,e:2}],[24,{hy:19,tl:-10,ax:10,ay:46,cx:4,cy:30,fx:4,fy:4}],[37,{}]],
+  tri:[[0,{}],[5,{tl:4,ax:8,ay:26,cx:4,cy:26}],[8,{hx:2,tl:12,ax:25,ay:26,cx:8,cy:24,fx:10,e:2}],[10,{hx:2,tl:12,ax:23,ay:27,cx:8,cy:24,fx:10}],[12,{hx:2,tl:13,ax:25,ay:25,cx:8,cy:24,fx:10,e:2}],[14,{hx:2,tl:12,ax:23,ay:27,cx:8,cy:24,fx:10}],[16,{hx:2,tl:13,ax:25,ay:26,cx:8,cy:24,fx:10,e:2}],[18,{hx:2,tl:12,ax:23,ay:26,cx:8,cy:24,fx:10}],[20,{hx:3,tl:15,ax:27,ay:26,cx:8,cy:24,fx:11,e:2}],[23,{hx:3,tl:14,ax:26,ay:26,cx:8,cy:24,fx:11}],[29,{}]],
+  area:[[0,air({ax:6,ay:26})],[4,air({tl:30,ax:14,ay:24,cx:10,cy:22,fx:-2,fy:8,bx:-12,by:10,e:2})],[16,air({tl:30,ax:14,ay:24,cx:10,cy:22,fx:-2,fy:8,bx:-12,by:10})],[25,air({})]],
   vap:[[0,{hy:14,tl:12,ax:8,ay:20,cx:4,cy:20}],[9,{hy:13,tl:16,ax:6,ay:18,cx:2,cy:18,e:2}],[10,{hy:17,tl:-6,ax:14,ay:34,cx:-10,cy:34,e:2}],[16,{hy:17,tl:-6,ax:14,ay:34,cx:-10,cy:34}],[35,{}]],
   sup:[[0,{e:2}],[8,{hy:14,tl:-14,ax:-2,ay:30,cx:-8,cy:30,fx:10,bx:-10,e:2}],[14,{hy:14,tl:-18,ax:-4,ay:32,cx:-10,cy:32,fx:11,bx:-11,e:2}],[40,{hy:14,tl:-18,ax:-4,ay:32,cx:-10,cy:32,fx:11,bx:-11,e:2}],[59,{}]],
   apis:[[0,air({ax:6,ay:26})],[5,air({ax:22,ay:20,tl:14,fx:6,fy:5,bx:-5,by:6,e:2})],[9,air({ax:22,ay:20,tl:14,fx:6,fy:5,bx:-5,by:6})],[17,air({})]],
@@ -8360,9 +8366,15 @@ const FIEVX={
 // ---- aure e sovrapposizioni ----
 function fiAura(F,G){if(F.ch==='ruggine'&&G.rt%23===0&&Math.random()<0.6){fiP(F.x-F.f*8,F.y+30,-F.f*0.3,0.5,24,Math.random()<0.5?'#cfc6e8':'#8a7fa8',{g:-0.01,dr:0.96})}
  if(F.ch==='vespro'&&G.rt%13===0&&Math.random()<0.5){fiP(F.x+(Math.random()-0.5)*14,F.y+8+Math.random()*24,0,0.3,18,'#e8a8ff',{g:-0.005,z:1})}
+ if(F.ch==='ruggine'&&F.st==='move'&&((F.mv==='rea'&&F.mf>=5&&F.mf<=18)||(F.mv==='area'&&F.mf>=4&&F.mf<=16))){for(let k=0;k<2;k++)fiP(F.x-F.f*12,F.y+24+Math.random()*6,-F.f*(2+Math.random()*2),(Math.random()-0.5)*0.6,12,Math.random()<0.5?'#ffb070':'#ff5a2a',{g:0,dr:0.9})}
+ if(F.ch==='ruggine'&&F.st==='move'&&F.mv==='tri'&&F.mf>=8&&F.mf<=21&&F.mf%2===0){fiP(F.x+F.f*30,F.y+26,F.f*(Math.random()*2),Math.random()*2,8,Math.random()<0.5?'#ffe08a':'#c8ccd4',{g:0.1})}
  if(F.ch==='ruggine'&&F.st==='move'&&F.mv==='vap'&&F.mf>=9&&F.mf<=16){for(let k=0;k<3;k++){const a=Math.random()*Math.PI;fiP(F.x,F.y+16,Math.cos(a)*(2+Math.random()*2),Math.sin(a)*2,18,Math.random()<0.5?'#ffffff':'#cfc6e8',{g:-0.02,dr:0.92})}if(F.mf===10)fiSfx('steam',0,F.x)}
  if(F.ch==='vespro'&&F.st==='move'&&F.mv==='ven'&&F.mf>=6&&F.mf<=10){for(let k=0;k<3;k++)fiP(F.x+F.f*(10+Math.random()*10),F.y+10+Math.random()*30,F.f*(3+Math.random()*2),0.4,10,'#efe9ff',{g:0,z:1})}}
-function fiOverlays(c,snap){for(let i=0;i<2;i++){const F=snap.p[i];if(F.st!=='move'||F.ch!=='dalia')continue;
+function fiOverlays(c,snap){for(let i=0;i<2;i++){const F=snap.p[i];if(F.st!=='move')continue;
+  if(F.ch==='ruggine'&&F.mv==='cal'&&F.mf>=10&&F.mf<=27){const O=snap.p[1-i];const x0=F.x+F.f*18,y0=FIFL-(F.y+28),d=O.x-x0;const t=FIS?FIS.rt:0;
+   for(let k=0;k<4;k++){const u=((t*0.05+k*0.25)%1),x=x0+d*(1-u),r=4+u*10,sg=Math.sign(d)||1;c.fillStyle=k%2?`rgba(255,90,122,${(0.35+0.6*u).toFixed(2)})`:`rgba(95,240,255,${(0.35+0.6*u).toFixed(2)})`;for(let a=-6;a<=6;a++){const yy=Math.round(y0+a*r/6);const xx=Math.round(x+sg*Math.sqrt(Math.max(0,r*r-(a*r/6)**2))*0.45);c.fillRect(xx,yy,2,1)}}
+   fiRing(c,x0,y0,3+(t%6>>1),'#5ff0ff')}
+  if(F.ch!=='dalia')continue;
   if(F.mv==='laz'&&F.mf>=8&&F.mf<=20){const pg=Math.min(1,(F.mf-8)/4),back=F.mf>14?(F.mf-14)/6:0;const L=(14+pg*40)*(1-back);const hx=F.x+F.f*16,hy=F.y+26,ex=F.x+F.f*(16+L),ey=F.y+22;
    fiLine(c,hx,FIFL-hy,ex,FIFL-ey,'#c8a070');fiRing(c,ex+F.f*3,FIFL-ey,4,'#c8a070')}
   if(F.mv==='dlaz'&&F.mf<16){const O=snap.p[1-i];fiLine(c,F.x+F.f*14,FIFL-(F.y+24),O.x,FIFL-(O.y+22),'#c8a070');fiRing(c,O.x,FIFL-(O.y+22),4,'#c8a070')}}}
@@ -8936,8 +8948,10 @@ const FICL={
   {t:'La Fiamma',txt:'Bronco è lontano e fermo. Lancia una <b>Fiamma</b> (Speciali) ad arco: scegli la distanza giusta per fargliela cadere addosso.',hl:['spc','fia'],pre:'fia',
    setup:S=>fiPlace(S,120,280),opp:()=>({m:'wait'}),check:fiShotChk(['fire','fbo']),no:'Troppo corta o troppo lunga: cambia la distanza.',ok:'Bruciato! Con la Levita puoi lanciare fiamme anche dall\'alto.'}]},
  ruggine:{op:'bronco',L:[
-  {t:'La Calamita',txt:'Bronco è lontano. Lancia la <b>Calamita</b> (Speciali): se lo prende, lo tira verso di te e resta stordito a lungo.',hl:['spc','cal'],pre:'cal',
-   setup:S=>fiPlace(S,140,300),opp:()=>({m:'wait'}),check:fiShotChk(['mag']),no:'Mancato. Riprova.',ok:'Attirato! Adesso è vicino e stordito: è il momento del Pistone.'},
+  {t:'Il Trapano',txt:'Bronco è in guardia. Usa il <b>Trapano</b> (Speciali): quattro colpi di fila, e anche se para resti tu in vantaggio.',hl:['spc','tri'],pre:'tri',
+   setup:S=>fiPlace(S,214,250),opp:()=>({m:'guard'}),check:G=>{const ev=fiEvs(G);const n=ev.filter(e=>(e.k==='block'&&e.i===1)||(e.k==='hit'&&e.i===1)).length;return n>=3?'ok':n>0?'retry':null},no:'Troppo lontano: avvicinati e riprova.',ok:'Lui ha parato tutto, ma ora tocca di nuovo a te prima di lui.'},
+  {t:'I Reattori',txt:'Bronco è lontano. Accendi i <b>Reattori</b> (Speciali): attraversi lo schermo e lo lanci in aria.',hl:['spc','rea'],pre:'rea',
+   setup:S=>fiPlace(S,140,250),opp:()=>({m:'wait'}),check:G=>fiHitOn(G,1)?'ok':(G.S.p[0].st==='move'&&G.S.p[0].mv==='rea')?null:'retry',no:'Mancato. Riprova da questa distanza.',ok:'In aria! Da lì puoi continuare la combo.'},
   {t:'Il Vapore',txt:'Bronco ti è addosso e sta per colpirti. Il <b>Vapore</b> (Speciali) è corazzato: incassa il colpo e sfiata tutto intorno.',hl:['spc','vap'],pre:'vap',
    setup:S=>fiPlace(S,226,250),opp:()=>({m:'dir'}),check:G=>fiHitOn(G,1)?'ok':fiHitOn(G,0)?'retry':null,no:'Ti ha colpito senza corazza. Scegli il Vapore subito.',ok:'Sfiatato! Il Vapore colpisce anche chi ti sta dietro.'}]}
 };
