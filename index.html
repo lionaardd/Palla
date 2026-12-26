@@ -8100,7 +8100,7 @@ Object.assign(FIEVX,{
   for(let k=0;k<40;k++){const a=(Math.random()-0.5)*1.6;fiP(e.x,e.y+(Math.random()-0.5)*40,e.dir*(2+Math.random()*5),Math.sin(a)*3+1,26+Math.random()*16|0,k%3?'#8a7fa8':k%2?'#cfc6e8':'#3a2e4a',{g:0.12,s:k%4?1:2})}},
  squeeze(e,fr,G){fiSfx('thud',0,240);G.sh=Math.max(G.sh,5);fiTx(240,96,"L'ARENA SI STRINGE",'#ff5a7a',1,80)},
  pass(e,fr,G){fiSfx('swh',0,e.x);fiTx(e.x,e.y+26,'PASSA','#9ff0ff',1,30)},
- wzone(e,fr,G){fiSfx('thud',0,e.x);G.brk={t:0,dir:1};G.flash=4;G.cam=null;G.cz=null;G.decals=[];G.stains=[];G.sh=6}});
+ wzone(e,fr,G){fiSfx('thud',0,e.x);const vi=e.i,dir=e.x>=240?1:-1;G.zt={t:0,dir,vi,vc:fr.p[vi].ch,ac:fr.p[1-vi].ch,vp:G.pal?G.pal[vi]:fr.p[vi].ch,ap:G.pal?G.pal[1-vi]:fr.p[1-vi].ch,old:{bg:G.bg,fg:G.fg},hit:0};G.hold=Math.max(G.hold,FIZT);G.brk=null;G.flash=4;G.cam=null;G.cz=null;G.decals=[];G.stains=[];G.sh=6}});
 // il fondale segue la zona in cui si combatte
 function fiZoneSync(snap){const G=FIS;if(!G||!snap)return;const z=snap.zone|0;const st=(G.cfg.stage+z)%FISTAGE.length;if(st===G.stage)return;G.stage=st;const L=fiStageLayers(st);G.bg=L.bg;G.fg=L.fg;try{fiAmbStop();fiAmbStart(st)}catch(e){}}
 // crepe sui muri
@@ -8112,7 +8112,7 @@ function fiUltHud(h,snap){const G=FIS;fiSqHud(h,snap);let U=null;for(let i=0;i<2
   h.fillStyle=G.acc[U.i];const bh=Math.round(14*a);h.fillRect(0,0,FIW,bh);h.fillRect(0,FIHt-bh,FIW,bh);
   if(t<96){const w=fiTW(n.toUpperCase(),2);fiTxt(h,n.toUpperCase(),FIW/2-w/2|0,FIHt-12-Math.round(4*a),'#ffffff',2,'#0d0a17')}
   for(let k=0;k<10;k++){const y=(k*29+t*7)%FIHt,l=20+(k*13)%30;h.fillStyle=k%2?'rgba(255,255,255,0.25)':G.acc[U.i];h.fillRect((k*53+t*11)%FIW,y,l,1)}}
- const B=G.brk;if(B){B.t++;const t=B.t;if(t<10){h.fillStyle=`rgba(255,255,255,${(1-t/10).toFixed(2)})`;h.fillRect(0,0,FIW,FIHt)}
+ fiZoneTrans(h);const B=G.brk;if(B){B.t++;const t=B.t;if(t<10){h.fillStyle=`rgba(255,255,255,${(1-t/10).toFixed(2)})`;h.fillRect(0,0,FIW,FIHt)}
   if(t<70){const s='MURO SFONDATO',w=fiTW(s,3);const y=50+Math.max(0,10-t)*3;fiTxt(h,s,FIW/2-w/2|0,y,'#ffd23d',3,'#3d1f05');if(t>14){const z='NUOVA ZONA: '+FISTAGE[G.stage].n.toUpperCase(),w2=fiTW(z,1);fiTxt(h,z,FIW/2-w2/2|0,y+24,'#efe9ff',1,'#0d0a17')}}
   for(let k=0;k<14&&t<30;k++){h.fillStyle=k%2?'#cfc6e8':'#5a4e78';const x=FIW/2+B.dir*(t*4+k*9)%FIW,y=(k*17+t*3)%FIHt;h.fillRect(x|0,y|0,3,3)}if(t>90)G.brk=null}}
 
@@ -8125,6 +8125,44 @@ function fiSqDraw(c,q){const t=(FIS&&FIS.pt)||0;for(let w=0;w<2;w++){const x0=w?
 function fiSqHud(h,snap){const G=FIS;if(!snap||snap.zone===undefined)return;const q=snap.sq||0,n=snap.nc||0;let s=null,col='#ff9aae';
  if(q>0){s='MURI IN AVANTI - DANNI +'+Math.round(q/4.5)+'%';col=(G.rt>>4)%2?'#ff5a7a':'#ffb0c0'}else if(n>=2&&n<5){s='NESSUN CONTATTO: MURI TRA '+(5-n);col='#c8bfe0'}
  if(!s)return;const w=fiTW(s,1);h.fillStyle='rgba(14,11,22,0.75)';h.fillRect(128-w/2-3,30,w+6,9);fiTxt(h,s,128-w/2,31,col,1,'#0e0b16')}
+
+// ---------- passaggio di zona: la vittima vola attraverso il muro e la telecamera la segue ----------
+const FIZT=78;
+function fiZTSpr(ch,pal,pose){return fiSprite(ch,pose,{pal,key:'zt'+fiPoseKey(pose)})}
+function fiZTPanel(h,L,x,cx){if(!L||!L.fg)return;const wx=cx-106.5,ox=Math.round(0.55*cx+0.45*FIWBW/2-FIBGW/2);
+ // stessa inquadratura della telecamera di gioco: centro cx, larga 213, alta 120
+ h.drawImage(L.bg,wx-ox,168,213,120,x,0,256,144);h.fillStyle='rgba(6,4,16,0.32)';h.fillRect(x,0,256,120);h.drawImage(L.fg,wx,168,213,120,x,0,256,144)}
+function fiZTSeam(h,x,t){// il muro squarciato: bordo frastagliato, mattoni che saltano
+ h.fillStyle='#120d1c';h.fillRect(x-14,0,28,144);
+ for(let y=0;y<144;y+=6){const j=((y*37)%11)-5;h.fillStyle=y%12?'#3a2e4a':'#5a4e78';h.fillRect(x-14+j,y,6,5);h.fillRect(x+8-j,y,6,5)}
+ h.fillStyle='#8a7fa8';for(let k=0;k<9;k++){const yy=(k*31+t*5)%140,xx=x+((k*17)%22)-11;h.fillRect(xx,yy,k%3?2:3,k%3?2:3)}}
+function fiZoneTrans(h){const G=FIS,Z=G&&G.zt;if(!Z)return;Z.t++;G.cam={x:256.5,y:228,w:213};G.cz=null;const cur=G.play&&G.play.cur;const t=Z.t,d=Z.dir;if(t>FIZT){G.zt=null;return}
+ const E=(x)=>x<0?0:x>1?1:x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+ const PAN=50,p=E(t/PAN),W=256+28,off=-d*p*W;
+ const NL={bg:G.bg,fg:G.fg};const a=t<FIZT-16?1:(FIZT-t)/16;
+ h.save();h.globalAlpha=a;h.imageSmoothingEnabled=false;h.fillStyle='#0d0a17';h.fillRect(0,0,FIW,FIHt);
+ // pannello vecchia zona, muro sfondato, pannello nuova zona
+ fiZTPanel(h,Z.old,off,d>0?405.5:106.5);const sx=off+(d>0?256+14:-14);fiZTPanel(h,NL,off+d*W,256.5);fiZTSeam(h,sx,t);
+ // linee di velocità durante la corsa
+ if(t<PAN+4){h.fillStyle='rgba(239,233,255,0.35)';for(let k=0;k<12;k++){const y=(k*23+7)%130,l=14+(k*13)%26,x=((k*61)-d*t*9)%300;h.fillRect((x+300)%300-22,y,l,1)}}
+ const FL=120,sc=1.2;
+ const draw=(s,x,y,f,r)=>{if(!s)return;h.save();h.translate(Math.round(x),Math.round(y));h.scale(f*sc,sc);if(r)h.rotate(r);h.drawImage(s,-FIOX,-FIOY);h.restore()};
+ // la vittima: parte dal muro, lo attraversa ruotando, atterra nella nuova zona
+ const vx0=128+d*30,vx1=128+d*29;const q=Math.min(1,t/(PAN+8));
+ const vx=vx0+(vx1-vx0)*q;
+ let vy=FL-(Math.sin(Math.min(1,q)*Math.PI)*46)*(1-q*0.3);let landed=t>=PAN+8;
+ if(landed){vy=FL;if(!Z.hit){Z.hit=1;fiSfx('thud',0,240);G.sh=Math.max(G.sh,7)}}
+ const VF=cur&&cur.p[Z.vi],AF=cur&&cur.p[1-Z.vi];const pv=landed?(VF?fiPose(VF,G.rt,null):fiPO(Z.vc,FIGEN.lie)):fiPO(Z.vc,FIGEN.hurt);
+ draw(fiZTSpr(Z.vc,Z.vp,pv),vx,vy,landed&&VF?VF.f:-d,landed?0:-d*(t*0.38));
+ if(landed){h.fillStyle='rgba(207,198,232,'+Math.max(0,1-(t-PAN-8)/14).toFixed(2)+')';for(let k=0;k<8;k++){const r=(t-PAN-8)*1.6+k;h.fillRect(vx+(k%2?r:-r)*1.4,FL-1-(k%3),3,2)}}
+ // chi ha colpito insegue: entra dal lato del muro con uno scatto
+ const at=Math.max(0,t-14)/(PAN-6),aq=E(Math.min(1,at));const ax=(128-d*150)+((128-d*60)-(128-d*150))*aq;
+ const ap=aq<1?fiPO(Z.ac,{tl:24,hy:14.5,fx:12,bx:-9,by:1,ax:14,ay:19,w:10,cx:-9,cy:21}):(AF?fiPose(AF,G.rt,null):fiPO(Z.ac,{}));
+ if(t>14)draw(fiZTSpr(Z.ac,Z.ap,ap),ax,FL,aq<1||!AF?d:AF.f,0);
+ // scritte
+ if(t<PAN-6){const s='MURO SFONDATO',w=fiTW(s,2);fiTxt(h,s,FIW/2-w/2|0,14+Math.max(0,8-t)*2,'#ffd23d',2,'#3d1f05')}
+ else{const z='NUOVA ZONA',w=fiTW(z,2),n=(FISTAGE[G.stage].n||'').toUpperCase(),w2=fiTW(n,1);fiTxt(h,z,FIW/2-w/2|0,14,'#efe9ff',2,'#0d0a17');fiTxt(h,n,FIW/2-w2/2|0,32,'#ffd23d',1,'#0d0a17')}
+ h.restore()}
 
 // ================= HUSS — primi piani di inizio e fine scontro =================
 const FIHI=new Map();const FIBAY4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
