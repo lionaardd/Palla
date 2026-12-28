@@ -7907,10 +7907,27 @@ function fiSave(){try{localStorage.setItem(FIK_SAVE,JSON.stringify(FIDATA))}catc
 function fiRoot(){let r=document.getElementById('fiw');if(!r){r=document.createElement('div');r.id='fiw';document.body.appendChild(r)}r.hidden=false;document.body.classList.add('pdxon','fion');return r}
 function fiScreen(html,cls){fiStopLoop();fiAmbStop();const r=fiRoot();r.className=cls||'';r.innerHTML=html;r.scrollTop=0;fiPaintMinis(r);return r}
 function fiQ(s){return document.querySelector('#fiw '+s)}
-function fiOpen(){leaveHome();fiLoad();fiRoot();fiFilePre('fiMenu');fiSplash(fiMenuScr)}
-function fiExit(){fiStopLoop();fiAmbStop();fiNetLeave();const r=document.getElementById('fiw');if(r){r.innerHTML='';r.hidden=true}document.body.classList.remove('pdxon','fion');FIS=null;menu();hubShow()}
+function fiOpen(){leaveHome();fiLoad();fiRoot();fiFilePre('fiMenu');fiVoxLoad('huss');fiSplash(fiMenuScr)}
+function fiExit(){fiVoxStop();fiStopLoop();fiAmbStop();fiNetLeave();const r=document.getElementById('fiw');if(r){r.innerHTML='';r.hidden=true}document.body.classList.remove('pdxon','fion');FIS=null;menu();hubShow()}
 function fiStopLoop(){cancelAnimationFrame(FIRAF);FIRAF=0;clearTimeout(fiStopLoop.t)}
 // ---------- musica di HUSS: brani registrati, caricati dai file e ripetuti con dissolvenza incrociata ----------
+// ---- annunciatore: frasi registrate (sprite unico huss-music/voce.mp3) ----
+const FIVX={"huss":[0.3,1.7437],"m_lad":[2.3437,2.1193],"m_bot":[4.763,2.7293],"m_net":[7.7923,2.1311],"m_shop":[10.2234,2.2136],"m_chal":[12.737,1.9937],"m_look":[15.0307,2.6167],"m_tut":[17.9475,2.4747],"m_how":[20.7222,1.9659],"m_pro":[22.9881,2.1884],"c_rnd":[25.4766,2.1904],"c_mir":[27.9669,2.0482],"c_omb":[30.3151,1.9771],"r1":[32.5922,2.3089],"r2":[35.2011,2.3089],"rf":[37.81,2.5452],"go":[40.6552,2.4035],"ko":[43.3587,2.143],"dko":[45.8017,2.6387],"perf":[48.7404,2.213],"draw":[51.2534,2.2141],"wall":[53.7675,2.7356],"w_omb":[56.8031,2.6168],"c_sera":[59.7199,1.8548],"w_sera":[61.8747,2.5453],"c_bronco":[64.72,2.0482],"w_bronco":[67.0682,2.6132],"c_elio":[69.9814,1.906],"w_elio":[72.1873,2.4271],"c_zara":[74.9145,2.0212],"w_zara":[77.2356,2.6407],"c_nebbia":[80.1764,2.0718],"w_nebbia":[82.5482,2.6395],"c_dalia":[85.4877,1.9771],"w_dalia":[87.7648,2.5456],"c_rocca":[90.6103,1.8826],"w_rocca":[92.7929,2.4985],"c_ancora":[95.5915,2.0956],"w_ancora":[97.9871,2.6642],"c_vespro":[100.9513,2.0481],"w_vespro":[103.2995,2.6643],"c_ruggine":[106.2638,2.143],"w_ruggine":[108.7067,2.8354]};
+const FIVM={'#fiLad':'m_lad','#fiBot':'m_bot','#fiNet':'m_net','#fiTut':'m_tut','#fiChal':'m_chal','#fiShop':'m_shop','#fiRlB':'m_shop','#fiLook':'m_look','#fiHow':'m_how','#fiProB':'m_pro'};
+const FIVP={b:null,ld:0,src:null,g:null,k:'',t:0,pend:null,pt:0};
+function fiVoxLoad(k){if(k){FIVP.pend=k;FIVP.pt=performance.now()}if(FIVP.b){if(k)fiVox(k);return}if(FIVP.ld)return;FIVP.ld=1;
+ try{const A=ac();if(!A){FIVP.ld=0;return}fetch(FIMP.base+'voce.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((y,n)=>A.decodeAudioData(a,y,n))).then(b=>{FIVP.b=b;if(FIVP.pend&&performance.now()-FIVP.pt<1800)fiVox(FIVP.pend);FIVP.pend=null}).catch(()=>{FIVP.ld=0})}catch(e){FIVP.ld=0}}
+function fiVox(k,d){try{if(typeof muted!=='undefined'&&muted)return;const c=FIVX[k];if(!c)return;if(!FIVP.b){fiVoxLoad(k);return}const A=ac();if(!A)return;const now=A.currentTime,ms=performance.now();
+ if(FIVP.k===k&&ms-FIVP.t<500)return;FIVP.k=k;FIVP.t=ms;const t0=now+0.01+(d||0);
+ if(FIVP.src){const o=FIVP.src,og=FIVP.g;try{og.gain.cancelScheduledValues(t0);og.gain.setTargetAtTime(0,t0,0.04);o.stop(t0+0.3)}catch(e){}}
+ const s=A.createBufferSource(),g=A.createGain();s.buffer=FIVP.b;g.gain.value=1;s.connect(g);g.connect(A.destination);s.start(t0,Math.max(0,c[0]-0.02),c[1]+0.04);FIVP.src=s;FIVP.g=g;
+ if(FIMP.g){const mg=FIMP.g.gain;try{mg.cancelScheduledValues(t0);mg.setTargetAtTime(FIMV*0.45,t0,0.06);mg.setTargetAtTime(FIMV,t0+Math.min(c[1],1.6),0.35)}catch(e){}}
+ s.onended=()=>{if(FIVP.src===s){FIVP.src=null;FIVP.g=null}}}catch(e){}}
+function fiVoxStop(){if(FIVP.src){try{FIVP.src.stop()}catch(e){}FIVP.src=null}}
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#fiw [data-me],#fiw [data-op]');if(!b)return;const v=b.dataset.me||b.dataset.op;fiVox(v==='?'?'c_rnd':v==='='?'c_mir':'c_'+v)},true);
+// fine scontro: vincitore, poi eventuale "perfetto"
+function fiVoxOver(G){const w=G.S.win;setTimeout(()=>{if(FIS!==G)return;if(w<0){fiVox('draw');return}const F=G.S.p[w];fiVox(G.cfg.boss&&w!==G.me?'w_omb':'w_'+F.ch);
+ if(F.hp>=F.mhp)setTimeout(()=>{if(FIS===G)fiVox('perf')},1900)},450)}
 const FIMF={"fiMenu":["menu",80.0],"fiF1":["tetti",54.857143],"fiF2":["molo",66.206897],"fiF3":["fonderia",60.0],"fiF4":["vetta",51.2],"fiF5":["grugliasco",62.95082],"fiF6":["gioielleria",68.571429],"fiF7":["tokyo",71.111111],"fiF8":["metro",55.813953],"fiF9":["sala",51.2],"fiF10":["cimitero",54.857143],"fiBoss":["ombra",48.0]};
 const FIMV=0.36,FIMX=0.05,FIMS=0.25;
 const FIMP={cur:null,b:null,g:null,srcs:[],next:0,first:true,L:0,timer:0,bufs:{},load:{},base:'huss-music/'};
@@ -8052,7 +8069,7 @@ function fiPause(){if(!FIS)return;const o=document.createElement('div');o.classN
  o.querySelector('#fiQt').onclick=()=>{fiSfx('sel');if(FIS&&FIS.mode==='net'){fiNetPub({quit:1});fiNetLeave()}if(FIS&&FIS.lad&&FIDATA.lad&&FIS.ph!=='over'){const L=FIDATA.lad;L.lives=(L.lives===undefined?3:L.lives)-1;if(L.lives<=0)L.dead=1;fiSave()}FIS=null;fiMenuScr()}}
 // ---------- ciclo ----------
 function fiLoop(){FIRAF=requestAnimationFrame(fiLoop);if(!FIS)return;const G=FIS;G.rt++;G.pt++;
- if(G.ph==='intro'){for(const v of G.vis){v.step=1;v.t++}if(G.pt>172){G.ph='x';fiChoose()}}
+ if(G.ph==='intro'){for(const v of G.vis){v.step=1;v.t++}if(G.cfg.boss&&G.pt>=24&&!G.vxb){G.vxb=1;fiVox('c_omb')}if(G.cfg.rounds&&G.pt>=100&&!G.vx1){G.vx1=1;fiVox('r1')}if(G.pt>172){G.ph='x';if(G.mode!=='tut')fiVox('go');fiChoose()}}
  else if(G.ph==='play'||G.ph==='film')fiAdvance();
  else if(G.ph==='choose'&&G.pv)G.pv.k++;
  if(G.mode==='net'&&G.rt%20===0)fiNetWatch();
@@ -8207,7 +8224,7 @@ function fiOppStatus(){const G=FIS;const el=fiQ('#fiOs');if(!el||!G)return;let t
  if(G.mode==='net'&&G.tmr){const s=Math.max(0,Math.ceil((G.tmr-Date.now())/1000));t+=` · ${s}s`}}el.innerHTML=t}
 // ---------- fine ----------
 function fiOver(){const G=FIS;G.ph='over';G.endT=1;G.op=null;const w=G.S.win,mine=w===G.me,draw=w<0;if(G.mode==='bot'){const lv=G.cfg.lvl;if(mine)FIDATA.w[lv]++;else if(!draw)FIDATA.l[lv]++}
- if(G.lad&&FIDATA.lad){const L=FIDATA.lad;if(L.lives===undefined)L.lives=3;if(mine)L.i++;else if(!draw){L.lives--;if(L.lives<=0)L.dead=1}if(G.obs)L.obs=G.obs}G.R=fiReward(G);fiSave();fiOverPanel(true)}
+ if(G.lad&&FIDATA.lad){const L=FIDATA.lad;if(L.lives===undefined)L.lives=3;if(mine)L.i++;else if(!draw){L.lives--;if(L.lives<=0)L.dead=1}if(G.obs)L.obs=G.obs}G.R=fiReward(G);fiSave();fiVoxOver(G);fiOverPanel(true)}
 function fiOverPanel(anim){const G=FIS;const P=fiQ('#fiP');if(!P)return;const R=G.R;const mine=G.S.win===G.me,lad=G.lad&&FIDATA.lad;
  let btns;if(lad){const L=FIDATA.lad,done=L.i>=L.L.length;btns=`${!mine?`<div class="fi-lifeb${L.dead?' dead':''}">${fiLives(Math.max(0,L.lives))}<span>${L.dead?'Hai perso l\'ultima vita: la scalata finisce qui.':G.S.win<0?'Pareggio: nessuna vita persa.':`Hai perso una vita. Te ne ${L.lives===1?'resta una':'restano '+L.lives}.`}</span></div>`:''}<div class="fi-row">${mine?`<button class="fi-b fi-go" id="fiLc">${done?'Fine della scalata':'Avanti nella scalata'}</button>`:L.dead?`<button class="fi-b fi-go" id="fiLn">Nuova scalata</button>`:`<button class="fi-b fi-go" id="fiLr">Riprova l'incontro</button>`}<button class="fi-b" id="fiFilm">Guarda il film</button></div><button class="fi-b fi-ghost" id="fiMe">Menu</button>`}
  else btns=`<button class="fi-b fi-big fi-go" id="fiFilm">Guarda il film<small>Tutto il combattimento senza pause</small></button><div class="fi-row">${G.mode==='net'?`<button class="fi-b" id="fiAg">${G.rmMine?'Aspetto l\'altro…':'Rivincita'}</button>`:`<button class="fi-b" id="fiAg">Rivincita</button>`}<button class="fi-b" id="fiCh">${G.mode==='net'?'Torna alla stanza':'Cambia lottatori'}</button></div><button class="fi-b fi-ghost" id="fiMe">Menu</button>`;
@@ -8258,7 +8275,7 @@ function fiEvents(ev,fr){const G=FIS;if(!ev)return;for(const e of ev){const F=e.
  case'warn':fiSfx('warn');break;case'pop':fiSfx('pop');for(let k=0;k<8;k++)fiP(e.x,e.y,(Math.random()-0.5)*3,(Math.random()-0.5)*3,9,e.c||'#6fe8ff',{g:0});break;
  default:if(FIEVX[e.k])FIEVX[e.k](e,fr,G);break;
  case'burst':fiSfx('burst');G.flash=3;G.fx.push({k:'ring',x:e.x,y:e.y,l:14,l0:14,r:6,c:'#ffd23d'});G.fx.push({k:'ring',x:e.x,y:e.y,l:10,l0:10,r:2,c:'#ffffff'});fiTx(e.x,e.y+18,'ESPLOSIONE','#ffd23d',1,44);G.hold=8;break;
- case'ko':fiSfx('ko');if(FIDATA.gore){fiSfx('gore',0.05,e.x);const kd=fr.p[e.i].x>fr.p[1-e.i].x?1:-1;fiBlood(e.x,e.y,kd,90,4.5,3.2);fiBlood(e.x,e.y,-kd,30,2,2.4);G.redf=30}{const kc=fr.p[1-e.i].ch;fiTx(e.x,Math.min(e.y+22,60),FICH[kc].ko||'K.O.','#ff3b3b',2,150)}G.tilt={l:140,a:(Math.random()<0.5?-1:1)*0.06};G.slow=80;G.flash=4;G.sh=10;G.cz={x:e.x,y:e.y,w:140,l:130};G.imp={t:0,n:8,x:e.x,y:e.y,seed:Math.random()*6};G.fl={l:80,x:e.x,y:e.y};G.ko=1;break
+ case'ko':fiSfx('ko');fiVox(fr.p[0].hp<=0&&fr.p[1].hp<=0?'dko':'ko');if(FIDATA.gore){fiSfx('gore',0.05,e.x);const kd=fr.p[e.i].x>fr.p[1-e.i].x?1:-1;fiBlood(e.x,e.y,kd,90,4.5,3.2);fiBlood(e.x,e.y,-kd,30,2,2.4);G.redf=30}{const kc=fr.p[1-e.i].ch;fiTx(e.x,Math.min(e.y+22,60),FICH[kc].ko||'K.O.','#ff3b3b',2,150)}G.tilt={l:140,a:(Math.random()<0.5?-1:1)*0.06};G.slow=80;G.flash=4;G.sh=10;G.cz={x:e.x,y:e.y,w:140,l:130};G.imp={t:0,n:8,x:e.x,y:e.y,seed:Math.random()*6};G.fl={l:80,x:e.x,y:e.y};G.ko=1;break
  case'clash':fiSfx('clash',0,e.x);G.hold=10;G.sh=6;G.punch=0.9;G.pp={x:e.x,y:e.y};G.imp={t:0,n:4,x:e.x,y:e.y,seed:Math.random()*6};G.fl={l:20,x:e.x,y:e.y};fiTx(e.x,e.y+20,'SCONTRO!','#ffd23d',1,50);G.fx.push({k:'ring',x:e.x,y:e.y,l:12,l0:12,r:4,c:'#ffffff'});for(let k=0;k<22;k++){const a=Math.random()*Math.PI*2,sp=2+Math.random()*3;fiP(e.x,e.y,Math.cos(a)*sp,Math.sin(a)*sp+1,10+Math.random()*10|0,k%2?'#ffd23d':'#ffffff',{g:0.1})}break}}}
 function fiTrail(fr){const G=FIS;for(let i=0;i<2;i++){const v=G.vis[i],F=fr.p[i];if(!v.tip)continue;const tp=[[F.x+F.f*v.tip[0][0],F.y+v.tip[0][1]],[F.x+F.f*v.tip[1][0],F.y+v.tip[1][1]]];G.trail[i].unshift(tp);if(G.trail[i].length>5)G.trail[i].pop()}}
 // ---------- rendering ----------
@@ -8500,11 +8517,11 @@ Object.assign(FIEVX,{
   const ac=fr.p[e.i].ch;for(let k=0;k<8;k++){const a=Math.random()*Math.PI*2;fiP(e.x,e.y,Math.cos(a)*2.4,Math.sin(a)*2.4,8,k%2?'#ffffff':FICH[ac].tr[1],{g:0})}
   if(FIDATA.gore&&Math.random()<0.6)fiBlood(e.x,e.y,e.dir||1,8,2.2,2)},
  crack(e,fr,G){fiSfx('thud',0,e.x);G.sh=Math.max(G.sh,4);G.wcr=G.wcr||[0,0];for(let k=0;k<10;k++)fiP(e.w?FI.WR+4:FI.WL-4,e.y+(Math.random()-0.5)*20,(e.w?-1:1)*(0.5+Math.random()*2),(Math.random()-0.2)*2,16,k%2?'#8a7fa8':'#cfc6e8',{g:0.12});if(e.n===1)fiTx(e.w?FI.WR-40:FI.WL+40,e.y+30,'STA CEDENDO','#ffd23d',1,50)},
- wbreak(e,fr,G){fiSfx('boom',0,e.x);fiSfx('hitH',0.03,e.x);G.hold=Math.max(G.hold,16);G.sh=14;G.flash=5;G.slow=Math.max(G.slow,18);G.cz={x:e.x,y:e.y,w:150,l:34};
+ wbreak(e,fr,G){fiSfx('boom',0,e.x);fiVox('wall');fiSfx('hitH',0.03,e.x);G.hold=Math.max(G.hold,16);G.sh=14;G.flash=5;G.slow=Math.max(G.slow,18);G.cz={x:e.x,y:e.y,w:150,l:34};
   for(let k=0;k<40;k++){const a=(Math.random()-0.5)*1.6;fiP(e.x,e.y+(Math.random()-0.5)*40,e.dir*(2+Math.random()*5),Math.sin(a)*3+1,26+Math.random()*16|0,k%3?'#8a7fa8':k%2?'#cfc6e8':'#3a2e4a',{g:0.12,s:k%4?1:2})}},
  squeeze(e,fr,G){fiSfx('thud',0,240);G.sh=Math.max(G.sh,5);fiTx(240,96,"L'ARENA SI STRINGE",'#ff5a7a',1,80)},
  pass(e,fr,G){fiSfx('swh',0,e.x);fiTx(e.x,e.y+26,'PASSA','#9ff0ff',1,30)},
- round(e,fr,G){G.hold=Math.max(G.hold,96);G.rban={t:0,n:e.n,sc:e.sc,w:e.w};G.cam=null;G.fx=[];G.trail=[[],[]];fiSfx('vs');G.cheer=Math.max(G.cheer||0,90)},
+ round(e,fr,G){G.hold=Math.max(G.hold,96);{const sc=e.sc||[0,0],fin=e.n>=3||(sc[0]>=1&&sc[1]>=1);fiVox(fin?'rf':'r'+e.n);fiVox('go',1.25)}G.rban={t:0,n:e.n,sc:e.sc,w:e.w};G.cam=null;G.fx=[];G.trail=[[],[]];fiSfx('vs');G.cheer=Math.max(G.cheer||0,90)},
  wzone(e,fr,G){fiSfx('thud',0,e.x);const vi=e.i,dir=e.x>=240?1:-1;G.zt={t:0,dir,vi,vc:fr.p[vi].ch,ac:fr.p[1-vi].ch,vp:G.pal?G.pal[vi]:fr.p[vi].ch,ap:G.pal?G.pal[1-vi]:fr.p[1-vi].ch,old:{bg:G.bg,fg:G.fg},hit:0};G.hold=Math.max(G.hold,FIZT);G.brk=null;G.flash=4;G.cam=null;G.cz=null;G.decals=[];G.stains=[];G.sh=6}});
 // il fondale segue la zona in cui si combatte
 function fiZoneSync(snap){const G=FIS;if(!G||!snap)return;const z=snap.zone|0;const st=(G.cfg.stage+z)%FISTAGE.length;if(st===G.stage)return;G.stage=st;const L=fiStageLayers(st);G.bg=L.bg;G.fg=L.fg;try{fiAmbStop();fiAmbStart(st)}catch(e){}}
@@ -8895,7 +8912,7 @@ function fiMenuScr(){fiMus('fiMenu');const D=FIDATA;const p=fiPro();const L=fiLv
  <div class="fi-tools">${[['fiShop','shop','Negozio',fiShopDot()],['fiChal','chal',`Sfide <em>${fiChalDone()}/${FICHAL.length}</em>`,0],['fiLook','look','Personalizza',0],['fiTut','tut','Allenamento',!D.lt],['fiHow','how','Regole',0],['fiGore','gore','Sangue: '+(D.gore?'sì':'no'),0]].map(([id,ic,l,dot])=>`<button class="fi-tool" id="${id}"><canvas data-ico="${ic}"></canvas><span>${l}</span>${dot?'<i class="fi-dot"></i>':''}</button>`).join('')}</div>
  <button class="fi-b fi-ghost" id="fiOut">Cambia gioco</button></div>`,'fi-scr');
  document.querySelectorAll('#fiw [data-ico]').forEach(cv=>{const s=fiIconCv(cv.dataset.ico,cv.dataset.ico==='gore'?'#ff5f6e':'#c9b8ff');cv.width=9;cv.height=9;cv.getContext('2d').drawImage(s,0,0)});
- const on=(id,f)=>{fiQ(id).onclick=()=>{fiSfx('sel');f()}};
+ const on=(id,f)=>{fiQ(id).onclick=()=>{fiSfx('sel');if(FIVM[id])fiVox(FIVM[id]);f()}};
  on('#fiLad',()=>lad?fiLadScr():fiLadSelScr());on('#fiBot',fiSelScr);on('#fiNet',()=>fiNetScr());on('#fiTut',()=>fiTrainScr());on('#fiChal',fiChalScr);on('#fiShop',()=>fiShopScr());on('#fiRlB',()=>fiShopScr());on('#fiLook',()=>fiLookScr());on('#fiHow',fiHowScr);on('#fiOut',fiExit);on('#fiProB',fiProScr);
  fiQ('#fiGore').onclick=()=>{D.gore=D.gore?0:1;fiSave();fiSfx('sel');fiQ('#fiGore span').textContent='Sangue: '+(D.gore?'sì':'no')};
  const lg=fiQ('#fiLogo');fiHussLogo(lg,0);fiHeroRun(fiQ('#fiHero'),lg)}
