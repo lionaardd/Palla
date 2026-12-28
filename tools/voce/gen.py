@@ -6,7 +6,7 @@ import eng
 k=Kokoro('kokoro-v1.0.int8.onnx','voices-v1.0.bin')
 CH=['sera','bronco','elio','zara','nebbia','dalia','rocca','ancora','vespro','ruggine']
 NM={'sera':'Sera','bronco':'Bronco','elio':'Elio','zara':'Zara','nebbia':'Nebbia','dalia':'Dalia','rocca':'Rocca','ancora':'Àncora','vespro':'Vespro','ruggine':'Ruggine'}
-L={'huss':'Huss!','m_lad':'Scalata!','m_bot':'Partita libera!','m_net':'Online!','m_shop':'Negozio!','m_chal':'Sfide!','m_look':'Personalizza!','m_tut':'Allenamento!','m_how':'Regole!','m_pro':'Profilo!',
+L={'huss':'ˈasss!','m_lad':'Scalata!','m_bot':'Partita libera!','m_net':'Online!','m_shop':'Negozio!','m_chal':'Sfide!','m_look':'Personalizza!','m_tut':'Allenamento!','m_how':'Regole!','m_pro':'Profilo!',
    'c_rnd':'Casuale!','c_mir':'Specchio!','c_omb':"L'Ombra!",
    'r1':'Round uno!','r2':'Round due!','rf':'Round finale!','go':'Combattete!','ko':'Kappa o!','dko':'Doppio kappa o!','perf':'Perfetto!','draw':'Pareggio!','wall':'Muro sfondato!','w_omb':"Vince l'Ombra!"}
 for c in CH: L['c_'+c]=NM[c]+'!'; L['w_'+c]='Vince '+NM[c]+'!'
@@ -33,7 +33,7 @@ def proc(x,sr):
 clips={};parts=[];pos=0.0;gap=np.zeros((2,int(0.3*SR)))
 for key,txt in L.items():
     voice='im_nicola'
-    a,sr=k.create(txt,voice=voice,speed=0.95,lang='it')
+    a,sr=k.create(txt,voice=voice,speed=0.95,lang='it',is_phonemes=(key=='huss'))
     y=proc(np.asarray(a,dtype=np.float64),sr)
     parts.append(gap);pos+=gap.shape[1]/SR
     clips[key]=[round(pos,4),round(y.shape[1]/SR,4)]
