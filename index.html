@@ -3409,11 +3409,11 @@ function musInit(){const a=ac();if(!a||mus.gain)return!!a;mus.gain=a.createGain(
 function curTheme(){if(!G.inRun||!RUN||!document.body.classList.contains('arena'))return'';const c=zOf(RUN).cls;return c==='th-void'?'void':c==='th-aby'?'aby':''}
 function applyTheme(){const t=curTheme();try{v3ApplyZone()}catch(e){}document.body.classList.toggle('th-aby',t==='aby');document.body.classList.toggle('th-void',t==='void')}
 const MENUS=['menu','menuB','menuC','canto','palle','palle'];
-function setMusic(n){applyTheme();{const th=curTheme();if(th&&n!=='menu')n=(th==='void'?'void':'abyss')+(n==='boss'?'B':'');else if(G.inRun&&RUN&&document.body.classList.contains('arena')){const Z=zOf(RUN),M=Z.mus;if(RUN.jzS===undefined)RUN.jzS=Math.random()<0.5?1:0;const jz=M.length>2&&(RUN.act+RUN.jzS)%2===1;if(n==='map')n=jz?M[2]:M[0];else if(n==='fight')n=jz?M[3]:M[1];else if(n==='shop'&&mus.want!=='shop'&&mus.want!=='jzShop')n=Math.random()<0.5?'jzShop':'shop';else if(n==='shop'&&mus.want==='jzShop')n='jzShop'}
+function setMusic(n){if(typeof fiFileMus==='function'){if(fiFileMus(n))return;fiFileStop()}applyTheme();{const th=curTheme();if(th&&n!=='menu')n=(th==='void'?'void':'abyss')+(n==='boss'?'B':'');else if(G.inRun&&RUN&&document.body.classList.contains('arena')){const Z=zOf(RUN),M=Z.mus;if(RUN.jzS===undefined)RUN.jzS=Math.random()<0.5?1:0;const jz=M.length>2&&(RUN.act+RUN.jzS)%2===1;if(n==='map')n=jz?M[2]:M[0];else if(n==='fight')n=jz?M[3]:M[1];else if(n==='shop'&&mus.want!=='shop'&&mus.want!=='jzShop')n=Math.random()<0.5?'jzShop':'shop';else if(n==='shop'&&mus.want==='jzShop')n='jzShop'}
  if(n==='menu'){n=MENUS.includes(mus.want)?mus.want:MENUS[Math.floor(Math.random()*MENUS.length)]}}if(n!==mus.want)mus.tense=false;mus.want=n;if(audMode!==0){musStop();return}if(!musInit())return;if(mus.cur===n&&mus.timer)return;
  const a=AC,g=mus.gain.gain;g.cancelScheduledValues(a.currentTime);g.setTargetAtTime(0,a.currentTime,0.15);clearTimeout(mus.sw);
  mus.sw=setTimeout(()=>{if(mus.want!==n||audMode!==0)return;mus.cur=n;mus.step=0;mus.t=AC.currentTime+0.06;const T=TRK[n];if(mus.lp){mus.lp.frequency.setTargetAtTime(T.lp||2600,AC.currentTime,0.5);mus.lfo.frequency.setTargetAtTime((T.lfo||[0.35])[0],AC.currentTime,0.5);mus.lfoG.gain.setTargetAtTime((T.lfo||[0,9])[1],AC.currentTime,0.5)}g.cancelScheduledValues(AC.currentTime);g.setTargetAtTime(0.11*T.vol,AC.currentTime,0.3);if(!mus.timer)mus.timer=setInterval(musTick,25)},mus.cur?350:0)}
-function musStop(){clearInterval(mus.timer);mus.timer=0;mus.cur=null;if(mus.gain&&AC)mus.gain.gain.setTargetAtTime(0,AC.currentTime,0.1)}
+function musStop(){if(typeof fiFileStop==='function')fiFileStop();clearInterval(mus.timer);mus.timer=0;mus.cur=null;if(mus.gain&&AC)mus.gain.gain.setTargetAtTime(0,AC.currentTime,0.1)}
 function mnote(m,t,d,type,v,det){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=MF(m);if(det)o.detune.value=det;mus.lfoG.connect(o.detune);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g).connect(mus.bus);o.start(t);o.stop(t+d+0.03)}
 function mdrum(k,t){const a=AC;if(k==='k'){const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+0.13);g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.2);o.connect(g).connect(mus.bus);o.start(t);o.stop(t+0.22);return}
  const n=Math.floor(a.sampleRate*(k==='s'?0.14:0.04)),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=buf;f.type=k==='s'?'bandpass':'highpass';f.frequency.value=k==='s'?1800:7000;g.gain.value=k==='s'?0.45:0.18;s.connect(f).connect(g).connect(mus.bus);s.start(t)}
@@ -3443,7 +3443,7 @@ function musTick(){const a=AC;if(!a||!mus.cur)return;const T=TRK[mus.cur],TN=mus
   mus.step++;mus.t+=sp}}
 function muteLbl(){$('mute').textContent=['Musica sì','Solo effetti','Audio no'][audMode]}
 $('mute').onclick=()=>{audMode=(audMode+1)%3;muted=audMode===2;try{localStorage.setItem('pvp-mute',['0','s','1'][audMode])}catch(e){}muteLbl();if(audMode===0)setMusic(mus.want||'menu');else musStop();if(!muted){ac();sfx('click')}};muteLbl();
-document.addEventListener('pointerdown',()=>{if(audMode===0&&!mus.timer)setMusic(mus.want||'menu')});
+document.addEventListener('pointerdown',()=>{if(audMode===0&&!mus.timer&&!(typeof FIMP!=='undefined'&&FIMP.g))setMusic(mus.want||'menu')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)musStop();else if(audMode===0&&mus.want)setMusic(mus.want)});
 
 // ---------- drawing ----------
@@ -7907,10 +7907,33 @@ function fiSave(){try{localStorage.setItem(FIK_SAVE,JSON.stringify(FIDATA))}catc
 function fiRoot(){let r=document.getElementById('fiw');if(!r){r=document.createElement('div');r.id='fiw';document.body.appendChild(r)}r.hidden=false;document.body.classList.add('pdxon','fion');return r}
 function fiScreen(html,cls){fiStopLoop();fiAmbStop();const r=fiRoot();r.className=cls||'';r.innerHTML=html;r.scrollTop=0;fiPaintMinis(r);return r}
 function fiQ(s){return document.querySelector('#fiw '+s)}
-function fiOpen(){leaveHome();fiLoad();fiRoot();fiSplash(fiMenuScr)}
+function fiOpen(){leaveHome();fiLoad();fiRoot();fiFilePre('fiMenu');fiSplash(fiMenuScr)}
 function fiExit(){fiStopLoop();fiAmbStop();fiNetLeave();const r=document.getElementById('fiw');if(r){r.innerHTML='';r.hidden=true}document.body.classList.remove('pdxon','fion');FIS=null;menu();hubShow()}
 function fiStopLoop(){cancelAnimationFrame(FIRAF);FIRAF=0;clearTimeout(fiStopLoop.t)}
-function fiMus(n){try{setMusic(n)}catch(e){}}
+// ---------- musica di HUSS: brani registrati, caricati dai file e ripetuti con dissolvenza incrociata ----------
+const FIMF={"fiMenu":["menu",80.0],"fiF1":["tetti",54.857143],"fiF2":["molo",66.206897],"fiF3":["fonderia",60.0],"fiF4":["vetta",51.2],"fiF5":["grugliasco",62.95082],"fiF6":["gioielleria",68.571429],"fiF7":["tokyo",71.111111],"fiF8":["metro",55.813953],"fiF9":["sala",51.2],"fiF10":["cimitero",54.857143],"fiBoss":["ombra",48.0]};
+const FIMV=0.36,FIMX=0.05,FIMS=0.25;
+const FIMP={cur:null,b:null,g:null,srcs:[],next:0,first:true,L:0,timer:0,bufs:{},load:{},base:'huss-music/'};
+function fiFileLoad(n){if(FIMP.bufs[n])return Promise.resolve(FIMP.bufs[n]);if(FIMP.load[n])return FIMP.load[n];
+ const p=fetch(FIMP.base+FIMF[n][0]+'.mp3').then(r=>{if(!r.ok)throw new Error('http');return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>AC.decodeAudioData(ab,res,rej))).then(b=>{
+  FIMP.bufs[n]=b;delete FIMP.load[n];const ks=Object.keys(FIMP.bufs);if(ks.length>2)for(const k of ks){if(k!==n&&k!==FIMP.cur&&Object.keys(FIMP.bufs).length>2)delete FIMP.bufs[k]}return b});
+ p.catch(()=>{delete FIMP.load[n]});FIMP.load[n]=p;return p}
+function fiFilePre(n){try{if(FIMF[n]&&ac()&&audMode===0)fiFileLoad(n).catch(()=>{})}catch(e){}}
+function fiFileSched(){const P=FIMP,a=AC;if(!P.g||!P.b||!a)return;P.srcs=P.srcs.filter(o=>o.end>a.currentTime);
+ while(P.next<a.currentTime+1.6){const t=P.next,off=P.first?0:FIMS,dur=(P.first?FIMS:0)+P.L+FIMX;const s=a.createBufferSource(),g=a.createGain();s.buffer=P.b;s.connect(g).connect(P.g);
+  if(P.first){g.gain.setValueAtTime(1,t)}else{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+FIMX)}
+  g.gain.setValueAtTime(1,t+dur-FIMX);g.gain.linearRampToValueAtTime(0,t+dur);
+  s.start(t,off,dur+0.01);P.srcs.push({s,end:t+dur+0.05});P.next=t+dur-FIMX;P.first=false}}
+function fiFilePlay(b,n){const a=AC,P=FIMP;fiFileFade();const g=a.createGain();g.gain.value=0;g.connect(a.destination);P.g=g;P.b=b;P.L=FIMF[n][1];P.first=true;P.next=a.currentTime+0.05;
+ g.gain.setTargetAtTime(FIMV,a.currentTime,0.2);fiFileSched();clearInterval(P.timer);P.timer=setInterval(fiFileSched,250)}
+function fiFileFade(){const P=FIMP,a=AC;clearInterval(P.timer);P.timer=0;if(P.g&&a){const g=P.g,ss=P.srcs;g.gain.cancelScheduledValues(a.currentTime);g.gain.setTargetAtTime(0,a.currentTime,0.15);setTimeout(()=>{for(const o of ss){try{o.s.stop()}catch(e){}}try{g.disconnect()}catch(e){}},900)}P.g=null;P.b=null;P.srcs=[]}
+function fiFileStop(){if(FIMP.cur||FIMP.g)fiFileFade();FIMP.cur=null}
+function fiFileMus(n){if(!FIMF[n])return false;mus.want=n;if(audMode!==0){fiFileStop();return true}const a=ac();if(!a)return true;
+ clearInterval(mus.timer);mus.timer=0;mus.cur=null;if(mus.gain)mus.gain.gain.setTargetAtTime(0,a.currentTime,0.1);
+ if(FIMP.cur===n&&FIMP.g)return true;FIMP.cur=n;
+ fiFileLoad(n).then(b=>{if(FIMP.cur!==n||mus.want!==n||audMode!==0)return;fiFilePlay(b,n)}).catch(()=>{if(FIMP.cur===n){FIMP.cur=null;try{fiMusSynth(n)}catch(e){}}});return true}
+function fiMusSynth(n){const v=FIMF[n];delete FIMF[n];const m=typeof TRK!=='undefined'&&TRK[n]?n:'fiF4';try{setMusic(m)}finally{FIMF[n]=v}}
+function fiMus(n){try{if(n!=='fiMenu'&&FIS&&FIS.cfg&&FIS.cfg.boss)n='fiBoss';setMusic(n)}catch(e){}}
 function fiNm(){return(typeof myName==='string'&&myName.trim())?myName.trim().slice(0,14):'Tu'}
 // ---------- suoni ----------
 let FINB=null,FIAU=null;
