@@ -40,9 +40,9 @@ def mix(*a):
     v=0
     for n,w in a:v=v+st(n)*w
     return v/sum(w for _,w in a)
-def say(txt,voice,semi=0.0,speed=1.0):
+def say(txt,voice,semi=0.0,speed=1.0,lang='it',ph=False):
     r=2**(semi/12)                         # tono: genero più veloce/lento e ricampiono (anche il timbro si sposta)
-    a,sr=k.create(txt,voice=voice,speed=speed/r,lang='it')
+    a,sr=k.create(txt,voice=voice,speed=speed/r,lang=lang,is_phonemes=ph)
     x=np.asarray(a,dtype=np.float64)
     x=resample_poly(x,int(round(SR/r)),sr) if r!=1 else resample_poly(x,SR,sr)
     return x/(np.max(np.abs(x))+1e-9)
@@ -66,31 +66,33 @@ def finish(x,rv=(0.6,0.5,0.18),dl=None,body=0.4,pres=0.4):
     e=np.max(np.abs(out),0);idx=np.where(e>0.004)[0];out=out[:,:idx[-1]+1]
     return out/np.max(np.abs(out))*0.95
 VO={
- 'sera':   dict(v=mix(('if_sara',0.8),('bf_emma',0.2)),semi=0.5,sp=1.0, fx=lambda x:x, rv=(0.5,0.5,0.14)),
- 'bronco': dict(v=mix(('im_nicola',0.65),('am_onyx',0.35)),semi=-4,sp=0.95, fx=lambda x:sat(x,2.6), body=0.9),
- 'elio':   dict(v=mix(('im_nicola',0.7),('am_puck',0.3)),semi=1.5,sp=1.08, fx=lambda x:0.75*x+0.25*crush(ring(x,1400,1.0),6), dl=(0.07,0.2,0.15)),
- 'zara':   dict(v=mix(('if_sara',0.7),('af_bella',0.3)),semi=1.5,sp=1.1, fx=lambda x:sat(comp(x,0.2,0.7),1.8), rv=(0.35,0.6,0.1)),
- 'nebbia': dict(v=mix(('if_sara',0.6),('af_nicole',0.4)),semi=-1,sp=0.9, fx=lambda x:hp(x,250)+0.35*hp(np.random.default_rng(1).standard_normal(len(x))*np.convolve(np.abs(x),np.ones(400)/400,'same'),2500), dl=(0.18,0.35,0.3), rv=(0.9,0.4,0.25)),
- 'dalia':  dict(v=mix(('if_sara',0.65),('af_sarah',0.35)),semi=-1.5,sp=0.9, fx=lambda x:sat(x,1.4), dl=(0.09,0.15,0.22), rv=(0.3,0.6,0.08)),
- 'rocca':  dict(v=mix(('im_nicola',0.6),('bm_george',0.4)),semi=-3,sp=0.86, fx=lambda x:0.5*x+0.3*comb(x,2.2,0.55)+0.2*comb(x,3.7,0.5), body=0.7, rv=(0.7,0.3,0.2)),
- 'ancora': dict(v=mix(('im_nicola',0.6),('am_fenrir',0.4)),semi=-2.5,sp=0.92, fx=lambda x:sat(x,2.0), body=0.8),
- 'vespro': dict(v=mix(('if_sara',0.7),('bf_isabella',0.3)),semi=2,sp=0.88, fx=None, rv=(0.95,0.35,0.3), dl=(0.21,0.3,0.2)),
- 'ruggine':dict(v=mix(('im_nicola',0.8),('am_echo',0.2)),semi=-1,sp=0.95, fx=lambda x:crush(0.55*ring(x,55,0.9)+0.45*comb(x,4.5,0.6),7), rv=(0.4,0.5,0.12), pres=0.8),
+ 'sera':   dict(v=mix(('af_heart',0.7),('bf_emma',0.3)),lang='en-us',semi=0,sp=0.98, fx=lambda x:x, rv=(0.5,0.5,0.14)),
+ 'bronco': dict(v=mix(('am_onyx',0.6),('am_fenrir',0.4)),lang='en-us',semi=-3,sp=0.95, fx=lambda x:sat(x,2.4), body=0.9),
+ 'elio':   dict(v=st('am_puck'),lang='en-us',semi=1,sp=1.05, fx=lambda x:0.78*x+0.22*crush(ring(x,1400,1.0),6), dl=(0.07,0.2,0.15)),
+ 'zara':   dict(v=mix(('af_bella',0.75),('af_nova',0.25)),lang='en-us',semi=1,sp=1.08, fx=lambda x:sat(comp(x,0.2,0.7),1.7), rv=(0.35,0.6,0.1)),
+ 'nebbia': dict(v=st('af_nicole'),lang='en-us',semi=-1,sp=0.92, fx=lambda x:hp(x,200)+0.2*hp(np.random.default_rng(1).standard_normal(len(x))*np.convolve(np.abs(x),np.ones(400)/400,'same'),2500), dl=(0.18,0.35,0.28), rv=(0.9,0.4,0.22)),
+ 'dalia':  dict(v=mix(('af_sarah',0.6),('af_kore',0.4)),lang='en-us',semi=-1.5,sp=0.88, fx=lambda x:sat(x,1.3), dl=(0.09,0.15,0.22), rv=(0.3,0.6,0.08)),
+ 'rocca':  dict(v=st('bm_george'),lang='en-gb',semi=-3,sp=0.86, fx=lambda x:0.55*x+0.27*comb(x,2.2,0.55)+0.18*comb(x,3.7,0.5), body=0.7, rv=(0.7,0.3,0.2)),
+ 'ancora': dict(v=mix(('bm_lewis',0.5),('am_fenrir',0.5)),lang='en-gb',semi=-2,sp=0.92, fx=lambda x:sat(x,1.9), body=0.8),
+ 'vespro': dict(v=mix(('bf_isabella',0.6),('af_aoede',0.4)),lang='en-gb',semi=1.5,sp=0.86, fx=None, rv=(0.95,0.35,0.28), dl=(0.21,0.3,0.2)),
+ 'ruggine':dict(v=st('am_echo'),lang='en-us',semi=-1,sp=0.95, fx=lambda x:crush(0.55*ring(x,55,0.9)+0.45*comb(x,4.5,0.6),7), rv=(0.4,0.5,0.12), pres=0.8),
 }
-SUPN={'sera':'Mille tagli','bronco':'La gru','elio':'Fulmine','zara':'Cento ginocchia','nebbia':'Danza delle ombre','dalia':'Mezzogiorno','rocca':'Giudizio','ancora':'Maremoto','vespro':'Rogo','ruggine':'Sovraccarico'}
-ULTN={'sera':'Mille tagli','bronco':'Terremoto finale','elio':'Tempesta','zara':'Ultimo round','nebbia':'Notte senza luna','dalia':'Ultimo colpo','rocca':'Giudizio finale','ancora':'Abisso','vespro':'Rogo eterno','ruggine':'Fusione'}
+SUPN={'sera':'Thousand Cuts','bronco':'The Crane','elio':'Lightning Strike','zara':'Hundred Knees','nebbia':'Shadow Dance','dalia':'High Noon','rocca':'Judgment','ancora':'Tidal Wave','vespro':'Pyre','ruggine':'Overload'}
+ULTN={'sera':'Thousand Cuts','bronco':'Final Earthquake','elio':'Tempest','zara':'Final Round','nebbia':'Moonless Night','dalia':'Last Shot','rocca':'Final Judgment','ancora':'Abyss','vespro':'Eternal Pyre','ruggine':'Meltdown'}
 def char_clip(c,txt):
-    P=VO[c]
+    P=VO[c];ph=txt.startswith('/')
+    if ph:txt=txt[1:].replace('oʊ','əʊ' if P['lang']=='en-gb' else 'oʊ')
     if c=='vespro':   # strega: voce doppiata un'ottava sotto, appena accennata
-        a=say(txt,P['v'],P['semi'],P['sp']);b=say(txt,P['v'],P['semi']-12,P['sp']);n=min(len(a),len(b))
+        a=say(txt,P['v'],P['semi'],P['sp'],P['lang'],ph);b=say(txt,P['v'],P['semi']-12,P['sp'],P['lang'],ph);n=min(len(a),len(b))
         x=a[:n]+0.3*b[:n]
         dd=int(0.012*SR);x=x+0.35*np.r_[np.zeros(dd),x[:-dd]]
     else:
-        x=P['fx'](say(txt,P['v'],P['semi'],P['sp']))
+        x=P['fx'](say(txt,P['v'],P['semi'],P['sp'],P['lang'],ph))
     return finish(x,rv=P.get('rv',(0.6,0.5,0.15)),dl=P.get('dl'),body=P.get('body',0.4),pres=P.get('pres',0.4))
+PHN={'sera':'sˈɛɹə','bronco':'bɹˈɑŋkoʊ','elio':'ˈɛlioʊ','zara':'zˈɑːɹə','nebbia':'nˈɛbbiə','dalia':'dˈɑːliə','rocca':'ɹˈɑkkə','ancora':'ˈɑŋkoʊɹə','vespro':'vˈɛspɹoʊ','ruggine':'ɹˈuddʒinɛ'}
 CL={}
 for c in CH:
-    CL['v_'+c]=(c,NM[c]+'!');CL['vs_'+c]=(c,SUPN[c]+'!');CL['vu_'+c]=(c,ULTN[c]+'!')
+    CL['v_'+c]=(c,'/'+PHN[c]+'!');CL['vs_'+c]=(c,SUPN[c]+'!');CL['vu_'+c]=(c,ULTN[c]+'!')
 clips={};parts=[];pos=0.0;gap=np.zeros((2,int(0.3*SR)))
 ALL=[(k_,('ann',t_)) for k_,t_ in L.items()]+list(CL.items())
 for key,(who,txt) in ALL:
