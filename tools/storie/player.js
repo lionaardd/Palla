@@ -38,7 +38,7 @@ function fiStoryDraw(F,t,W,H){const S=F.S,T=F.T,c=F.c;let sc=T.sc[0];for(const s
  const X={t,id:sc[0],spk:null,ln:null};for(const l of T.ln)if(t>=l[0]&&t<=l[1]){X.spk=l[2];X.ln=l}
  c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.fillStyle='#000';c.fillRect(0,0,FSW,FSH);c.imageSmoothingEnabled=false;
  const f=S.sc[sc[0]];if(f)try{f(c,t-sc[1],sc[2]-sc[1],X)}catch(e){console.log('scena',sc[0],e)}
- c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;if(FSPOST[S.st])FSPOST[S.st](c,t);if(S.over)S.over(c,t,X);
+ c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;const pst=(S.scst&&S.scst[sc[0]])||S.st;if(FSPOST[pst])FSPOST[pst](c,t);if(S.over)S.over(c,t,X);
  const cv=F.cv;const dpr=Math.min(2,window.devicePixelRatio||1);W=W||Math.round(innerWidth*dpr);H=H||Math.round(innerHeight*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
  const g=cv.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);const k=Math.min(W/FSW,H/FSH);const dw=FSW*k,dh=FSH*k,dx=(W-dw)/2,dy=(H-dh)/2;g.imageSmoothingEnabled=false;g.drawImage(F.L,dx,dy,dw,dh);
  // sottotitoli in italiano
@@ -49,8 +49,8 @@ function fiStoryDraw(F,t,W,H){const S=F.S,T=F.T,c=F.c;let sc=T.sc[0];for(const s
 // anteprima: un fotogramma come immagine (per i test e il video di prova)
 function fiStoryFrame(id,t,W,H){if(!FSP||FSP.id!==id){const L=document.createElement('canvas');L.width=FSW;L.height=FSH;FSP={id,S:FSR[id],T:FST[id],cv:document.createElement('canvas'),L,c:L.getContext('2d',{willReadFrequently:true}),cap:1};FSR[id].pre&&FSR[id].pre()}fiStoryDraw(FSP,t,W,H);return FSP.cv.toDataURL('image/jpeg',0.9)}
 // ---------- galleria delle storie ----------
-function fiStoUnl(ch){return !!(FIDATA.sto&&FIDATA.sto[ch])}
-function fiStoScr(){fiMus('fiMenu');const L=FIROS.map(ch=>{const ok=fiStoUnl(ch),has=!!FSR[ch];return`<button class="fi-rung ${ok&&has?'won':''}" data-sto="${ch}" ${ok&&has?'':'disabled'}><canvas data-fic="${ch}" data-pal="${fiLookKey(ch,fiMyLook(ch))}"></canvas><div><b>${FICH[ch].n}${has?': '+FSR[ch].t:''}</b><small>${!has?'In arrivo':ok?'Tocca per guardarla':'Finisci la Scalata con '+FICH[ch].n+' per sbloccarla'}</small></div>${ok&&has?'<i>▶</i>':'<i>🔒</i>'}</button>`}).join('');
+function fiStoUnl(ch){return ch==='huss'||!!(FIDATA.sto&&FIDATA.sto[ch])}
+function fiStoScr(){fiMus('fiMenu');for(const k in FSR)if(FSR[k].pre)FSR[k].pre();const L0=FSR.huss?`<button class="fi-rung won fi-sto0" data-sto="huss"><canvas data-fic="sera" data-pal="st_shadow"></canvas><div><b>HUSS: ${FSR.huss.t}</b><small>Da qui comincia tutto · 5 minuti</small></div><i>▶</i></button>`:'';const L=L0+FIROS.map(ch=>{const ok=fiStoUnl(ch),has=!!FSR[ch];return`<button class="fi-rung ${ok&&has?'won':''}" data-sto="${ch}" ${ok&&has?'':'disabled'}><canvas data-fic="${ch}" data-pal="${fiLookKey(ch,fiMyLook(ch))}"></canvas><div><b>${FICH[ch].n}${has?': '+FSR[ch].t:''}</b><small>${!has?'In arrivo':ok?'Tocca per guardarla':'Finisci la Scalata con '+FICH[ch].n+' per sbloccarla'}</small></div>${ok&&has?'<i>▶</i>':'<i>🔒</i>'}</button>`}).join('');
  fiScreen(`<div class="fi-lad"><div class="fi-hd"><h2>Storie</h2></div><div class="fi-rungs fi-stol">${L}</div><div class="fi-row"><button class="fi-b" id="fiBk">Menu</button></div></div>`,'fi-scr');
  fiQ('#fiBk').onclick=()=>{fiSfx('sel');fiMenuScr()};document.querySelectorAll('#fiw [data-sto]').forEach(b=>b.onclick=()=>{if(b.disabled)return;fiSfx('ok');fiStoryOpen(b.dataset.sto,()=>fiStoScr())})}
 // arena del gioco come sfondo: cx centro nel fondale (0..512), w larghezza inquadrata, yb pavimento a schermo
@@ -118,3 +118,8 @@ FSPOST.silent=function(c,t){const im=c.getImageData(0,0,FSW,FSH),d=im.data;const
   let L=l*v*fl;if(x===sc||x===sc+1)L=Math.min(1,L+0.3);if(FSN(x*17+y*29+fr*7)>0.9992)L=FSN(fr+x)>0.5?1:0;L+=(FSN(x*3+y*7+fr*11)-0.5)*0.07;const g=255*Math.max(0,Math.min(1,L));d[o]=g;d[o+1]=g*0.98;d[o+2]=g*0.94}c.putImageData(im,0,0)};
 function fiStCard(c,txt,a){c.fillStyle='rgba(10,10,10,'+(a===undefined?1:a)+')';c.fillRect(0,0,FSW,FSH);c.strokeStyle='#d8d8d8';c.lineWidth=2;c.strokeRect(24,20,272,140);c.lineWidth=1;c.strokeRect(30,26,260,128);for(const[x,y]of[[30,26],[290,26],[30,154],[290,154]]){c.beginPath();c.arc(x,y,6,0,7);c.stroke()}
  const L=txt.split('\n');L.forEach((s,i)=>fiTxt(c,s,160-fiTW(s,2)/2,90-L.length*9+i*18,'#e8e8e8',2))}
+
+// grading da cinema: bande nere, verde acqua e arancio, grana
+FSPOST.cine=function(c,t){const im=c.getImageData(0,0,FSW,FSH),d=im.data,fr=(t*24)|0;for(let y=0;y<FSH;y++){const bar=y<18||y>=FSH-18;for(let x=0;x<FSW;x++){const o=(y*FSW+x)*4;if(bar){d[o]=d[o+1]=d[o+2]=0;continue}
+ const r=d[o],g=d[o+1],b=d[o+2],l=(0.3*r+0.59*g+0.11*b)/255;const sh=1-l;const dx=(x-160)/170,dy=(y-90)/100,v=1-0.4*(dx*dx+dy*dy);const n=(FSN(x*7+y*311+fr*17)-0.5)*14;
+ d[o]=(r*1.05+l*18-sh*10+n)*v;d[o+1]=(g*1.0+l*6+sh*6+n)*v;d[o+2]=(b*0.95-l*14+sh*22+n)*v}}c.putImageData(im,0,0)};
