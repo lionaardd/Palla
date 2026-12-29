@@ -9,6 +9,8 @@ NM={'sera':'Sera','bronco':'Bronco','elio':'Elio','zara':'Zara','nebbia':'Nebbia
 L={'huss':'ˈasss!','m_lad':'Scalata!','m_bot':'Partita libera!','m_net':'Online!','m_shop':'Negozio!','m_chal':'Sfide!','m_look':'Personalizza!','m_tut':'Allenamento!','m_how':'Regole!','m_pro':'Profilo!',
    'c_rnd':'Casuale!','c_mir':'Specchio!','c_omb':"L'Ombra!",
    'r1':'Round uno!','r2':'Round due!','rf':'Round finale!','go':'Combattete!','ko':'Kappa o!','dko':'Doppio kappa o!','perf':'Perfetto!','draw':'Pareggio!','wall':'Muro sfondato!','w_omb':"Vince l'Ombra!"}
+KO={'sera':'Taglio fatale!','bronco':'Frantumato!','elio':'Fulminato!','zara':'Kappa o tecnico!','nebbia':'Svanito!','dalia':'Mezzogiorno!','rocca':'Sentenza!','ancora':'Affondato!','vespro':'Incenerito!','ruggine':'Rottamato!'}
+for c in CH: L['k_'+c]=KO[c]
 for c in CH: L['c_'+c]=NM[c]+'!'; L['w_'+c]='Vince '+NM[c]+'!'
 SR=44100
 def proc(x,sr):
