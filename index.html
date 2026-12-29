@@ -2160,6 +2160,7 @@ body.nt:not(.pdxon) .rfam.l2{animation:famGlow 1.6s ease-in-out infinite}
 @keyframes famGlow{50%{box-shadow:0 0 0 2px var(--fc),0 0 18px var(--fc)}}
 .famtip{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9999;padding:12px 14px;border-radius:14px;background:rgba(13,17,38,.96);border:1px solid rgba(255,255,255,.2);color:#EEF2FF;font-size:14px;font-weight:600;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 /* /NT */
+#fiStory{position:fixed;inset:0;z-index:99999;background:#000}#fiStory canvas{width:100%;height:100%;display:block}#fiStSk{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;opacity:.7;z-index:2}.fi-stol .fi-rung{width:100%;text-align:left;font:inherit;color:inherit}.fi-stol .fi-rung[disabled]{opacity:.55}
 </style>
 </head>
 <body>
@@ -7939,6 +7940,151 @@ document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.targ
 // fine scontro: vincitore, poi eventuale "perfetto"
 function fiVoxOver(G){const w=G.S.win;setTimeout(()=>{if(FIS!==G)return;if(w<0){fiVox('draw');return}const F=G.S.p[w];fiVox(G.cfg.boss&&w!==G.me?'w_omb':'w_'+F.ch);
  if(F.hp>=F.mhp)setTimeout(()=>{if(FIS===G)fiVox('perf')},1900)},450)}
+/*@@STORIE*/
+const FST={"sera":{"d":159.0,"sc":[["drop",0.0,9.0,"snow"],["dojo",9.0,29.0,"dojo"],["train",29.0,43.0,"dojo"],["night",43.0,61.0,"tense"],["fall",61.0,75.0,"grief"],["climb",75.0,92.0,"climb"],["bandit",92.0,108.0,"reveal"],["ombra",108.0,121.0,"reveal"],["duel",121.0,139.0,"duel"],["black",139.0,148.0,"none"],["end",148.0,159.0,"grief"]],"sub":[[3.2,5.644,"Ogni notte sento mezza frase."],[9.9,16.374,"Il maestro Ilario mi trovò su un tetto, a sei anni. Mi diede una spada di legno troppo grande per le mie mani."],[16.924,21.489,"Ancora! Colpisci come il vento, Sera. Ma il vento non finisce mai niente."],[22.039,25.094,"Rideva ogni volta. Un attimo prima di parare."],[29.9,32.635,"Colpisci da lontano. Chiudi col contrattacco."],[33.085,35.202,"La prima l'ho imparata alla perfezione."],[35.852,37.658,"La seconda... mai."],[43.9,48.579,"Poi arrivò la notte della neve. Un uomo mascherato lo aspettava sui tetti."],[58.0,59.238,"Arrivai tardi."],[63.0,65.98,"Sera... il colpo migliore... è quello che..."],[68.03,70.236,"Poi niente. Non l'hanno mai trovato."],[75.9,80.133,"Dieci anni. Dieci anni di Scalate, di vittorie, di vento."],[80.683,85.114,"HUSS ti ridà una cosa che hai perso. Io voglio solo la fine di una frase."],[95.0,99.561,"Il tuo maestro mi ha affrontato su quel tetto. Voleva entrare. Era molto bravo."],[100.011,100.986,"Tu..."],[101.336,104.586,"Prima di colpire, vorrai conoscere il nostro campione."],[114.3,116.449,"Rise. Un attimo prima di parare."],[117.099,118.197,"Maestro?"],[126.0,130.272,"Ha suonato la Campana dieci anni fa. E la Campana gli ha ridato... questo."],[141.5,143.565,"...è quello che non dai."]],"ln":[[3.2,5.294,"sera"],[9.9,16.024,"sera"],[16.924,21.139,"ilario"],[22.039,24.744,"sera"],[29.9,32.285,"sera"],[33.085,34.852,"sera"],[35.852,37.308,"sera"],[43.9,48.229,"sera"],[58.0,58.888,"sera"],[63.0,65.63,"ilario_w"],[68.03,69.886,"sera"],[75.9,79.783,"sera"],[80.683,84.764,"sera"],[95.0,99.211,"banditore"],[100.011,100.636,"sera"],[101.336,104.236,"banditore"],[114.3,116.099,"sera"],[117.099,117.847,"sera"],[126.0,129.922,"sera"],[141.5,143.215,"ilario"]]}};
+// ===== STORIE: cinematiche dei lottatori (si sbloccano finendo la Scalata) =====
+const FSR={};   // per storia: {t:'titolo',st:'stile',pre(X),sc:{id:(c,t,d,X)=>{}}}
+const FSW=320,FSH=180;
+const FSN=(n)=>{const x=Math.sin(n*12.9898+78.233)*43758.5453;return x-Math.floor(x)};
+const FSL=(a,b,t)=>a+(b-a)*Math.max(0,Math.min(1,t));
+function fiStPal(name,base,o){if(!FIPAL[name]){FIPAL[name]=Object.assign({},FIPAL[base],o||{});FIPALQ[name]=Object.entries(FIPAL[name]).filter(([n,v])=>n!=='ol'&&typeof v==='string').map(([n,v])=>fiRGB(v))}return name}
+// sprite di un personaggio in una posa (cache del gioco)
+function fiStSpr(ch,pal,pose){return fiSprite(ch,pose,{pal:pal||ch,key:fiPoseKey(pose)})}
+function fiStPose(ch,key,mf){if(key==='idle'||!key)return fiPO(ch,{});if(key==='walk')return fiWalk(ch,mf,1,mf|0);if(FIGEN[key]){const g=FIGEN[key];return fiPO(ch,g[ch]||(g.hx!==undefined||g.tl!==undefined?g:{}))}return fiAnimAt(ch,key,mf)||fiPO(ch,{})}
+// disegna un lottatore: piedi in (x,y), f=1 guarda a destra, s=scala, r=rotazione
+function fiStDraw(c,ch,pal,pose,x,y,f,s,r,a){const sp=fiStSpr(ch,pal,pose);if(!sp)return;s=s||1;c.save();if(a!==undefined)c.globalAlpha=a;c.translate(Math.round(x),Math.round(y));if(r)c.rotate(r);c.scale((f||1)*s,s);c.imageSmoothingEnabled=false;c.drawImage(sp,-FIOX,-FIOY);c.restore()}
+// pennellata: una linea che si assottiglia, con bordo un po' sfrangiato
+function fiStBrush(c,pts,w,col,seed){c.fillStyle=col;const n=pts.length;for(let i=0;i<n-1;i++){const[a,b]=[pts[i],pts[i+1]];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);const st=Math.max(1,L/1.5|0);for(let k=0;k<st;k++){const u=(i+k/st)/(n-1);const ww=w*Math.sin(Math.PI*Math.min(1,u*1.15+0.05))*(0.8+0.4*FSN((seed||0)+i*31+k));const x=a[0]+(b[0]-a[0])*k/st,y=a[1]+(b[1]-a[1])*k/st;c.beginPath();c.arc(x,y,Math.max(0.5,ww/2),0,7);c.fill()}}}
+// neve deterministica
+function fiStSnow(c,t,n,col,sp,wind){c.fillStyle=col||'#ffffff';for(let k=0;k<n;k++){const v=0.4+FSN(k*3+1)*0.8;const x=((FSN(k)*FSW+t*(wind||8)*v+Math.sin(t*0.8+k)*4)%FSW+FSW)%FSW;const y=((FSN(k*7+2)*FSH+t*(sp||14)*v)%FSH);const r=FSN(k*5)<0.2?2:1;c.fillRect(x|0,y|0,r,r)}}
+// sagome di tetti torinesi (con la Mole se capita nell'inquadratura)
+function fiStRoofs(c,ox,base,col,seed,mole){c.fillStyle=col;let x=-((ox%40)+40)%40-40;let k=Math.floor(ox/40);while(x<FSW+40){const r=FSN(k*13+(seed||0));const w=26+r*24,h=18+FSN(k*7+(seed||0))*34;c.fillRect(x,base-h,w,FSH);c.beginPath();c.moveTo(x-2,base-h);c.lineTo(x+w/2,base-h-8-r*6);c.lineTo(x+w+2,base-h);c.fill();if(FSN(k*3)<0.5)c.fillRect(x+w*0.7,base-h-12,3,8);if(mole&&k%9===4){const mx=x+w/2;c.fillRect(mx-9,base-h-30,18,30);c.beginPath();c.moveTo(mx-11,base-h-30);c.lineTo(mx,base-h-70);c.lineTo(mx+11,base-h-30);c.fill();c.fillRect(mx-1,base-h-96,2,28)}x+=w;k++}}
+// stili: post-produzione sull'immagine a bassa risoluzione
+const FSPOST={
+ ink(c,t){const im=c.getImageData(0,0,FSW,FSH),d=im.data;for(let y=0;y<FSH;y++)for(let x=0;x<FSW;x++){const o=(y*FSW+x)*4;const r=d[o],g=d[o+1],b=d[o+2];const l=0.3*r+0.59*g+0.11*b;const gr=FSN(x*7+y*131)*14;
+   if(r>110&&r>g*1.7&&r>b*1.5){d[o]=196;d[o+1]=22+gr|0;d[o+2]=38;continue}
+   let ink=l<46?1:l>205?0:((l-46)/159*16<=FIBAY[(y&3)*4+(x&3)]+0.5?1:0);if(ink){d[o]=17+gr*0.3|0;d[o+1]=14;d[o+2]=20}else{d[o]=239-gr|0;d[o+1]=233-gr|0;d[o+2]=220-gr|0}}c.putImageData(im,0,0)}};
+// ---------- player ----------
+let FSP=null;
+function fiStoryOpen(id,done){const S=FSR[id],T=FST[id];if(!S||!T){if(done)done();return}
+ try{musStop()}catch(e){}
+ const o=document.createElement('div');o.id='fiStory';o.innerHTML='<canvas></canvas><button class="fi-b" id="fiStSk">Salta</button>';document.body.appendChild(o);
+ const cv=o.querySelector('canvas');const L=document.createElement('canvas');L.width=FSW;L.height=FSH;
+ const au=new Audio(FIMP.base.replace('huss-music/','')+'huss-storie/'+id+'.mp3');au.preload='auto';
+ FSP={id,S,T,au,cv,L,c:L.getContext('2d',{willReadFrequently:true}),t0:performance.now(),done,o,raf:0,ok:0};
+ au.play().then(()=>{FSP&&(FSP.ok=1)}).catch(()=>{});
+ au.onended=()=>fiStoryClose();
+ o.querySelector('#fiStSk').onclick=e=>{e.stopPropagation();fiStoryClose()};
+ S.pre&&S.pre();const loop=()=>{if(!FSP)return;FSP.raf=requestAnimationFrame(loop);const t=FSP.ok&&!au.paused?au.currentTime:(performance.now()-FSP.t0)/1000;if(t>T.d+0.4){fiStoryClose();return}fiStoryDraw(FSP,t)};loop()}
+function fiStoryClose(){const F=FSP;if(!F)return;FSP=null;cancelAnimationFrame(F.raf);try{F.au.pause()}catch(e){}F.o.remove();if(F.done)F.done()}
+// disegna il fotogramma al tempo t (usato anche per l'anteprima video)
+function fiStoryDraw(F,t,W,H){const S=F.S,T=F.T,c=F.c;let sc=T.sc[0];for(const s of T.sc)if(t>=s[1])sc=s;
+ const X={t,id:sc[0],spk:null,ln:null};for(const l of T.ln)if(t>=l[0]&&t<=l[1]){X.spk=l[2];X.ln=l}
+ c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.fillStyle='#000';c.fillRect(0,0,FSW,FSH);c.imageSmoothingEnabled=false;
+ const f=S.sc[sc[0]];if(f)try{f(c,t-sc[1],sc[2]-sc[1],X)}catch(e){console.log('scena',sc[0],e)}
+ c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;if(FSPOST[S.st])FSPOST[S.st](c,t);if(S.over)S.over(c,t,X);
+ const cv=F.cv;const dpr=Math.min(2,window.devicePixelRatio||1);W=W||Math.round(innerWidth*dpr);H=H||Math.round(innerHeight*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ const g=cv.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);const k=Math.min(W/FSW,H/FSH);const dw=FSW*k,dh=FSH*k,dx=(W-dw)/2,dy=(H-dh)/2;g.imageSmoothingEnabled=false;g.drawImage(F.L,dx,dy,dw,dh);
+ // sottotitoli in italiano
+ let sub=null;for(const s of T.sub)if(t>=s[0]&&t<=s[1])sub=s[2];
+ const below=(H-dh)/2>dpr*70;if(below&&!F.cap){g.font=`500 ${Math.round(13*dpr)}px system-ui,sans-serif`;g.textAlign='center';g.fillStyle='rgba(255,255,255,0.45)';g.fillText('Gira il telefono per vederla più grande',W/2,dy-14*dpr)}
+ if(sub){const fs=below?Math.round(17*dpr):Math.max(14,Math.round(dh*0.052));g.font=`600 ${fs}px system-ui,-apple-system,Segoe UI,sans-serif`;g.textAlign='center';g.textBaseline='alphabetic';const maxw=below?W*0.9:dw*0.86;const words=sub.split(' ');const lines=[];let cur='';for(const w of words){const tt=cur?cur+' '+w:w;if(g.measureText(tt).width>maxw&&cur){lines.push(cur);cur=w}else cur=tt}lines.push(cur);
+  const lh=fs*1.25;let y=below?dy+dh+fs*1.8:dy+dh-fs*0.9-(lines.length-1)*lh;g.lineJoin='round';for(const ln of lines){g.lineWidth=fs*0.28;g.strokeStyle='rgba(0,0,0,0.85)';g.strokeText(ln,W/2,y);g.fillStyle='#fff8e8';g.fillText(ln,W/2,y);y+=lh}}}
+// anteprima: un fotogramma come immagine (per i test e il video di prova)
+function fiStoryFrame(id,t,W,H){if(!FSP||FSP.id!==id){const L=document.createElement('canvas');L.width=FSW;L.height=FSH;FSP={id,S:FSR[id],T:FST[id],cv:document.createElement('canvas'),L,c:L.getContext('2d',{willReadFrequently:true}),cap:1};FSR[id].pre&&FSR[id].pre()}fiStoryDraw(FSP,t,W,H);return FSP.cv.toDataURL('image/jpeg',0.9)}
+// ---------- galleria delle storie ----------
+function fiStoUnl(ch){return !!(FIDATA.sto&&FIDATA.sto[ch])}
+function fiStoScr(){fiMus('fiMenu');const L=FIROS.map(ch=>{const ok=fiStoUnl(ch),has=!!FSR[ch];return`<button class="fi-rung ${ok&&has?'won':''}" data-sto="${ch}" ${ok&&has?'':'disabled'}><canvas data-fic="${ch}" data-pal="${fiLookKey(ch,fiMyLook(ch))}"></canvas><div><b>${FICH[ch].n}${has?': '+FSR[ch].t:''}</b><small>${!has?'In arrivo':ok?'Tocca per guardarla':'Finisci la Scalata con '+FICH[ch].n+' per sbloccarla'}</small></div>${ok&&has?'<i>▶</i>':'<i>🔒</i>'}</button>`}).join('');
+ fiScreen(`<div class="fi-lad"><div class="fi-hd"><h2>Storie</h2></div><div class="fi-rungs fi-stol">${L}</div><div class="fi-row"><button class="fi-b" id="fiBk">Menu</button></div></div>`,'fi-scr');
+ fiQ('#fiBk').onclick=()=>{fiSfx('sel');fiMenuScr()};document.querySelectorAll('#fiw [data-sto]').forEach(b=>b.onclick=()=>{if(b.disabled)return;fiSfx('ok');fiStoryOpen(b.dataset.sto,()=>fiStoScr())})}
+
+// ---- SERA: «Il colpo che non dai» — inchiostro, bianco/nero/rosso ----
+FSR.sera={t:'Il colpo che non dai',st:'ink',
+ pre(){fiStPal('st_ilario','sera',{hr:'#f2f2f2',hrl:'#ffffff',co:'#6a6a6a',cod:'#3a3a3a',col:'#9a9a9a',sc:'#202020',scd:'#101010',pa:'#2a2a2a'});
+  fiStPal('st_mask','nebbia',{co:'#101010',cod:'#050505',col:'#202020',sc:'#101010',scd:'#000',sk:'#202020',skd:'#101010'});
+  fiStPal('st_shadow','sera',{sk:'#0a0a0a',skd:'#050505',hr:'#0a0a0a',hrl:'#151515',co:'#0a0a0a',cod:'#050505',col:'#151515',pa:'#0a0a0a',pad:'#050505',bo:'#0a0a0a',bod:'#050505',sc:'#e01020',scd:'#b00010',bl:'#1a1a1a',bld:'#0a0a0a',gd:'#1a1a1a',ey:'#ff2030',wh:'#ff2030'});
+  fiStPal('st_seraK','sera',{co:'#9a9a9a',col:'#cfcfcf',cod:'#5a5a5a',bl:'#c8a060',bld:'#8a6a3a'})},
+ sc:{
+ // una goccia d'inchiostro cade e diventa la notte sui tetti
+ drop(c,t,d){c.fillStyle='#fff';c.fillRect(0,0,FSW,FSH);
+  if(t<1.0){const y=FSL(-6,90,(t-0.4)/0.6);c.fillStyle='#000';c.beginPath();c.ellipse(160,y,3,4.5,0,0,7);c.fill();return}
+  const k=Math.min(1,(t-1.0)/2.6);const R=8+k*k*260;c.fillStyle='#000';c.beginPath();for(let a=0;a<=64;a++){const an=a/64*Math.PI*2;const rr=R*(1+0.18*FSN(a*3+((t*2)|0)*0)+0.08*Math.sin(an*7));a?c.lineTo(160+Math.cos(an)*rr,90+Math.sin(an)*rr*0.8):c.moveTo(160+Math.cos(an)*rr,90+Math.sin(an)*rr*0.8)}c.fill();
+  for(let s=0;s<9;s++){const an=FSN(s)*7,dd=R*1.1+FSN(s+9)*30;c.beginPath();c.arc(160+Math.cos(an)*dd,90+Math.sin(an)*dd*0.8,1+FSN(s+4)*3,0,7);c.fill()}
+  if(t>3.2){const u=Math.min(1,(t-3.2)/2.5);c.save();c.globalAlpha=u;const g=c.createLinearGradient(0,0,0,FSH);g.addColorStop(0,'#000');g.addColorStop(1,'#9a9a9a');c.fillStyle=g;c.fillRect(0,0,FSW,FSH);
+   c.fillStyle='#fff';c.beginPath();c.arc(250,42,24,0,7);c.fill();c.fillStyle='#000';c.beginPath();c.arc(243,37,22,0,7);c.fill();c.restore();
+   const by=FSH+40-u*70;fiStRoofs(c,40+t*2,by,'#000',3,1);fiStSnow(c,t,80,'#fff',12,6);
+   if(t>4.6){const a=Math.min(1,(t-4.6)/1.2);fiStDraw(c,'sera','sera',fiStPose('sera','idle'),96,by-38,1,1.5,0,a)}}},
+ // la palestra nel sottotetto: Sera bambina e il maestro Ilario
+ dojo(c,t,d,X){c.fillStyle='#e8e8e8';c.fillRect(0,0,FSW,FSH);const pan=t*1.2;
+  c.fillStyle='#000';for(let i=0;i<6;i++){const x=i*70-pan%70;c.fillRect(x,0,6,FSH)}c.fillRect(0,18,FSW,5);c.beginPath();c.moveTo(0,0);c.lineTo(160-pan*0.3,-20);c.lineTo(FSW,0);c.fill();
+  c.fillStyle='#000';c.fillRect(30-pan*0.5,36,66,56);c.save();c.beginPath();c.rect(33-pan*0.5,39,60,50);c.clip();c.fillStyle='#8a8a8a';c.fillRect(0,0,FSW,FSH);fiStRoofs(c,40,92,'#000',5,0);fiStSnow(c,t,40,'#fff',8,3);c.restore();
+  c.fillStyle='#777';c.fillRect(0,150,FSW,30);c.fillStyle='#000';for(let i=0;i<12;i++)c.fillRect(i*32-pan%32,150,1,30);
+  const cyc=t%2.2,kid=cyc<1.1?fiStPose('sera','tag',cyc*14):fiStPose('sera','idle');const par=cyc>0.55&&cyc<1.4;
+  fiStDraw(c,'sera','sera',kid,118-pan*0.2,156,1,1.0);
+  const il=X.spk==='ilario'?fiStPose('sera','win'):par?fiStPose('sera','guard'):fiStPose('sera','idle');fiStDraw(c,'sera','st_ilario',il,200-pan*0.2,158,-1,1.6);
+  if(par&&cyc<0.75){c.fillStyle='#fff';for(let k=0;k<6;k++){const a=k*1.05;fiStBrush(c,[[160-pan*0.2,110],[160-pan*0.2+Math.cos(a)*16,110+Math.sin(a)*16]],2,'#000',k)}}
+  if(X.spk==='ilario'){c.fillStyle='#000';for(let k=0;k<3;k++)fiStBrush(c,[[222-pan*0.2+k*6,74-k*4],[232-pan*0.2+k*7,64-k*6]],2,'#000',k+5)}},
+ // tre vignette: gli anni di allenamento
+ train(c,t){c.fillStyle='#fff';c.fillRect(0,0,FSW,FSH);const P=[[0,0,120,180,0.0,0.6,'sto'],[110,0,110,180,3.5,0.85,'mon'],[210,0,110,180,7.5,1.0,'spz']];
+  P.forEach(([x,y,w,h,t0,sc,mv],i)=>{if(t<t0)return;const u=Math.min(1,(t-t0)/0.5);c.save();c.beginPath();c.moveTo(x+12,y);c.lineTo(x+w+12,y);c.lineTo(x+w-12,h);c.lineTo(x-12,h);c.closePath();c.clip();
+   c.fillStyle=i===1?'#999':'#ddd';c.fillRect(x-20,0,w+40,h);c.fillStyle='#000';for(let k=0;k<14;k++){const yy=FSN(k+i*20)*h;c.fillRect(x-20,yy,w+40,1)}
+   const mf=((t-t0)*16)%30;fiStDraw(c,'sera',i===2?'sera':'st_seraK',fiStPose('sera',mv,mf),x+w/2+(1-u)*30,150,1,sc*1.25);c.restore();
+   c.strokeStyle='#000';c.lineWidth=4;c.beginPath();c.moveTo(x+12,y);c.lineTo(x+w+12,y);c.lineTo(x+w-12,h);c.lineTo(x-12,h);c.closePath();c.stroke()});
+  if(t>11.2){c.fillStyle='rgba(0,0,0,'+Math.min(1,(t-11.2)/2)+')';c.fillRect(0,0,FSW,FSH)}},
+ // la notte della neve: due sagome sulla luna
+ night(c,t,d){c.fillStyle='#000';c.fillRect(0,0,FSW,FSH);const z=1+t*0.01;
+  c.fillStyle='#fff';c.beginPath();c.arc(162,92,70*z,0,7);c.fill();c.fillStyle='#d8d8d8';for(let k=0;k<8;k++){c.beginPath();c.arc(120+FSN(k)*80,40+FSN(k+4)*80,3+FSN(k+8)*7,0,7);c.fill()}
+  fiStRoofs(c,60,150,'#000',11,1);c.fillStyle='#000';c.fillRect(0,140,FSW,40);fiStSnow(c,t,90,'#fff',18,14);
+  if(t<14.5){const f=t>9.3?Math.floor((t-9.3)*1.8)%2:0;const a=t>9.3?fiStPose('sera',['con','aff','tag'][Math.floor(t*1.8)%3],((t*20)%14)):fiStPose('sera','guard');
+   fiStDraw(c,'sera','st_shadow',a,128-(f?5:0),148,1,2.0);fiStDraw(c,'nebbia','st_mask',t>9.3?fiStPose('nebbia','pug',((t*18)%10)):fiStPose('nebbia','idle'),196+(f?5:0),148,-1,2.0);
+   if(t>9.3&&((t*1.8)%1)<0.2){c.fillStyle='#fff';fiStBrush(c,[[140,84],[166,70],[196,80]],3,'#fff',(t*9)|0)}}
+  else{const u=t-14.5;c.fillStyle='#000';fiStRoofs(c,u*120,165,'#000',2,0);fiStDraw(c,'sera','st_shadow',fiStPose('sera','walk',u*30),120,166,1,1.6)}},
+ // Ilario a terra, il rosso sulla neve
+ fall(c,t){if(t>5.4&&t<6.4){c.fillStyle='#fff';c.fillRect(0,0,FSW,FSH);return}
+  if(t>=6.4){c.fillStyle='#fff';c.fillRect(0,0,FSW,FSH);const y=((t-6.4)*12)%FSH;c.fillStyle='#000';c.fillRect(158,y,2,2);return}
+  c.fillStyle='#fff';c.fillRect(0,0,FSW,FSH);c.fillStyle='#000';c.fillRect(0,0,FSW,40);fiStSnow(c,t,40,'#000',10,4);
+  const r=Math.min(42,4+t*9);c.fillStyle='#d01020';c.beginPath();for(let a=0;a<=40;a++){const an=a/40*Math.PI*2,rr=r*(0.8+0.3*FSN(a*7));a?c.lineTo(160+Math.cos(an)*rr*1.6,140+Math.sin(an)*rr*0.35):c.moveTo(160+Math.cos(an)*rr*1.6,140+Math.sin(an)*rr*0.35)}c.fill();
+  fiStDraw(c,'sera','st_ilario',fiStPose('sera','lie'),150,146,1,2.2)},
+ // dieci anni di Scalate
+ climb(c,t){const ops=['bronco','elio','zara','dalia','rocca','ancora','ruggine','vespro','nebbia'];const i=Math.min(ops.length-1,Math.floor(t/1.45));const u=(t%1.45)/1.45;
+  c.fillStyle='#fff';c.fillRect(0,0,FSW,FSH);c.fillStyle='#000';for(let k=0;k<40;k++){const y=FSN(k+i*40)*FSH;const w=FSN(k*3)*180+40;c.fillRect(FSW-((u*900+FSN(k)*400)%(FSW+w)),y,w,1)}
+  if(t<13.2){const op=ops[i];fiStDraw(c,'sera','sera',fiStPose('sera',['sto','spz','aff','mon'][i%4],u*26),120,160,1,1.6);fiStDraw(c,op,op,u>0.35?fiStPose(op,'hurt'):fiStPose(op,'idle'),205+u*30,160-(u>0.35?(u-0.35)*40:0),-1,1.6,u>0.35?0.4*(u-0.35):0);
+   if(u>0.3&&u<0.45){c.fillStyle='#d01020';fiStBrush(c,[[140,90],[190,70],[230,100]],6,'#d01020',i)}}
+  else{const v=Math.min(1,(t-13.2)/1);c.fillStyle='#000';for(let k=0;k<60;k++){const x=FSN(k)*FSW,h=30+FSN(k+5)*25;c.beginPath();c.arc(x,FSH-h*v+8,9,0,7);c.fill();c.fillRect(x-10,FSH-h*v+12,20,60)}
+   fiStDraw(c,'sera','sera',fiStPose('sera','win'),160,140,1,1.6);fiTxt(c,'HUSS',160-fiTW('HUSS',6)/2,18,'#000',6)}},
+ // il Banditore e la Campana
+ bandit(c,t,d,X){c.fillStyle='#000';c.fillRect(0,0,FSW,FSH);const sp=Math.min(1,t/2.5);
+  c.fillStyle='rgba(255,255,255,'+sp+')';c.beginPath();c.moveTo(196,0);c.lineTo(160,150);c.lineTo(260,150);c.lineTo(224,0);c.fill();c.beginPath();c.ellipse(210,150,52,8,0,0,7);c.fill();
+  c.fillStyle='#d01020';c.beginPath();c.moveTo(150,28);c.quadraticCurveTo(150,8,170,8);c.quadraticCurveTo(190,8,190,28);c.lineTo(198,60);c.lineTo(142,60);c.closePath();c.fill();c.fillStyle='#000';c.fillRect(168,0,4,9);c.fillRect(140,58,60,4);
+  c.fillStyle='#6a6a6a';c.fillRect(0,156,FSW,30);
+  const bx=FSL(250,212,(t-1)/2);c.fillStyle='#000';c.fillRect(bx-9,82,18,68);c.beginPath();c.moveTo(bx-14,150);c.lineTo(bx-9,95);c.lineTo(bx+9,95);c.lineTo(bx+14,150);c.fill();c.beginPath();c.arc(bx,76,8,0,7);c.fill();c.fillRect(bx-13,66,26,3);c.fillRect(bx-8,48,16,19);
+  c.fillStyle='#fff';c.fillRect(bx-4,76,3,1);c.fillStyle='#555';c.save();c.translate(bx-8,92);c.rotate(-0.3+(X.spk==='banditore'?0.15:0));c.beginPath();c.moveTo(0,0);c.lineTo(-18,-6);c.lineTo(-18,8);c.closePath();c.fill();c.restore();
+  if(X.spk==='banditore'){c.strokeStyle='#fff';c.lineWidth=1;for(let k=0;k<3;k++){const r=8+((t*20+k*8)%24);c.beginPath();c.arc(bx-28,88,r,2.4,3.9);c.stroke()}}
+  fiStDraw(c,'sera','sera',X.spk==='sera'||t>9?fiStPose('sera','guard'):fiStPose('sera','idle'),70,178,1,2.4)},
+ // dal buio: l'Ombra ride prima di parare
+ ombra(c,t,d,X){c.fillStyle='#000';c.fillRect(0,0,FSW,FSH);const beats=[0.5,1.6,2.7];let fl=0,step=0;for(const b of beats)if(t>=b){step++;if(t<b+0.25)fl=1}
+  if(step===0)return;const sc=[0,1.3,2.0,3.2][step];const x=[0,240,215,196][step];
+  if(fl){c.fillStyle='#fff';c.fillRect(0,0,FSW,FSH)}
+  const pose=t>4?fiStPose('sera','guard'):fiStPose('sera','idle');if(!fl&&step===3){c.fillStyle='#3a3a3a';c.beginPath();c.ellipse(x-10,FSH-50,70,110,0,0,7);c.fill()}fiStDraw(c,'sera','st_shadow',pose,x,FSH+(step===3?70:12),-1,sc);
+  if(t>4&&t<6.2){c.fillStyle='#fff';for(let k=0;k<4;k++)fiStBrush(c,[[150+k*8,40-k*6],[160+k*10,30-k*8]],2,'#fff',k)}
+  if(t>7){fiStDraw(c,'sera','sera',fiStPose('sera','hurt'),60,FSH+20,1,1.6,0,Math.min(1,(t-7)/0.8))}},
+ // il duello: le pennellate coprono tutta la pagina
+ duel(c,t,d){c.fillStyle='#fff';c.fillRect(0,0,FSW,FSH);const n=Math.floor(t*4.2);
+  for(let k=0;k<n;k++){const a=FSN(k*11)*Math.PI*2;const cx=FSN(k*7)*FSW,cy=FSN(k*13)*FSH;const L=60+FSN(k*3)*160;const w=6+k*0.55;fiStBrush(c,[[cx-Math.cos(a)*L/2,cy-Math.sin(a)*L/2],[cx,cy+FSN(k)*10-5],[cx+Math.cos(a)*L/2,cy+Math.sin(a)*L/2]],w,k%9===4?'#d01020':'#000',k)}
+  const cyc=(t*1.6)%1,sw=Math.floor(t*1.6)%2;const ka=['sto','aff','mon','spz','con'][Math.floor(t*1.6)%5];
+  if(t<15.5){fiStDraw(c,'sera','sera',sw?fiStPose('sera',ka,cyc*20):fiStPose('sera','guard'),130-cyc*8,160,1,1.5);fiStDraw(c,'sera','st_shadow',sw?fiStPose('sera','guard'):fiStPose('sera',ka,cyc*20),200+cyc*8,160,-1,1.5)}
+  if(t>15.5){c.fillStyle='#000';c.fillRect(0,0,FSW,FSH)}},
+ black(c,t){c.fillStyle='#000';c.fillRect(0,0,FSW,FSH);if(t>2.5&&t<7){c.fillStyle='#fff';c.fillRect(159,89,2,2)}},
+ // Sera abbassa la spada; una goccia rossa sulla neve
+ end(c,t){c.fillStyle='#000';c.fillRect(0,0,FSW,110);c.fillStyle='#fff';c.fillRect(0,110,FSW,70);fiStSnow(c,t,60,'#fff',10,4);
+  const low=Math.min(1,t/3);const pz=fiPO('sera',{ax:FSL(8,7,low),ay:FSL(25,16,low),w:FSL(96,-70,low),cx:FSL(4,-4,low),cy:FSL(22,18,low),tl:FSL(-6,4,low)});
+  fiStDraw(c,'sera','sera',pz,120,150,1,1.6);fiStDraw(c,'sera','st_shadow',fiStPose('sera','guard'),210,150,-1,1.6);
+  if(t>3.6&&t<4.5){const y=FSL(96,150,(t-3.6)/0.9);c.fillStyle='#d01020';c.beginPath();c.ellipse(132,y,1.5,2.5,0,0,7);c.fill()}
+  if(t>=4.5){const r=Math.min(6,(t-4.5)*12);c.fillStyle='#d01020';c.beginPath();c.ellipse(132,152,r*1.6,r*0.4,0,0,7);c.fill()}
+  if(t>6){const u=Math.min(1,(t-6)/1.2);c.fillStyle='rgba(0,0,0,'+u+')';c.fillRect(0,0,FSW,FSH);if(t>7.2){fiTxt(c,'SERA',160-fiTW('SERA',7)/2,64,'#fff',7);if(t>8.2)fiTxt(c,'IL COLPO CHE NON DAI',160-fiTW('IL COLPO CHE NON DAI',1)/2,112,'#d01020',1)}}}
+ }};
+
+/*@@/STORIE*/
 const FIMF={"fiMenu":["menu",80.0],"fiF1":["tetti",54.857143],"fiF2":["molo",66.206897],"fiF3":["fonderia",60.0],"fiF4":["vetta",51.2],"fiF5":["grugliasco",62.95082],"fiF6":["gioielleria",68.571429],"fiF7":["tokyo",71.111111],"fiF8":["metro",55.813953],"fiF9":["sala",51.2],"fiF10":["cimitero",54.857143],"fiBoss":["ombra",48.0]};
 const FIMV=0.36,FIMX=0.05,FIMS=0.25;
 const FIMP={cur:null,b:null,g:null,srcs:[],next:0,first:true,L:0,timer:0,bufs:{},load:{},base:'huss-music/'};
@@ -8825,6 +8971,7 @@ function fiReward(G){const p=fiPro(),ms=G.ms||fiMsNew(),me=G.me,win=G.S.win===me
  const RL=[];const rla=(n,v)=>{v=Math.round(v);if(v>0)RL.push([n,v])};rla('Esperienza',xp/4);if(after.lv.lv>before.lv.lv)rla('Nuovo livello',(after.lv.lv-before.lv.lv)*80);
  const today=new Date().toISOString().slice(0,10);if(win&&mode!=='tut'&&p.day!==today){p.day=today;rla('Prima vittoria del giorno',100)}if(G.lad&&win&&G.lad.i>=G.lad.L.length-1)rla('Scalata completata',300);
  const rl=RL.reduce((a,b)=>a+b[1],0);p.rl=(p.rl|0)+rl;fiSave();
+ if(G.lad&&win&&G.lad.i>=G.lad.L.length-1){FIDATA.sto=FIDATA.sto||{};if(!FIDATA.sto[ch]){FIDATA.sto[ch]=1;fiSave();if(FSR[ch])unl.push(`Storia di ${FICH[ch].n}: «${FSR[ch].t}»`)}}
  for(let k=0;k<FISKU.length;k++)if(FISKU[k]>before.ms.lv&&FISKU[k]<=after.ms.lv)unl.push(`Colore “${FISKIN[ch][k].n}” per ${FICH[ch].n}`);
  for(let k=0;k<FIACU.length;k++)if(FIACU[k]>before.ms.lv&&FIACU[k]<=after.ms.lv)unl.push(`Accessorio “${FIACS[ch][k]}” per ${FICH[ch].n}`);
  for(let i=0;i<FISTUNL.length;i++)if(FISTUNL[i]>before.lv.lv&&FISTUNL[i]<=after.lv.lv)unl.push(`Arena “${FISTAGE[i].n}”`);
@@ -8871,9 +9018,10 @@ function fiLadSelScr(){const D=FIDATA;let ch=fiOwn(D.ch)?D.ch:'sera';const draw=
 function fiLives(n){return`<span class="fi-lives" aria-label="${n} vite">${[0,1,2].map(k=>`<i class="${k<n?'on':''}"></i>`).join('')}</span>`}
 function fiLadScr(msg){const D=FIDATA,lad=D.lad;if(!lad){fiLadSelScr();return}if(lad.dead){D.lad=null;fiSave();fiLadSelScr();return}fiMus('fiMenu');if(lad.lives===undefined)lad.lives=3;const done=lad.i>=lad.L.length;
  fiScreen(`<div class="fi-lad"><div class="fi-hd"><h2>Scalata</h2>${fiLives(lad.lives)}</div>${msg?`<p class="fi-lmsg">${msg}</p>`:''}<div class="fi-rungs">${lad.L.map((r,k)=>({r,k})).reverse().map(({r,k})=>`<div class="fi-rung ${k<lad.i?'won':k===lad.i?'cur':''} ${r.boss?'boss':''}"><span class="fi-rn">${k+1}</span><canvas data-fic="${r.ch}" data-pal="${fiLookKey(r.ch,r.lk)}" data-flip=1></canvas><div><b>${r.boss?'Ombra di '+FICH[r.ch].n:FICH[r.ch].n}</b><small>${r.boss?'Boss · più vita · esperto':'Bot '+FIDIFF[r.lvl].toLowerCase()} · ${FISTAGE[r.st].n}</small></div>${k<lad.i?'<i>✓</i>':''}</div>`).join('')}</div>
- ${done?`<div class="fi-lvup">Scalata completata!</div><button class="fi-b fi-big fi-go" id="fiNew2">Nuova scalata</button>`:`<button class="fi-b fi-big fi-go" id="fiGo">${lad.i===0?'Primo incontro':lad.L[lad.i].boss?'Affronta l\'Ombra':'Incontro '+(lad.i+1)}</button>`}
+ ${done?`<div class="fi-lvup">Scalata completata!</div>${FSR[lad.ch]?`<button class="fi-b fi-big fi-go" id="fiStW">Guarda la storia di ${FICH[lad.ch].n}</button>`:''}<button class="fi-b fi-big ${FSR[lad.ch]?'':'fi-go'}" id="fiNew2">Nuova scalata</button>`:`<button class="fi-b fi-big fi-go" id="fiGo">${lad.i===0?'Primo incontro':lad.L[lad.i].boss?'Affronta l\'Ombra':'Incontro '+(lad.i+1)}</button>`}
  <div class="fi-row"><button class="fi-b" id="fiBk">Menu</button><button class="fi-b" id="fiAb">Abbandona</button></div></div>`,'fi-scr');
  fiQ('#fiBk').onclick=()=>{fiSfx('sel');fiMenuScr()};fiQ('#fiAb').onclick=()=>{fiSfx('sel');D.lad=null;fiSave();fiMenuScr()};
+ if(fiQ('#fiStW'))fiQ('#fiStW').onclick=()=>{fiSfx('ok');FIDATA.sto=FIDATA.sto||{};FIDATA.sto[lad.ch]=1;fiSave();fiStoryOpen(lad.ch,()=>fiLadScr())};
  if(fiQ('#fiNew2'))fiQ('#fiNew2').onclick=()=>{fiSfx('ok');D.lad=null;fiSave();fiLadSelScr()};
  if(fiQ('#fiGo'))fiQ('#fiGo').onclick=()=>{fiSfx('ok');const r=lad.L[lad.i];fiBegin({mode:'bot',ch:[lad.ch,r.ch],lk:[fiMyLook(lad.ch),r.lk],lvl:r.lvl,stage:r.st,boss:r.boss,lad:1,obs:lad.obs,names:[fiNm(),r.boss?'Ombra':'Bot']})}}
 
@@ -8963,11 +9111,11 @@ function fiMenuScr(){fiMus('fiMenu');const D=FIDATA;const p=fiPro();const L=fiLv
   <button class="fi-mb fi-mb1" id="fiLad"><b>Scalata</b><small>${lad?`Incontro ${lad.i+1} di 6 con ${FICH[lad.ch].n} · ${lad.lives===undefined?3:lad.lives} vite`:'Sei incontri e 3 vite, poi affronti la tua Ombra'}</small>${lad?`<em>${lad.i}/6</em>`:''}</button>
   <button class="fi-mb fi-mb2" id="fiBot"><b>Partita libera</b><small>Contro il bot, scegli lottatori e arena</small></button>
   <button class="fi-mb fi-mb3" id="fiNet"><b>Online</b><small>Sfida un amico con il codice della stanza</small></button></div>
- <div class="fi-tools">${[['fiShop','shop','Negozio',fiShopDot()],['fiChal','chal',`Sfide <em>${fiChalDone()}/${FICHAL.length}</em>`,0],['fiLook','look','Personalizza',0],['fiTut','tut','Allenamento',!D.lt],['fiHow','how','Regole',0],['fiGore','gore','Sangue: '+(D.gore?'sì':'no'),0]].map(([id,ic,l,dot])=>`<button class="fi-tool" id="${id}"><canvas data-ico="${ic}"></canvas><span>${l}</span>${dot?'<i class="fi-dot"></i>':''}</button>`).join('')}</div>
+ <div class="fi-tools">${[['fiShop','shop','Negozio',fiShopDot()],['fiChal','chal',`Sfide <em>${fiChalDone()}/${FICHAL.length}</em>`,0],['fiLook','look','Personalizza',0],['fiTut','tut','Allenamento',!D.lt],['fiHow','how','Regole',0],['fiSto','how','Storie',0],['fiGore','gore','Sangue: '+(D.gore?'sì':'no'),0]].map(([id,ic,l,dot])=>`<button class="fi-tool" id="${id}"><canvas data-ico="${ic}"></canvas><span>${l}</span>${dot?'<i class="fi-dot"></i>':''}</button>`).join('')}</div>
  <button class="fi-b fi-ghost" id="fiOut">Cambia gioco</button></div>`,'fi-scr');
  document.querySelectorAll('#fiw [data-ico]').forEach(cv=>{const s=fiIconCv(cv.dataset.ico,cv.dataset.ico==='gore'?'#ff5f6e':'#c9b8ff');cv.width=9;cv.height=9;cv.getContext('2d').drawImage(s,0,0)});
  const on=(id,f)=>{fiQ(id).onclick=()=>{fiSfx('sel');if(FIVM[id])fiVox(FIVM[id]);f()}};
- on('#fiLad',()=>lad?fiLadScr():fiLadSelScr());on('#fiBot',fiSelScr);on('#fiNet',()=>fiNetScr());on('#fiTut',()=>fiTrainScr());on('#fiChal',fiChalScr);on('#fiShop',()=>fiShopScr());on('#fiRlB',()=>fiShopScr());on('#fiLook',()=>fiLookScr());on('#fiHow',fiHowScr);on('#fiOut',fiExit);on('#fiProB',fiProScr);
+ on('#fiLad',()=>lad?fiLadScr():fiLadSelScr());on('#fiBot',fiSelScr);on('#fiNet',()=>fiNetScr());on('#fiTut',()=>fiTrainScr());on('#fiChal',fiChalScr);on('#fiShop',()=>fiShopScr());on('#fiRlB',()=>fiShopScr());on('#fiLook',()=>fiLookScr());on('#fiHow',fiHowScr);on('#fiSto',fiStoScr);on('#fiOut',fiExit);on('#fiProB',fiProScr);
  fiQ('#fiGore').onclick=()=>{D.gore=D.gore?0:1;fiSave();fiSfx('sel');fiQ('#fiGore span').textContent='Sangue: '+(D.gore?'sì':'no')};
  const lg=fiQ('#fiLogo');fiHussLogo(lg,0);fiHeroRun(fiQ('#fiHero'),lg)}
 
