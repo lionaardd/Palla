@@ -10,7 +10,7 @@ function fiDlgPick(G){if(typeof FIDLG==='undefined')return null;const D=FIDLG.d,
  if(G.cfg.boss){if(a==='sera'&&r()<0.8)return D.b.sera.map(([w,k,t])=>[w==='sera'?0:1,k,t]);return[[1,D.b.i[0],D.b.i[1]],[0,...one(D.g[a].i)]]}
  const pk=[a,b].sort().join('|');if(a!==b&&D.p[pk]&&r()<0.75)return D.p[pk].i.map(([w,k,t])=>[w===a?0:1,k,t]);
  return[[0,...one(D.g[a].i)],[1,...one(D.g[b].i)]]}
-function fiDlgShow(G,i,txt){const P=fiQ('#fiP');G.tkH=`<div class="fi-dlg ${i?'r':''}"><b>${esc(fiDlgName(G,i))}</b><span>${esc(txt)}</span><small>Tocca per continuare</small></div>`;if(P)P.innerHTML=G.tkH}
+function fiDlgShow(G,i,txt){const P=fiQ('#fiP');G.tkH=`<div class="fi-talk ${i?'r':''}"><b>${esc(fiDlgName(G,i))}</b><span>${esc(txt)}</span><small>Tocca per continuare</small></div>`;if(P)P.innerHTML=G.tkH}
 // durante l'intro: true finché i lottatori parlano
 function fiTalk(G){if(G.mode==='tut'||G.les||FIDATA.dlg===0)return false;let T=G.tk;if(!T){const L=fiDlgPick(G);if(!L||!L.length){G.tk={done:1};return false}T=G.tk={L,i:-1,end:0}}if(T.done)return false;
  const now=performance.now();if(T.i<0||T.skip||now>T.end){T.skip=0;T.i++;if(T.i>=T.L.length){T.done=1;G.tkH=null;return false}const[w,k,t]=T.L[T.i];const d=fiDlgPlay(k);T.end=now+1000*(d?d+0.5:Math.max(1.7,t.length*0.05+1));fiDlgShow(G,w,t)}return true}
