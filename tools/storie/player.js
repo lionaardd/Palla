@@ -23,7 +23,7 @@ const FSPOST={
 // ---------- player ----------
 let FSP=null;
 function fiStoryOpen(id,done){const S=FSR[id],T=FST[id];if(!S||!T){if(done)done();return}
- try{musStop()}catch(e){}
+ window.__fsOn=1;try{musStop();fiFileStop();fiAmbStop()}catch(e){}
  const o=document.createElement('div');o.id='fiStory';o.innerHTML='<canvas></canvas><button class="fi-b" id="fiStSk">Salta</button>';document.body.appendChild(o);
  const cv=o.querySelector('canvas');const L=document.createElement('canvas');L.width=FSW;L.height=FSH;
  const au=new Audio(FIMP.base.replace('huss-music/','')+'huss-storie/'+id+'.mp3');au.preload='auto';
@@ -32,7 +32,7 @@ function fiStoryOpen(id,done){const S=FSR[id],T=FST[id];if(!S||!T){if(done)done(
  au.onended=()=>fiStoryClose();
  o.querySelector('#fiStSk').onclick=e=>{e.stopPropagation();fiStoryClose()};
  S.pre&&S.pre();const loop=()=>{if(!FSP)return;FSP.raf=requestAnimationFrame(loop);const t=FSP.ok&&!au.paused?au.currentTime:(performance.now()-FSP.t0)/1000;if(t>T.d+0.4){fiStoryClose();return}fiStoryDraw(FSP,t)};loop()}
-function fiStoryClose(){const F=FSP;if(!F)return;FSP=null;cancelAnimationFrame(F.raf);try{F.au.pause()}catch(e){}F.o.remove();if(F.done)F.done()}
+function fiStoryClose(){const F=FSP;if(!F)return;FSP=null;window.__fsOn=0;cancelAnimationFrame(F.raf);try{F.au.pause()}catch(e){}F.o.remove();if(F.done)F.done()}
 // disegna il fotogramma al tempo t (usato anche per l'anteprima video)
 function fiStoryDraw(F,t,W,H){const S=F.S,T=F.T,c=F.c;let sc=T.sc[0];for(const s of T.sc)if(t>=s[1])sc=s;
  const X={t,id:sc[0],spk:null,ln:null};for(const l of T.ln)if(t>=l[0]&&t<=l[1]){X.spk=l[2];X.ln=l}

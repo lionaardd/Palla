@@ -40,8 +40,8 @@ def music(mood, dur, k):
     return np.zeros((2, int(dur*SR)))
 B = 'banditore'
 def intro(ch, mood, bl, it_b, fl, it_f, extra=None):
-    d = dict(id='f_'+ch, min=19, mood=mood, lead=1.0, sfx=extra or [],
-             lines=[(B, bl, it_b), (ch, fl, it_f, {'gap': 1.0})])
+    d = dict(id='f_'+ch, min=3, tail=1.0, mood=mood, lead=0.7, sfx=[e for e in (extra or []) if e[0] < 3 and e[1] != 'wind'],
+             lines=[(B, bl, it_b), (ch, fl, it_f, {'gap': 0.5})])
     return d
 SC = [
  dict(id='void', min=14, mood='void', lead=4.0, sfx=[(0.5, 'bell', 0.7), (0, 'wind', 14, 0.6)],
